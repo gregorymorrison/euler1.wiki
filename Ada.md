@@ -23,5 +23,6 @@ I had a semester of <a href="http://en.wikipedia.org/wiki/Ada_(programming_langu
 
 If you haven't tried this language before, it's worth giving it a chance. It produces very robust code, and has some great modern features like concurrency support. And it runs screamingly fast. I used the GNAT compiler to run this code, which also runs screamingly fast on this code. Just compile and execute:
 
-    gcc -c euler.adb gnatbind -x euler.ali gnatlink euler.ali $ ./euler1
+    $ gcc -c euler.adb gnatbind -x euler.ali gnatlink euler.ali 
+    $ ./euler1
     233168
