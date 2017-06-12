@@ -14,4 +14,6 @@ on Euler1(size)
 end Euler1
 
 Euler1(999)
+```
+
 Obviously, I wasn't able to run this on Linux, as was my goal for this project. AppleScript ships with its own IDE. Just paste it into the IDE and click the big Run button.
