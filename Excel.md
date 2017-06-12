@@ -39,7 +39,8 @@ I haven't been able to figure this out. It seems that _OR(MOD3, MOD5)_ returns t
 Okay, but can we actually get a solution using Excel's formulas? Sure, if we use a different algorithm that doesn't require looping; here is one that uses [Carl Freidrich Gauss's](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss) [summation technique](http://mathforum.org/library/drmath/view/57919.html). I won't bother breaking it down - it's complicated. Paste this formula in cell A1, then enter in a number in B1 (in this case 999) and get your solution:
 
 ```matlab
-= (3*((FLOOR(A2/3,1)^2+FLOOR(A2/3,1))/2)) + (5*((FLOOR(A2/5,1)^2+FLOOR(A2/5,1))/2)) - (15*((FLOOR(A2/15,1)^2+FLOOR(A2/15,1))/2))
+= (3*((FLOOR(A2/3,1)^2+FLOOR(A2/3,1))/2)) + (5*((FLOOR(A2/5,1)^2+FLOOR(A2/5,1))/2))
+   - (15*((FLOOR(A2/15,1)^2+FLOOR(A2/15,1))/2))
 ```
 
 Update: a kind reader got this to work for me! Apparently the above code doesn't work because _OR_ returns _TRUE_ if any element of the array is true. The following modification works because attempting to add together two booleans forces Excel to cast _TRUE_ to 1 and _FALSE_ to 0:
