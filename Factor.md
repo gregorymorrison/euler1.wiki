@@ -76,7 +76,7 @@ command-line get [
 ] [ ] if-empty
 ```
 
-Now, Linux already has a built-in executable factor, so make sure you reference the correct one - this confused me for a little bit. If you get the error message, "'euler1.factor' is not a valid positive integer", you're using the wrong one. Just execute factor, passing it your script as an argument:
+Now, Linux already has a built-in executable _factor_, so make sure you reference the correct one - this confused me for a little bit. If you get the error message, _"'euler1.factor' is not a valid positive integer"_, you're using the wrong one. Just execute _factor_, passing it your script as an argument:
 
 ```bash
 $ ~/factor/factor euler1.factor
