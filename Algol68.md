@@ -82,7 +82,7 @@ print (euler1( 999))
 
 It didn't take me that long to translate this algorithm - maybe a few hours. The runtime errors were not too bad for debugging. The program is disappointingly long, though. You can really see how control structure syntax has improved over the decades. Amusingly, Algol 68 has the only non-English function name I've ever encountered in a programming language. _ENTIER_ (French for _whole_, highlighted above in blue), is usually called _FLOOR_ in other languages.
 
-Since Algol 68 has pointers, we can relatively easily implement the [Functional](http://en.wikipedia.org/wiki/Functional_programming) [map](http://en.wikipedia.org/wiki/Map_(higher-order_function)), [filter](http://en.wikipedia.org/wiki/Filter_(higher-order_function)), and [reduce](http://en.wikipedia.org/wiki/Fold_(higher-order_function)). Let's define these generic functions, using the keyword _PROC_ to define a function parameter. Then, let's define some functions for _map_, _filter_, and _reduce_ to apply. Finally, let's define some functions to apply everything.
+Since Algol 68 has pointers, we can relatively easily implement the [Functional](http://en.wikipedia.org/wiki/Functional_programming) [_map_](http://en.wikipedia.org/wiki/Map_(higher-order_function)), [_filter_](http://en.wikipedia.org/wiki/Filter_(higher-order_function)), and [_reduce_](http://en.wikipedia.org/wiki/Fold_(higher-order_function)). Let's define these generic functions, using the keyword _PROC_ to define a function parameter. Then, let's define some functions for _map_, _filter_, and _reduce_ to apply. Finally, let's define some functions to apply everything.
 
 ```Algol
 # Euler1 in Algol 68 #
