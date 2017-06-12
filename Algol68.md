@@ -2,7 +2,7 @@ Algol 68, introduced in, um, 1968, is one of the formative languages that helped
 
 So what does it look like? Here is a simple iterative example of Euler1:
 
-```Algol
+```Algol68
 # Euler1 in Algol 68 #
 
 PROC euler1 = (INT n) INT: (
