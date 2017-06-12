@@ -25,3 +25,7 @@ I'll be using Linux for my coding. For each language, I'll be detailing my exper
 * [COBOL](https://github.com/gdm9000/euler1/wiki/COBOL)
 * [CoffeeScript](https://github.com/gdm9000/euler1/wiki/CoffeeScript)
 * [Curry](https://github.com/gdm9000/euler1/wiki/Curry)
+* [D](https://github.com/gdm9000/euler1/wiki/D)
+* [Dart](https://github.com/gdm9000/euler1/wiki/Dart)
+* [Erlang](https://github.com/gdm9000/euler1/wiki/Erlang)
+* [Excel](https://github.com/gdm9000/euler1/wiki/Excel)
