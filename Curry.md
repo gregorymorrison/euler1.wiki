@@ -1,6 +1,6 @@
 Curry
 
-```curry
+```haskell
 -- Euler1 in Curry
 
 euler1 :: Int -> Int
@@ -11,7 +11,7 @@ main = print (euler1 999)
 
 Here’s one more – an elegant algorithm based on an observation by little Carl Friedrich Gauss – http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx. It operates in O(1) constant time. Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
 
-```curry
+```haskell
 -- Euler1 in Curry
 import Float
 
@@ -26,7 +26,7 @@ main = print (euler1 999)
 
 Curry has full support for functional operations. Here’s an example using the canonical functions map, filter, and fold. Map’s only purpose here obviously is for illustration, since it returns itself. It also demonstrates use of lambda - an anonymous inline function using the \ operator, and function composition, where we chain together our three functions with the $ operator:
 
-```curry
+```haskell
 -- Euler1 in Curry
 
 myMap    xs = map id xs
@@ -41,7 +41,7 @@ main = print (euler1 (999))
 
 Notice that we are not maintaining any state to solve our problem. No loops, no variables, no mutable state – only function application. We simply call map, filter, and fold, and get the solution. This is an important part of the solution of the concurrency problem – how do you keep threads from stepping on each other’s states? By eliminating mutable state!
 
-```curry
+```haskell
 -- Euler1 in Curry
 
 mod_3_5 :: Int -> Int
