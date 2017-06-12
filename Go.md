@@ -1,33 +1,20 @@
-Fantom
+I took an initial look at one of Google's newest technologies today - Go, introduced in 2009 - and I liked what I saw. I plan on spending time in the future with this language. It literally took me less than five minutes from the time I first looked at Go to write this version of Euler1:
 
-```c
-class Euler1
-{
-    static Int euler(Int n, Int acc) {
-        if (n == 0)
-            return acc
-        else if (n % 3 == 0)
-            return euler(n-1, acc+n)
-        else if (n % 5 == 0)
-            return euler(n-1, acc+n)
-        else
-            return euler(n-1, acc)
-    }
+package main
 
-    static Int euler1(Int size) {
-        return euler(size, 0)
+func euler(size int) int {
+    retval := 0
+    for i := 1; i < size; i++ {
+        if i%3==0 || i%5==0 {
+            retval += i
+        }
     }
-
-    static Void main() {
-        echo (euler1(999))
-    }
+    return retval
 }
-```
 
-http://www.compileonline.com/execute_fantom_online.php
+func main() {
+    println(euler(1000))
+}
+Go's home page opens up to an interactive code editor, complete with samples, which lets you immediately play with the language. Nothing to install - brilliant! To run, just put your code in the online editor and click Compile and Run:
 
-```bash
-$ fan euler1.fan
 233168
-$
-```
