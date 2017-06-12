@@ -30,5 +30,3 @@ If you haven't tried this language before, it's worth giving it a chance. It pro
     $ ./euler1
     233168
 ```
-
-You can clone the source [here](https://github.com/gdm9000/euler1/blob/master/ada).
