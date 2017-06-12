@@ -17,7 +17,7 @@ I'll be using Linux for my coding. For each language, I'll be detailing my exper
 * [Boo](https://github.com/gdm9000/euler1/wiki/Boo)
 * [Brat](https://github.com/gdm9000/euler1/wiki/Brat)
 * [C](https://github.com/gdm9000/euler1/wiki/C)
-* [C++](https://github.com/gdm9000/euler1/wiki/Cpp)
+* [C++](https://github.com/gdm9000/euler1/wiki/CPlusPlus)
 * [C#](https://github.com/gdm9000/euler1/wiki/CSharp)
 * [CDuce](https://github.com/gdm9000/euler1/wiki/CDuce)
 * [Ceylon](https://github.com/gdm9000/euler1/wiki/Ceylon)
