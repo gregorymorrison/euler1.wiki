@@ -12,3 +12,4 @@ I'll be using Linux for my coding. For each language, I'll be detailing my exper
 * [Awk](https://github.com/gdm9000/euler1/wiki/Awk)
 * [Bash](https://github.com/gdm9000/euler1/wiki/Bash)
 * [Basic](https://github.com/gdm9000/euler1/wiki/Basic)
+* [Batch](https://github.com/gdm9000/euler1/wiki/Batch)
