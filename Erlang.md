@@ -24,15 +24,15 @@ It took me about a day to write this simple example. Erlang doesn't have the gre
 
 But really, what is an exploration of Erlang without concurrency? I've rewritten Euler1 as a set of simple concurrent processes - euler, which provides the solution, and caller, the shell that gets the solution and outputs it:
 
-# lines 7-8 - main starts up the processes caller and euler. main gets the processID of euler and passes it to caller. Notice that main doesn't get the processID of caller - it doesn't care because it actually does nothing after this point. Remember, this is decentralized code - no central coordination.
-# line 16 - euler's first instruction is to listen, so it initially takes no action.
-# lines 22-23 - caller messages euler, sending it an integer and its own process ID. caller then sits and listens.
-euler gets the message from caller and wakes up. Upon getting a message, it
-    a) line 17 - gets the solution from euler1 (a simple recursive function, not a process).
-    b) line 18 - messages caller, sending it the results
-# line 19 - euler terminates.
-# lines 23-24 - caller gets the message from euler and wakes up. Upon getting a message, it displays the results.
-# line 25 - caller terminates.
+1. lines 7-8 - main starts up the processes caller and euler. main gets the processID of euler and passes it to caller. Notice that main doesn't get the processID of caller - it doesn't care because it actually does nothing after this point. Remember, this is decentralized code - no central coordination.
+1. line 16 - euler's first instruction is to listen, so it initially takes no action.
+1. lines 22-23 - caller messages euler, sending it an integer and its own process ID. caller then sits and listens.
+1. euler gets the message from caller and wakes up. Upon getting a message, it
+     a) line 17 - gets the solution from euler1 (a simple recursive function, not a process).
+     b) line 18 - messages caller, sending it the results
+1. line 19 - euler terminates.
+1. lines 23-24 - caller gets the message from euler and wakes up. Upon getting a message, it displays the results.
+1. line 25 - caller terminates.
 
 ```erlang
 % Euler1 in Erlang
