@@ -20,38 +20,46 @@ IN: main
 
 Let's break it down.
 
-mod3_5? takes an integer argument and returns a boolean:
+_mod3_5?_ takes an integer argument and returns a boolean:
 
 | Operation | Stack |
 | --- | --- |
-| 1. First, a test for modulo 3 gets pushed on the stack. | ( n [ 3 divisor? ] ) |
-| 2. Next, a test for modulo 5 gets pushed on the stack. | ( n [ 3 divisor? ] [ 5 divisor? ] ) |
-| 3. Next, the bi operator pops the two functions and the integer, performs both tests on the integer passed in, and pushes the boolean results of each. | ( ? ? ) |
-| 4. Finally, or pops the two boolean results and pushes its return value, another boolean. | ( ? ) |
-mod3_5 takes an integer and returns an integer. Our goal here is to return n if n is divisible by 3 or 5, else 0. The ? conditional operator can perform this test, and requires the following on the stack in this order - a boolean, a true return value, and a false return value. This function starts out with the stack ( n ), and we need to convert it to ( ? n 0 ). So:
+| 1. First, a test for _modulo 3_ gets pushed on the stack. | ( n [ 3 divisor? ] ) |
+| 2. Next, a test for _modulo 5_ gets pushed on the stack. | ( n [ 3 divisor? ] [ 5 divisor? ] ) |
+| 3. Next, the _bi_ operator pops the two functions and the integer, performs both tests on the integer passed in, and pushes the boolean results of each. | ( ? ? ) |
+| 4. Finally, _or_ pops the two boolean results and pushes its return value, another boolean. | ( ? ) |
 
-1. First, duplicate the top element, so that mod3_5? has something to test:	( n n )
-2. Next, perform mod3_5?, which pops a number and pushes its evaluated boolean result:	( n ? )
-3. Swap the top two, moving the boolean to the bottom:	( ? n )
-4. Next, push a 0 and we are ready for our test:	( ? n 0 )
-5. Finally, ? pops them all, evaluates them, and pushes the return:	( n )
-euler1 takes an integer and returns an integer. This is pure side-effect-free Functional programming using map, which applies a function to all elements of a sequence:
+_mod3_5_ takes an integer and returns an integer. Our goal here is to return _n_ if _n_ is divisible by 3 or 5, else 0. The _?_ conditional operator can perform this test, and requires the following on the stack in this order - a boolean, a true return value, and a false return value. This function starts out with the stack ( n ), and we need to convert it to ( ? n 0 ). So:
 
-1. First, add 1 to the stack:	( n 1 )
-2. Next, create a sequence. [a,b] takes two integers and returns a sequence:	( { n ... 1 } )
-3. Next, add the function that map will be applying:	( { n ... 1 } [ mod3_5 ] )
-4. Map pops the sequence and function, applies the function to the sequence. and pushes the modified sequence back on the stack:	( { n ... 1 } )
-5. Finally, sum pops the sequence, adds them up, and pushes the result:	( n )
+| Operation | Stack |
+| --- | --- |
+| 1. First, duplicate the top element, so that _mod3_5?_ has something to test: | ( n n ) |
+| 2. Next, perform _mod3_5?_, which pops a number and pushes its evaluated boolean result: | ( n ? ) |
+| 3. _Swap_ the top two, moving the boolean to the bottom: | ( ? n ) |
+| 4. Next, push a 0 and we are ready for our test: | ( ? n 0 ) |
+| 5. Finally, _?_ pops them all, evaluates them, and pushes the return: | ( n ) |
+
+_euler1_ takes an integer and returns an integer. This is pure side-effect-free Functional programming using _map_, which applies a function to all elements of a sequence:
+
+| Operation | Stack |
+| --- | --- |
+| 1. First, add 1 to the stack: | ( n 1 ) |
+| 2. Next, create a sequence. [a,b] takes two integers and returns a sequence: | ( { n ... 1 } ) |
+| 3. Next, add the function that _map_ will be applying: | ( { n ... 1 } [ mod3_5 ] ) |
+| 4. _Map_ pops the sequence and function, applies the function to the sequence. and pushes the modified sequence back on the stack: | ( { n ... 1 } ) |
+| 5. Finally, _sum_ pops the sequence, adds them up, and pushes the result: | ( n ) |
+
 I have to admit, it took me forever to learn this language. It took me hours just to figure out how to write a simple conditional. I had originally gone all the way through the Factor tutorial and still had no clue what was going on, and gave up. It wasn't until I spent time with Forth that Factor finally clicked for me. Expect a huge learning curve. The mind expansion is well worth it, though, so I would highly advise any interested parties to give it a few chances.
 
 The IDE is quite foreign, but once you figure it out, it is very nice. It has dynamic help built in, and it breaks when your program is about to crash, which is hugely helpful. And Factor's compiler and runtime error messages are quite good.
 
-At first I was trying to draw out at each step what the stack contained, trying to trace through it on paper. However, that's a mental workout that would not cut it for actual production work. But my breakthrough came when realizing that the IDE is a REPL, yay! You can load each function in the REPL individually and test it to your heart's content.
+At first I was trying to draw out at each step what the stack contained, trying to trace through it on paper. However, that's a mental workout that would not cut it for actual production work. But my breakthrough came when realizing that the IDE is a [REPL](http://en.wikipedia.org/wiki/REPL), yay! You can load each function in the REPL individually and test it to your heart's content.
 
-Now, to actually run this code requires a bit of handholding. I would strongly recommend you start off by following the official tutorial, which teaches you how to compile and execute your code within Factor's REPL. This process involves turning your code into a reusable library which is well worth learning. Expect this whole process to be a bit of learning curve, since Factor has its own unique way of doing things, so I won't explain it here. My first example above will execute in the REPL.
+Now, to actually run this code requires a bit of handholding. I would strongly recommend you start off by following the official [tutorial](http://docs.factorcode.org/content/article-first-program.html), which teaches you how to compile and execute your code within Factor's REPL. This process involves turning your code into a reusable library which is well worth learning. Expect this whole process to be a bit of learning curve, since Factor has its own unique way of doing things, so I won't explain it here. My first example above will execute in the REPL.
 
 You can run Factor as a command-line script, but it involves adding a bit of boilerplate. It took me approximately four hours(!) of frustrating trial and error to figure this out - I couldn't find it documented anywhere. Just wrap your entry point with the following command-line declaration. Also, you're supposed to be able run this code with a shebang at the top, but I could not get that to work:
 
+```forth
 ! Euler1 in Factor
 
 USING: io kernel math.functions math.ranges
@@ -66,7 +74,11 @@ IN: euler1
 command-line get [
     999 euler1 .
 ] [ ] if-empty
+```
+
 Now, Linux already has a built-in executable factor, so make sure you reference the correct one - this confused me for a little bit. If you get the error message, "'euler1.factor' is not a valid positive integer", you're using the wrong one. Just execute factor, passing it your script as an argument:
 
+```bash
 $ ~/factor/factor euler1.factor
 233168
+```
