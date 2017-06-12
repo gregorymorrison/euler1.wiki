@@ -160,7 +160,7 @@ Well, Clojure doesn’t have anything like that, but don’t despair – Clojure
 ```clojure
 ; Euler1 in Clojure
 
-(defmacro lcomp [expression for var in list conditional conditional-test]
+(defmacro lcomp [:zap:expression:zap: for var in list conditional conditional-test]
     `(for [~var ~list :when ~conditional-test] ~expression))
 
 (defn mod-3-5 [n]
