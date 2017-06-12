@@ -28,38 +28,38 @@ But really, what is an exploration of Erlang without concurrency? I've rewritten
 1. line 16 - euler's first instruction is to listen, so it initially takes no action.
 1. lines 22-23 - caller messages euler, sending it an integer and its own process ID. caller then sits and listens.
 1. euler gets the message from caller and wakes up. Upon getting a message, it
-     a) line 17 - gets the solution from euler1 (a simple recursive function, not a process).
-     b) line 18 - messages caller, sending it the results
+1. line 17 - gets the solution from euler1 (a simple recursive function, not a process).
+1. line 18 - messages caller, sending it the results
 1. line 19 - euler terminates.
 1. lines 23-24 - caller gets the message from euler and wakes up. Upon getting a message, it displays the results.
 1. line 25 - caller terminates.
 
 ```erlang
-% Euler1 in Erlang
-
--module(foo).
--export([main/0, caller/1, euler/0]).
-
-main() ->
-    Euler_PID = spawn(foo, euler, []),
-    spawn(foo, caller, [Euler_PID]).
-
-euler1(0, Acc) -> Acc;
-euler1(X, Acc) when X rem 3 == 0; X rem 5 == 0 ->
-    euler1(X-1, Acc+X);
-euler1(X, Acc) -> euler1(X-1, Acc).
-
-euler() ->
-    receive {N, Caller_PID} ->
-        Result = euler1(N, 0),
-        Caller_PID ! {result, Result}
-    end.
-
-caller(Euler_PID) ->
-    Euler_PID ! {999, self()},
-    receive {result, Result} ->
-        io:format("~p~n", [Result])
-    end.
+1   % Euler1 in Erlang
+2
+3   -module(foo).
+4   -export([main/0, caller/1, euler/0]).
+5
+6   main() ->
+7       Euler_PID = spawn(foo, euler, []),
+8       spawn(foo, caller, [Euler_PID]).
+9
+10  euler1(0, Acc) -> Acc;
+11  euler1(X, Acc) when X rem 3 == 0; X rem 5 == 0 ->
+12      euler1(X-1, Acc+X);
+13  euler1(X, Acc) -> euler1(X-1, Acc).
+14
+15  euler() ->
+16      receive {N, Caller_PID} ->
+17          Result = euler1(N, 0),
+18          Caller_PID ! {result, Result}
+19      end.
+20
+21  caller(Euler_PID) ->
+22      Euler_PID ! {999, self()},
+23      receive {result, Result} ->
+24          io:format("~p~n", [Result])
+25      end.
 ```
 
 I'll be honest - it took me days to write this simple example. I had to deconstruct a lot of Erlang HelloWorlds to figure out how this language works. Be prepared for a very steep learning curve. One of the things that really tripped me up is that a process can receive messages with multiple signatures. The arguments listed for the process are its constructor arguments, but a process is blocked at receive can accept a completely different set of arguments. Notice that line 7 calls euler's constructor with no arguments; then line 22 calls euler, blocked at line 16, with 2 arguments.
