@@ -2,6 +2,7 @@ Julia, a new language introduced in 2011(?), attempts to be a high-level, high-p
 
 Here's a simple imperative version of Euler1. It took me maybe 15 minutes to write this code - five minutes to get the syntax, and ten minutes to make sense of the cryptic compiler errors. Note the return value is simply the value of the last line of a function:
 
+```julia
 # Euler1 in Julia
 
 function euler1(n)
@@ -15,8 +16,11 @@ function euler1(n)
 end
 
 print ( euler1(999), "\n" )
+```
+
 Here's a functional version that uses tail recursion with an accumulator. One of the main points here is that the function euler() is deterministic - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be O(n) instead of O(n!). In English, this means that your program will probably not crash even for hugely recursive calls.
 
+```julia
 # Euler1 in Julia
 
 function euler(n, acc)
@@ -34,8 +38,11 @@ function Euler1(n)
 end
 
 println (Euler1(999))
+```
+
 Here's another version using a Quicksort-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, euler() returns euler() calculated on the half of the list before the pivot element, euler() calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. Note the short-circuit conditional in the middle of that mess. Oddly, I couldn't get the right answer without defining the variables pre, post, and i, even though they are never manipulated. This code demonstrates Julia's range generation and array slicing. Arrays in Julia are 1-based.
 
+```julia
 # Euler1 in Julia
 
 function euler1(L)
@@ -52,8 +59,11 @@ function euler1(L)
 end
 
 println (euler1( [1:999] ))
+```
+
 Julia's implementation of Functional programming puts a big smile on my face. It's so straightforward and clean, it couldn't really be any simpler. First-class functions, lambdas, map, filter, reduce... everything in its right place:
 
+```julia
 # Euler1 in Julia
 
 myMap = x -> x
@@ -67,8 +77,11 @@ function euler1(n)
 end
 
 println ( euler1(999) )
+```
+
 Julia has support for symmetric coroutines, a sort of producer/consumer paradigm. Producers are like lightweight threads that go to sleep when they are not executing:
 
+```julia
 # Euler1 in Julia
 
 function euler()
@@ -97,8 +110,12 @@ function euler1(n)
 end
 
 println (euler1(1000))
+```
+
 Julia has an online REPL that lets you can kick its tires without installing anything - http://julia.forio.com/repl.htm. It seems like a great idea, though I didn't have a lot of luck with it - it kept locking up on me. Instead, I opted to install it from source using these directions. The process was simple, though it took hours to compile on my netbook. To run your code, simply pass it as an argument to the runtime:
 
+```bash
 $ julia euler1.j
 233168
 $
+```
