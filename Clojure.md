@@ -1,6 +1,6 @@
-Clojure, introduced in 2007, is an interesting beast – a Lisp for the JVM. Not only will you be able to sneak a Lisp into your workplace, but it is a first-class citizen, able to utilize all your existing Java libraries. Clojure is distributed simply as a jar file that you add to your JVM. Give it a try!
+[Clojure](http://clojure.org/), introduced in 2007, is an interesting beast – a [Lisp](http://gdm9000.wordpress.com/2012/07/05/lisp/) for the [JVM](http://en.wikipedia.org/wiki/Java_virtual_machine). Not only will you be able to sneak a Lisp into your workplace, but it is a first-class citizen, able to utilize all your existing [Java](http://gdm9000.wordpress.com/2011/10/27/305/) libraries. Clojure is distributed simply as a jar file that you add to your JVM. Give it a try!
 
-Here is Euler1 in Clojure. It uses a list comprehension and reduce. It looks even simpler than my first Lisp example; Clojure has a range function built in, for example:
+Here is [Euler1](http://projecteuler.net/problem=1) in Clojure. It uses a [list comprehension](http://en.wikipedia.org/wiki/List_comprehension#Clojure) and _reduce_. It looks even simpler than my first Lisp example; Clojure has a _range_ function built in, for example:
 
 ```clojure
 ; Euler1 in Clojure
@@ -13,7 +13,7 @@ Here is Euler1 in Clojure. It uses a list comprehension and reduce. It looks eve
 (pr (euler1 1000))
 ```
 
-Here is another version, which took me an hour to write. It’s analogous to my Standard ML version, which uses tail recursion and an accumulator. Notice also the multiple method signatures for euler1() – the first one takes one param while the second takes two. This lets us internally initialize an accumulator for our recursion:
+Here is another version, which took me an hour to write. It’s analogous to my [Standard ML](http://gdm9000.wordpress.com/2011/11/23/standard-ml/) version, which uses [tail recursion](http://paulbarry.com/articles/2009/08/30/tail-call-optimization) and an accumulator. Notice also the multiple method signatures for _euler1()_ – the first one takes one param while the second takes two. This lets us internally initialize an accumulator for our recursion:
 
 ```clojure
 ; Euler1 in Clojure
@@ -48,7 +48,7 @@ Here’s a rewrite of my third Lisp example, in which I recursively pass around 
 (pr (euler1 1000))
 ```
 
-Let’s write a Quicksort variant – break the list up into halves and a middle element, call euler1() recursively on both halves, and return a value for the middle element plus the return value of both halves. I couldn’t find an array slicing function, so let’s also roll our own. This version also shows the use of local variables with the let statement:
+Let’s write a [Quicksort](http://en.wikipedia.org/wiki/Quicksort) variant – break the list up into halves and a middle element, call _euler1()_ recursively on both halves, and return a value for the middle element plus the return value of both halves. I couldn’t find an [array slicing](http://en.wikipedia.org/wiki/Array_slicing) function, so let’s also roll our own. This version also shows the use of local variables with the _let_ statement:
 
 ```clojure
 ; Euler1 in Clojure
@@ -77,7 +77,7 @@ Let’s write a Quicksort variant – break the list up into halves and a middle
 (println (euler1 (range 1000)))
 ```
 
-Here’s a version in which I define my own map/filter/reduce functions, and then simply apply them. Map’s only purpose here is for illustration, since it returns itself. Map and filter demonstrates use of a lambda – an anonymous function. Note that there is no recursion or looping involved:
+Here’s a version in which I define my own _map/filter/reduce_ functions, and then simply apply them. _Map_’s only purpose here is for illustration, since it returns itself. _Map_ and _filter_ demonstrates use of a [lambda](http://en.wikipedia.org/wiki/Anonymous_function) – an anonymous function. Note that there is no recursion or looping involved:
 
 ```clojure
 ; Euler1 in Clojure
@@ -99,7 +99,7 @@ Here’s a version in which I define my own map/filter/reduce functions, and the
 (pr (euler1 (range 1000)))
 ```
 
-Functions in Clojure are first-class, meaning they are as easy to manipulate as data. Let’s build off the previous example, but this time we’ll store our map/filter/reduce functions in a list. We’ll pass the functions and the integers into euler1(), and recursively apply the first function to the integers until the function list is empty:
+Functions in Clojure are [first-class](http://en.wikipedia.org/wiki/First-class_function), meaning they are as easy to manipulate as data. Let’s build off the previous example, but this time we’ll store our _map/filter/reduce_ functions in a list. We’ll pass the functions and the integers into _euler1(), and recursively apply the first function to the integers until the function list is empty:
 
 ```clojure
 ; Euler1 in Clojure
@@ -123,7 +123,7 @@ Functions in Clojure are first-class, meaning they are as easy to manipulate as 
 (pr (euler1 [myMap myFilter myReduce] (range 1000)))
 ```
 
-Here’s one more – an elegant algorithm based on an observation by little Carl Friedrich Gauss – http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx. It operates in O(1) constant time. Don’t sweat it if this seems inscrutable; click the blog link above for an explanation. I couldn’t find an exponent function, so I rolled my own. Also, Lisps seem to suck at making long math expressions legible, so I’ve attempted to clarify it with indentation:
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation. I couldn’t find an exponent function, so I rolled my own. Also, Lisps seem to suck at making long math expressions legible, so I’ve attempted to clarify it with indentation:
 
 ```clojure
 ; Euler1 in Clojure
@@ -151,11 +151,11 @@ Here’s one more – an elegant algorithm based on an observation by little Car
 (pr (euler1 999))
 ```
 
-One of Lisp’s greatest claims to fame is its regular syntax. It may appear illegible at first, but Lisp is not designed for human-readability – it’s designed for machine-readability. Unlike other languages where your code is written as a bunch of text, Lisp is written as collection of syntax symbols having a regular grammar. Lisp also has a precompilation stage called macros which generate and substitute code using user-defined routines, allowing you to extend the language arbitrarily. What does all this mean? Since I’m a macro novice myself, I’ll borrow some material from this StackOverflow answer. Let’s say you’re fond of the Python lisp comprehension syntax:
+One of Lisp’s greatest claims to fame is its regular syntax. It may appear illegible at first, but Lisp is not designed for _human-readability_ – it’s designed for _machine-readability_. Unlike other languages where your code is written as a bunch of text, Lisp is written as collection of syntax symbols having a regular grammar. Lisp also has a precompilation stage called [macros](http://www.apl.jhu.edu/~hall/Lisp-Notes/Macros.html) which generate and substitute code using user-defined routines, allowing you to extend the language arbitrarily. What does all this mean? Since I’m a macro novice myself, I’ll borrow some material from [this StackOverflow answer](http://stackoverflow.com/a/4621882/105101). Let’s say you’re fond of the Python lisp comprehension syntax:
 ```python
     S = [x for x in range(1000) if x%3==0 or x%5==0]
 ```
-Well, Clojure doesn’t have anything like that, but don’t despair – Clojure lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. I’ve colored the function parameters and arguments passed in for ease of illustration. Notice we do nothing with the tokens for, in, and conditional – they exist merely as part of our list comprehension’s grammar:
+Well, Clojure doesn’t have anything like that, but don’t despair – Clojure lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. I’ve colored the function parameters and arguments passed in for ease of illustration. Notice we do nothing with the tokens _for_, _in_, and _conditional_ – they exist merely as part of our list comprehension’s grammar:
 
 ```clojure
 ; Euler1 in Clojure
@@ -185,7 +185,7 @@ $ java clojure.main euler1.clj
 233168
 ```
 
-For those following along with cygwin, be careful. Java doesn’t understand cygwin paths – they’ll need to be converted first:
+For those following along with [cygwin](http://www.cygwin.com/), be careful. Java doesn’t understand cygwin paths – they’ll need to be converted first:
 
 ```bash
 $ java -jar `cygpath -m /usr/share/java/clojure.jar` euler1.clj
