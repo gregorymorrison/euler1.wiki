@@ -43,6 +43,6 @@ I'll be using Linux for my coding. For each language, I'll be detailing my exper
 * [Io](https://github.com/gdm9000/euler1/wiki/Io)
 * [Java](https://github.com/gdm9000/euler1/wiki/Java)
 * [JavaScript](https://github.com/gdm9000/euler1/wiki/JavaScript)
-* [JOCaml](https://github.com/gdm9000/euler1/wiki/JOCaml)
 * [Julia](https://github.com/gdm9000/euler1/wiki/Julia)
 * [Kaya](https://github.com/gdm9000/euler1/wiki/Kaya)
+* [Kaya](https://github.com/gdm9000/euler1/wiki/Lisp)
