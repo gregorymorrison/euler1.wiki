@@ -155,19 +155,19 @@ One of Lisp’s greatest claims to fame is its regular syntax. It may appear ill
 ```python
     S = [x for x in range(1000) if x%3==0 or x%5==0]
 ```
-Well, Clojure doesn’t have anything like that, but don’t despair – Clojure lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. I’ve colored the function parameters and arguments passed in for ease of illustration. Notice we do nothing with the tokens _for_, _in_, and _conditional_ – they exist merely as part of our list comprehension’s grammar:
+Well, Clojure doesn’t have anything like that, but don’t despair – Clojure lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. I’ve attempted to use emojis to show how the the function parameters map to the arguments passed in for ease of illustration. Notice we do nothing with the tokens _in_ and _conditional_ – they exist merely as part of our list comprehension’s grammar:
 
-```clojure
+ 
 ; Euler1 in Clojure
 
-(defmacro lcomp [:zap:expression:zap: for var in list conditional conditional-test]
-    `(for [~var ~list :when ~conditional-test] ~expression))
+(defmacro lcomp [⚡️expression⚡️ 🍰for🍰 🌵var🌵 🅰️in🅰️ 🗡list🗡 🌍conditional🌍 🇬🇦conditional-test🇬🇦]
+    `(🍰for🍰 [~🌵var🌵 ~🗡list🗡 :when ~🇬🇦conditional-test🇬🇦] ~⚡️expression⚡️))
 
 (defn mod-3-5 [n]
     (or (=(mod n 3)0) (=(mod n 5)0)))
 
-(prn (reduce + (lcomp x for x in (range 1000) if (mod-3-5 x))))
-```
+(prn (reduce + (lcomp ⚡️x⚡️ 🍰for🍰 🌵x🌵 🅰️in🅰️ 🗡(range 1000)🗡 🌍if🌍 🇬🇦(mod-3-5 x)🇬🇦)))
+
 
 The following code is what is generated in my environment, returned by the macro and substituted for the original tokens:
 
