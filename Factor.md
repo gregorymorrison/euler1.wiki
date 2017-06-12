@@ -22,6 +22,7 @@ Let's break it down.
 
 mod3_5? takes an integer argument and returns a boolean:
 
+|---|---|
 |1. First, a test for modulo 3 gets pushed on the stack.|( n [ 3 divisor? ] )|
 |2. Next, a test for modulo 5 gets pushed on the stack.|( n [ 3 divisor? ] [ 5 divisor? ] )|
 |3. Next, the bi operator pops the two functions and the integer, performs both tests on the integer passed in, and pushes the boolean results of each.|( ? ? )|
