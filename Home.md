@@ -29,3 +29,4 @@ I'll be using Linux for my coding. For each language, I'll be detailing my exper
 * [Dart](https://github.com/gdm9000/euler1/wiki/Dart)
 * [Erlang](https://github.com/gdm9000/euler1/wiki/Erlang)
 * [Excel](https://github.com/gdm9000/euler1/wiki/Excel)
+* [F#](https://github.com/gdm9000/euler1/wiki/FSharp)
