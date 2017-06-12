@@ -22,11 +22,12 @@ Let's break it down.
 
 mod3_5? takes an integer argument and returns a boolean:
 
-|---|---|
-|1. First, a test for modulo 3 gets pushed on the stack.|( n [ 3 divisor? ] )|
-|2. Next, a test for modulo 5 gets pushed on the stack.|( n [ 3 divisor? ] [ 5 divisor? ] )|
-|3. Next, the bi operator pops the two functions and the integer, performs both tests on the integer passed in, and pushes the boolean results of each.|( ? ? )|
-|4. Finally, or pops the two boolean results and pushes its return value, another boolean.|( ? )|
+| Operation | Stack |
+| --- | --- |
+| 1. First, a test for modulo 3 gets pushed on the stack. | ( n [ 3 divisor? ] ) |
+| 2. Next, a test for modulo 5 gets pushed on the stack. | ( n [ 3 divisor? ] [ 5 divisor? ] ) |
+| 3. Next, the bi operator pops the two functions and the integer, performs both tests on the integer passed in, and pushes the boolean results of each. | ( ? ? ) |
+| 4. Finally, or pops the two boolean results and pushes its return value, another boolean. | ( ? ) |
 mod3_5 takes an integer and returns an integer. Our goal here is to return n if n is divisible by 3 or 5, else 0. The ? conditional operator can perform this test, and requires the following on the stack in this order - a boolean, a true return value, and a false return value. This function starts out with the stack ( n ), and we need to convert it to ( ? n 0 ). So:
 
 1. First, duplicate the top element, so that mod3_5? has something to test:	( n n )
