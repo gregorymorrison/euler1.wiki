@@ -56,15 +56,15 @@ However, there's also a lot to like. For example. XSL can easily be used for [me
   <!-- Main procedure -->
   <xsl:template match="/">
 
-   <!-- define variable to capture return value -->
-   <xsl:variable name="result">
+    <!-- define variable to capture return value -->
+    <xsl:variable name="result">
       <xsl:call-template name="euler1">
         <xsl:with-param name="endAt">1000</xsl:with-param>
       </xsl:call-template>
     </xsl:variable>
 
     <!-- print solution -->
-<xsl:value-of select="$result"/>
+    <xsl:value-of select="$result"/>
   </xsl:template>
 
 </xsl:stylesheet>
