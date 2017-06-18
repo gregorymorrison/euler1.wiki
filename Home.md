@@ -56,6 +56,7 @@ I'll be using Linux for my coding. For each language, I'll be detailing my exper
 * [OCaml](https://github.com/gdm9000/euler1/wiki/OCaml)
 * [Octave](https://github.com/gdm9000/euler1/wiki/Octave)
 * [Oz](https://github.com/gdm9000/euler1/wiki/Oz)
+* [PARI/GP](https://github.com/gdm9000/euler1/wiki/PARI GP)
 * [Pascal](https://github.com/gdm9000/euler1/wiki/Pascal)
 * [Perl](https://github.com/gdm9000/euler1/wiki/Perl)
 * [PHP](https://github.com/gdm9000/euler1/wiki/PHP)
