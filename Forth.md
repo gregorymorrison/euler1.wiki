@@ -29,17 +29,17 @@ Once I put the time into understanding the language, it took me maybe an hour to
 
 Let's break it down. I'll draw the stack contents at each step, as a list with the top at the right:
 
-Line 3: the declaration of subroutine Euler1, which is commented to use one stack variable and add one stack variable. When called, _S_ will contain one value, _n_, the iteration size.  _S =>n_
-Line 4: Initialize an accumulator variable - add 0 to the stack.  _S =>n 0_
-Line 5: We need _n_ available for the loop, so swap the top two stack values.  S =>0 n
-Line 6: A do loop expects two arguments, _start_ and _end_. The parser finds one hardcoded argument, _1_, so it looks on the stack for the other. It finds and pops _n_. Remember - this is postfix, so it will be looping from 1 up to _n_.  _S =>0_
-Line 7: Our postfix Mod3/Mod5 test. _I_ is the implicit loop index. These operations have all the arguments they need, so nothing is read from the stack. The end result is pushed onto it.  _S =>0 false_
-Line 8: The IF test expects a boolean. None is provided in the code, so it looks for one on the stack.  _S =>0_
-Line 9: When Mod3/Mod5 is true, this is executed. The addition operator expects two arguments. One is provided, so the other is popped from the stack. The result is pushed onto the stack.  _S => 3_
-Line 10: Keep looping. The semicolon completes the subroutine declaration.
-Line 12: Push an iteration size onto the stack, then call Euler1.  _S => 1000_
-Line 13: Pop and print the stack top, which is the result.  _S =>_
-Line 14: _Bye_ exits the runtime.
+1. Line 3: the declaration of subroutine Euler1, which is commented to use one stack variable and add one stack variable. When called, _S_ will contain one value, _n_, the iteration size.  _S =>n_
+1. Line 4: Initialize an accumulator variable - add 0 to the stack.  _S =>n 0_
+1. Line 5: We need _n_ available for the loop, so swap the top two stack values.  S =>0 n
+1. Line 6: A do loop expects two arguments, _start_ and _end_. The parser finds one hardcoded argument, _1_, so it looks on the stack for the other. It finds and pops _n_. Remember - this is postfix, so it will be looping from 1 up to _n_.  _S =>0_
+1. Line 7: Our postfix Mod3/Mod5 test. _I_ is the implicit loop index. These operations have all the arguments they need, so nothing is read from the stack. The end result is pushed onto it.  _S =>0 false_
+1. Line 8: The IF test expects a boolean. None is provided in the code, so it looks for one on the stack.  _S =>0_
+1. Line 9: When Mod3/Mod5 is true, this is executed. The addition operator expects two arguments. One is provided, so the other is popped from the stack. The result is pushed onto the stack.  _S => 3_
+1. Line 10: Keep looping. The semicolon completes the subroutine declaration.
+1. Line 12: Push an iteration size onto the stack, then call Euler1.  _S => 1000_
+1. Line 13: Pop and print the stack top, which is the result.  _S =>_
+1. Line 14: _Bye_ exits the runtime.
 
 Here's a recursive version. It took me a couple hours to write this. I thought after doing the previous example that I would fly through this, but such was not the case. I found I tripped on the postfix quite a bit, and I actually had to diagram in comments what was in the stack at all times. Forth actually has a large number of stack manipulation operations, but for purpose of illustration I am limiting myself to only the bare minimum - _DUP, DROP, SWAP_, and _OVER_. The current stack contents are included as comments following each line:
 
