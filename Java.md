@@ -1,7 +1,8 @@
-I wanted to write a representative version of Euler1 in Java, a pure Object-Oriented language developed in 1995 by Sun, but I failed. It turns out that this is a stupid idea - OOP is just overkill for what is essentially a simple function. There is no benefit to construing a simple function in terms of classes. This is the problem with languages like Java and Haskell that rigidly enforce purity – there will always be edge cases that require you to subvert the paradigm.
+I wanted to write a representative version of [Euler1](http://projecteuler.net/problem=1) in [Java](http://www.oracle.com/technetwork/java/index.html), a pure [Object-Oriented](http://en.wikipedia.org/wiki/Object-oriented_programming) language developed in 1995 by Sun, but I failed. It turns out that this is a stupid idea - OOP is just overkill for what is essentially a simple function. There is no benefit to construing a simple function in terms of classes. This is the problem with languages like Java and [Haskell](http://gdm9000.wordpress.com/2011/10/15/haskell/) that rigidly enforce purity – there will always be edge cases that require you to subvert the paradigm.
 
 Anyway, here is my attempt – a class with members, a constructor, and a method. Obviously overkill, but it is cleanly defined. Java is my bread and butter language, so it took me only a minute to write the following:
 
+~~~java
 // Euler1 in Java
 
 class Euler1 {
@@ -33,8 +34,12 @@ class Euler1 {
         System.out.println(euler1.getResult());
     }
 }
+~~~
+
 To run this, compile to bytecode using the java compiler, then execute the resultant class file:
 
+~~~bash
 $ javac Euler1.java
 $ java Euler1
 233168
+~~~
