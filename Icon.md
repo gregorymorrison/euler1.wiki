@@ -1,6 +1,6 @@
 Introduced in 1977
 
-```
+~~~icon
 # Euler1 in Icon
 
 procedure euler1(size)
@@ -16,11 +16,9 @@ end
 procedure main()
     write(euler1(999))
 end
-```
+~~~
 
-asdfasdf
-
-```
+~~~bash
 $ icont -s euler1.icn
 
 Translating:
@@ -32,4 +30,4 @@ Linking:
 $ ./euler1 
 233168 
 $
-```
+~~~
