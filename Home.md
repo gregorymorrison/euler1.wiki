@@ -58,6 +58,7 @@ I'll be using Linux for my coding. For each language, I'll be detailing my exper
 * [Oz](https://github.com/gdm9000/euler1/wiki/Oz)
 * [PARI-GP](https://github.com/gdm9000/euler1/wiki/PARI-GP)
 * [Pascal](https://github.com/gdm9000/euler1/wiki/Pascal)
+* [Pawn](https://github.com/gdm9000/euler1/wiki/Pawn)
 * [Perl](https://github.com/gdm9000/euler1/wiki/Perl)
 * [PHP](https://github.com/gdm9000/euler1/wiki/PHP)
 * [Pike](https://github.com/gdm9000/euler1/wiki/Pike)
