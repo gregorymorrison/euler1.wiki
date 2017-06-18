@@ -1,6 +1,4 @@
-
-asdfg
-
+~~~haxe
 // Euler1 in Haxe
 
 class Euler1 {
@@ -17,11 +15,15 @@ class Euler1 {
         neko.Lib.print( euler(1000)+"\n" );
     }
 }
+~~~
+
 Download and install the Linux installer and execute.
 
 http://sness.blogspot.com/2008/06/libpcreso3.html
 
+~~~bash
 $ haxe -main Euler1 -neko Euler1.n
 $ neko Euler1.n
 233168
 $
+~~~
