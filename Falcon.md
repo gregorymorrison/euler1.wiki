@@ -128,7 +128,7 @@ request.callback()
 
 Falcon also touts [tabular programming](http://falconpl.org/index.ftd?page_id=sitewiki&prj_id=_falcon_site&sid=wiki&pwid=Survival%20Guide&wid=Survival%3ATabular+programming), which presents a table-centric way to store and interact with your data and business rules. The _Table_ class allows you to update cells, iterate through rows, access cells by index or name, and stores heterogeneous content. In the following slightly contrived example, I've defined a formula table, which has columns for a string, a function object, a parameter, and a return value. I add two functions, _euler1()_ and _foo()_, and then have some minor interaction with the table and a row:
 
-~~~
+~~~python
 function euler1()
     result = 0
     for i in [1 : self.size]
