@@ -118,6 +118,8 @@ Here's a version in which I define my own _map/filter/reduce_ functions using la
 ~~~
 
 Functions in Lisp are [first-class](http://en.wikipedia.org/wiki/First-class_function), meaning they are as easy to manipulate as data. Let's build off the previous example, but this time we'll store our _map/filter/reduce_ functions in a list. We'll pass the functions and the integers into _Euler1()_, and recursively apply the first function to the integers until the function list is empty:
+
+~~~lisp
 #!/usr/bin/clisp
 ; Euler1 in lisp
 
