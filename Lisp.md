@@ -172,7 +172,6 @@ One of Lisp's greatest claims to fame is its regular syntax. It may appear illeg
 ~~~
 Well, Lisp doesn't have anything like that, but don't despair - Lisp lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. I've colored the function parameters and arguments passed in for ease of illustration. Notice we do nothing with the tokens _for_ and _in_ - they exist merely as part of our list comprehension's grammar:
 
-~~~lisp
 #!/usr/bin/clisp
 ; Euler1 in lisp 
 
@@ -201,7 +200,6 @@ Well, Lisp doesn't have anything like that, but don't despair - Lisp lets you ro
     (or (= (mod n 3) 0) (= (mod n 5) 0)))
 
 (print (reduce #'+ (lcomp :baby_chick:x:baby_chick: :bug:for:bug: :beetle:x:beetle: :fish:in:fish: :hamster:(range 1 999):hamster: :camel:if:camel: :cherry_blossom:(mod-3-5 x):cherry_blossom:)))
-~~~
 
 The following code is what is generated in my environment, returned by the macro and substituted for the original tokens:
 
