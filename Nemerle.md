@@ -1,7 +1,8 @@
-From Wikipedia: Nemerle is a general-purpose high-level statically typed programming language for the .NET platform. It offers functional, object-oriented and imperative features. It has a simple C#-like syntax and a powerful metaprogramming system. Nemerle, introduced in 2003, has optional typing, optional classes, optional functions. You can write your code in C# style, ML style, etc.
+From [Wikipedia](http://en.wikipedia.org/wiki/Nemerle): _[Nemerle](http://nemerle.org/wiki/index.php?title=Main_Page) is a general-purpose high-level statically typed programming language for the [.NET](http://msdn.microsoft.com/en-us/netframework) platform. It offers [functional](http://en.wikipedia.org/wiki/Functional_programming), [object-oriented](http://en.wikipedia.org/wiki/Object-oriented_programming) and [imperative](http://en.wikipedia.org/wiki/Imperative_programming) features. It has a simple [C#](http://gdm9000.wordpress.com/2011/11/05/c-2/)-like syntax and a powerful [metaprogramming](http://en.wikipedia.org/wiki/Metaprogramming) system_. Nemerle, introduced in 2003, has optional typing, optional classes, optional functions. You can write your code in C# style, [ML](http://gdm9000.wordpress.com/2011/11/23/standard-ml/) style, etc.
 
-I didn't have too bad a time writing this version of Euler1; it's a direct translation of my Standard ML version. It took maybe an hour to get the compiler to stop complaining:
+I didn't have too bad a time writing this version of [Euler1](http://projecteuler.net/problem=1); it's a direct translation of my [Standard ML](http://gdm9000.wordpress.com/2011/11/23/standard-ml/) version. It took maybe an hour to get the compiler to stop complaining:
 
+```ocaml
 // Euler1 in Nemerle
 using System.Console;
 
@@ -15,7 +16,11 @@ def Euler1(x: int, acc=0: int): int {
 };
 
 WriteLine( Euler1(999) );
-And here's an OOP version. I modified just enough of my first C# version to get it to compile. It's mostly the same, though by default member variables are constant and need to be declared mutable:
+```
+
+And here's an [OOP](http://en.wikipedia.org/wiki/Object-oriented_programming) version. I modified just enough of my first C# version to get it to compile. It's mostly the same, though by default member variables are constant and need to be declared mutable:
+
+```ocaml
 // Euler1 in Nemerle
 using System.Console;
 
@@ -42,8 +47,11 @@ class Euler1 {
         WriteLine(euler1.result);
     }
 }
-To execute, I used Mono.  I simply used Yum to install mono-basic.i686. Then, I compiled my code with Nemerle's compiler ncc and executed it with mono:
+```
 
+To execute, I used [Mono](http://www.mono-project.com/Main_Page).  I simply used [Yum](http://fedoraproject.org/wiki/Yum) to install _mono-basic.i686_. Then, I compiled my code with Nemerle's compiler [ncc](http://nemerle.org/wiki/index.php?title=Compiling_programs) and executed it with _mono_:
+
+```bash
 $ ncc euler1.n
 
 $ mono out.exe
