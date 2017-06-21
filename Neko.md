@@ -1,4 +1,6 @@
 sdfg
+
+```javascript
 // Euler1 in Neko
 
 var euler1 = function(size) {
@@ -14,9 +16,13 @@ var euler1 = function(size) {
 }
 
 $print(euler1(999) + "\n");
+```
+
 sdfg
 
+```bash
 $ nekoc euler1.neko
 $ neko euler1.n
 233168
 $
+```
