@@ -170,7 +170,7 @@ One of Lisp's greatest claims to fame is its regular syntax. It may appear illeg
 ~~~python
     S = [x for x in range(1000) if x%3==0 or x%5==0]
 ~~~
-Well, Lisp doesn't have anything like that, but don't despair - Lisp lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. I've colored the function parameters and arguments passed in for ease of illustration. Notice we do nothing with the tokens _for_ and _in_ - they exist merely as part of our list comprehension's grammar:
+Well, Lisp doesn't have anything like that, but don't despair - Lisp lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. Notice we do nothing with the tokens _for_ and _in_ - they exist merely as part of our list comprehension's grammar:
 
 ~~~lisp
 #!/usr/bin/clisp
