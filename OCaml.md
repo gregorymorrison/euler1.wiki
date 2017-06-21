@@ -16,7 +16,7 @@ Printf.printf "%d\n" (euler 998);;
 
 My version of Euler1 is probably not the most compact or idiomatic; I've only spent a few hours with this language. I imagine there are built-in facilities I could have used to shorten my code. Inspired no doubt by [Python](http://gdm9000.wordpress.com/2011/10/15/python/), the Ocaml community is making an effort to create a distribution with all kinds of bells and whistles - [Batteries Included](http://batteries.forge.ocamlcore.org/), which I'm sure would have shortened my code.
 
-It took me ~3 or 4 hours to write this - not that bad. One thing that stumps me - why does euler(998) work instead of euler(999) ? Someone please solve this for me!
+It took me ~3 or 4 hours to write this - not that bad. One thing that stumps me - why does _euler(998)_ work instead of _euler(999)_? Someone please solve this for me!
 
 To get Ocaml on Fedora, simply _yum install ocaml_. Ocaml has a few ways to execute your code. Its compiler has an option to bundle an Ocaml runtime with your code for distribution - nice! Here I simply execute my program as a script:
 
