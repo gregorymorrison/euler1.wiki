@@ -38,8 +38,9 @@ printf("%i\n", Euler1(999));
 quit;
 ```
 
-Here’s another version using a Quicksort-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, euler1() returns euler1() calculated on the half of the list before the pivot element, euler1() calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. Nickle does have arrays, but it doesn't seem to have array operations such as generating an array or slicing them, so I've rolled my own:
+Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler1()_ returns _euler1()_ calculated on the half of the list before the pivot element, _euler1()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. Nickle does have arrays, but it doesn't seem to have array operations such as generating an array or slicing them, so I've rolled my own:
 
+```c
 /* Euler1 in Nickle */
 
 /* generates a list of integers from 1 to size */
@@ -83,8 +84,11 @@ int function euler1(ints) {
 
 printf("%i\n", euler1( range(999) ));
 quit;
-Here’s one more – an elegant algorithm based on an observation by little Carl Friedrich Gauss – http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx. It operates in O(1) constant time. Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+```
 
+Here’s one more – an elegant algorithm based on an [observation](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+
+```c
 /* Euler1 in Nickle */
 
 int function mySum(n, size) {
@@ -97,8 +101,12 @@ int function Euler1(size) {
 
 printf("%i\n", Euler1(999));
 quit;
+```
+
 To execute, simply yum-install nickle, then execute your code by passing it in to the runtime as an argument:
 
+```bash
 $ nickle euler1.n
 233168
 $
+```
