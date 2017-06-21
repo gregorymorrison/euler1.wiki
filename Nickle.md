@@ -1,7 +1,8 @@
-Nickle, introduced in 2001, is an evolution of the Linux calculator utility, bc. As such, it is a general-purpose language designed for numeric processing - a desk calculator on steroids. It includes just enough functionality to get math done - namespaces, arrays, file I/O, threads, etc; while dispensing with unnecessary baggage - regular expressions, OOP, GUIs, etc. This is straight C-style procedural territory, folks. Its basic use case is as an interactive session, with REPL-like functionality such as history and a debugger.
+[Nickle](http://nickle.org/), introduced in 2001, is an evolution of the Linux calculator utility, [bc](http://gdm9000.wordpress.com/2012/07/29/bc/). As such, it is a general-purpose language designed for numeric processing - a desk calculator on steroids. It includes just enough functionality to get math done - namespaces, arrays, file I/O, threads, etc; while dispensing with unnecessary baggage - regular expressions, OOP, GUIs, etc. This is straight [C](http://gdm9000.wordpress.com/2011/10/18/c/)-style procedural territory, folks. Its basic use case is as an interactive session, with [REPL](http://en.wikipedia.org/wiki/Read–eval–print_loop)-like functionality such as history and a debugger.
 
-Here's a variant of Euler1 in Nickle. There's nothing unfamiliar here - it's straight procedural C/JavaScript-style code, complete with C's string formatting. It took me maybe 10 minutes to write this, my first attempt with Nickle:
+Here's a variant of [Euler1](http://projecteuler.net/problem=1) in Nickle. There's nothing unfamiliar here - it's straight procedural C/[JavaScript](http://gdm9000.wordpress.com/2011/12/29/javascript/)-style code, complete with C's string formatting. It took me maybe 10 minutes to write this, my first attempt with Nickle:
 
+```c
 /* Euler1 in Nickle */
 
 int function Euler(size) {
@@ -14,8 +15,11 @@ int function Euler(size) {
 
 printf("%i\n", Euler(1000));
 quit;
-Here's a functional version that uses tail recursion with an accumulator. One of the main points here is that the function euler() is deterministic - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be O(n) instead of O(n!). In English, this means that your program will probably not crash even for hugely recursive calls.
+```
 
+Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be _O(n)_ instead of _O(n!)_. In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```c
 /* Euler1 in Nickle */
 
 int function euler(n, acc) {
@@ -32,6 +36,8 @@ int function Euler1(size) { return euler(size,0); }
 
 printf("%i\n", Euler1(999));
 quit;
+```
+
 Here’s another version using a Quicksort-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, euler1() returns euler1() calculated on the half of the list before the pivot element, euler1() calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. Nickle does have arrays, but it doesn't seem to have array operations such as generating an array or slicing them, so I've rolled my own:
 
 /* Euler1 in Nickle */
