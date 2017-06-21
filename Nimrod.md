@@ -1,5 +1,6 @@
 Nimrod
 
+```ocaml
 # Euler1 in Nimrod
 
 proc euler1(size: Int): Int =
@@ -10,9 +11,13 @@ proc euler1(size: Int): Int =
     return retval
 
 echo euler1(999)
+```
+
 http://www.compileonline.com/compile_nimrod_online.php
 
+```bash
 $ nimrod --hints:off c euler1.nim 2>&1
 $ ./euler1
 233168
 $
+```
