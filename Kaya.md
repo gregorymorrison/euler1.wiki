@@ -1,5 +1,6 @@
 asdf
 
+~~~java
 // Euler1 in Kaya
 program euler1;
 
@@ -16,4 +17,14 @@ Int euler1(Int size) {
 Void main() {
     putStrLn( string(euler1(999)) );
 }
+~~~
+
 yum install kaya, gc, gc-devel
+
+~~~bash
+$ kayac euler1.k
+Compiling program euler1
+$ ./euler1
+233168
+$
+~~~
