@@ -21,5 +21,7 @@ print (euler(999))
 
 I look forward to investigating this language further. To install on Fedora, _yum install lua_. Then to execute, simply call your script:
 
+```bash
 $ ./euler1.lua
 233168
+```
