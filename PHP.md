@@ -1,6 +1,6 @@
 I decided to try my hand at [PHP](http://www.php.net/), a web programming language introduced in 1995. I hadn't spent any significant with this language before although I have done [ASP](http://en.wikipedia.org/wiki/Active_Server_Pages) and [JSP](http://en.wikipedia.org/wiki/JavaServer_Pages), so I figured it couldn't be that hard. I was right - this language is dead-simple. It took me five minutes to bang this version of [Euler1](http://projecteuler.net/problem=1) out, including time to install.
 
-The following is what I believe is idiomatic PHP. The language seems to have no facility for the functional paradigm - just straight imperative, folks. I saved the solution into a local variable, $result, so that I could demonstrate variable substitution in PHP's templating engine.
+The following is what I believe is idiomatic PHP. The language seems to have no facility for the functional paradigm - just straight imperative, folks. I saved the solution into a local variable, _$result_, so that I could demonstrate variable substitution in PHP's templating engine.
 
 ```php
 #!/usr/bin/php -q
