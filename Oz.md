@@ -1,5 +1,6 @@
 Oz
 
+```haskell
 % Euler1 in Oz
 
 functor
@@ -20,11 +21,15 @@ define
 
     {Application.exit 0}
 end
+```
+
 http://www.compileonline.com/compile_mozart-oz_online.php
 
 apt-get install mozart
 
+```bash
 $ ozc -c euler1.oz -o euler1.oza 2>&1
 $ ozengine euler1.oza
 233168
 $
+```
