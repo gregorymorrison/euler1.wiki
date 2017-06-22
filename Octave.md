@@ -1,6 +1,6 @@
 sdfghs
 
-```javascript
+```ada
 # Euler1 in Octave
 
 function result = euler1(size)
