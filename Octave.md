@@ -1,5 +1,6 @@
 sdfghs
 
+```javascript
 # Euler1 in Octave
 
 function result = euler1(size)
@@ -12,8 +13,12 @@ result = 0;
 end
 
 printf('%i', euler1(999))
+```
+
 sdfrg
 
+```
 $ octave -q euler1.octv
 233168
 $
+```
