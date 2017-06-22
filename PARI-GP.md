@@ -1,5 +1,6 @@
-PARI/GP
+[PARI/GP](http://pari.math.u-bordeaux.fr/)
 
+```ocaml
 # Euler1 in PARI/GP
 
 euler(n, acc) = {
@@ -11,8 +12,12 @@ euler(n, acc) = {
 euler1(size) = euler(size, 0);
 
 print (euler1(999))
+```
+
 http://www.compileonline.com/execute_pari_online.php
 
+```bash
 $ gp -q euler1.gp
 233168
 $
+```
