@@ -1,4 +1,4 @@
-Windows PowerShell, introduced in 2006, is Microsoft's attempt at a useful shell. It borrows Unix's function chaining using pipes (:)) and Unix's sigils and comparison operators (:(). It's object-oriented, and comes with drivers that let you interact directly with things like the file system, the registry, databases, etc.
+Windows PowerShell, introduced in 2006, is Microsoft's attempt at a useful shell. It borrows [Unix](http://en.wikipedia.org/wiki/Unix)'s function chaining using pipes (:)) and Unix's sigils and comparison operators (:(). It's object-oriented, and comes with drivers that let you interact directly with things like the file system, the registry, databases, etc.
 
 So, what does it look like? Here is Euler1 in an idiomatic PowerShell style. Here, the (..) range operator creates an array. This is piped to a filter that uses an anonymous function - each element of the collection is applied with the $ argument. This filtered collection is piped to sum, one of the half-dozen built-in aggregation functions, whose result is an object that includes an integer sum property. Finally, that integer property is returned by the select function:
 
