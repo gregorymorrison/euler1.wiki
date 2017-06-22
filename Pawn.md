@@ -1,5 +1,6 @@
-Pawn
+[Pawn](http://www.compuphase.com/pawn/pawn.htm)
 
+```ocaml
 // Euler1 in Pawn
 
 euler1(size) {
@@ -16,11 +17,15 @@ main()
 {
    printf("%d", euler1(1000))
 }
+```
+
 http://www.compileonline.com/compile_pawn_online.php
 
+```bash
 $ pawncc -i./ euler1.p -oeuler1.amx 2>&1
 Pawn compiler 4.0.4733                  Copyright (c) 1997-2012, ITB CompuPhase
 $ pawnrun euler1.amx
 233168
 Run time:     0.00 seconds
 $
+```
