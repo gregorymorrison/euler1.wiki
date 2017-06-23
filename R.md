@@ -1,5 +1,6 @@
-The R language, (http://www.r-project.org/), introduced in 1993, is one of the premiere languages for statistics and data analysis. It's an open source version of the earlier S language, and it features built-in functions like stats libraries and graphing tools. What does it looks like? Here's an imperative version of Euler1, which took me around 15 minutes of blundering around to write:
+The R language, (http://www.r-project.org/), introduced in 1993, is one of the premiere languages for statistics and data analysis. It's an open source version of the earlier S language, and it features built-in functions like stats libraries and graphing tools. What does it looks like? Here's an imperative version of [Euler1](http://projecteuler.net/problem=1), which took me around 15 minutes of blundering around to write:
 
+```r
 # Euler1 in R
 
 euler1 <- function(size) {
@@ -12,8 +13,11 @@ euler1 <- function(size) {
 }
 
 euler1(999)
-Here's a functional version that uses tail recursion with an accumulator. One of the main points here is that the function euler is deterministic - it will always return the same output for a given input. This is accomplished in part by the absence of any variable assignment - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be O(n) instead of O(n!). R's default recursion limit is set pretty low, so I had to increase it here.
+```
 
+Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable assignment - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be _O(n)_ instead of _O(n!)_. R's default recursion limit is set pretty low, so I had to increase it here.
+
+```r
 # Euler1 in R
 
 #Increase recursion limit
@@ -30,8 +34,11 @@ euler <- function(n, acc) {
 euler1 <- function(n) euler(n, 0)
 
 euler1(999)
-R's implementation of Functional programming puts a big smile on my face. It's so straightforward and clean, it couldn't really be any simpler. First-class functions, lambdas, map, filter, reduce... everything in its right place:
+```
 
+R's implementation of Functional programming puts a big smile on my face. It's so straightforward and clean, it couldn't really be any simpler. [First-class functions](http://en.wikipedia.org/wiki/First-class_functions), lambdas, map, filter, reduce... [everything in its right place](http://www.youtube.com/watch?v=VrpGhEVyrk0):
+
+```r
 # Euler1 in R
 
 myMap    <- function(n) n
@@ -45,7 +52,11 @@ euler1 <- function(n) {
 }
 
 euler1(999)
-Here’s another version using a Quicksort-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, euler1() returns euler1() calculated on the half of the list before the pivot element, euler1() calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. Range creation is is easy as can be, and arrays are 1-based. R returns NA for elements that don't exist in the array, so we'll need to filter out any of those with the builtin na.omit():
+```
+
+Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler1()_ returns _euler1()_ calculated on the half of the list before the pivot element, _euler1()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. Range creation is is easy as can be, and arrays are 1-based. R returns NA for elements that don't exist in the array, so we'll need to filter out any of those with the builtin _na.omit()_:
+
+```r
 # Euler1 in R
 
 #Set recursion limit
@@ -69,8 +80,11 @@ euler1 <- function (L) {
 }
 
 euler1( 1:999 )
-Here’s one more – an elegant algorithm based on an observation by little Carl Friedrich Gauss – http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx. It operates in O(1) constant time. Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+```
 
+Here’s one more – an elegant algorithm based on an [observation](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+
+```r
 # Euler1 in R
 
 mySum <- function (n, size) {
@@ -82,8 +96,12 @@ euler1 <- function (size) {
 }
 
 euler1(999)
-I didn't find R the friendliest language to work with; its error messages didn't seem that helpful. It comes with a REPL and a debugger which you'll probably find useful when orienting yourself to how R does things. To get R for Fedora, yum-install R. The language is meant to be run as an interactive console session, though it can be invoked to simply execute a script and quit. To do that, use the following arguments shown here:
+```
 
+I didn't find R the friendliest language to work with; its error messages didn't seem that helpful. It comes with a REPL and a debugger which you'll probably find useful when orienting yourself to how R does things. To get R for Fedora, _[yum](http://webcache.googleusercontent.com/search?q=cache:http://joysofprogramming.com/install-xslt-fedora-rhel/&hl=en&strip=1)-install R_. The language is meant to be run as an interactive console session, though it can be invoked to simply execute a script and quit. To do that, use the following arguments shown here:
+
+```bash
 $ R --no-save --slave < euler1.r
 [1] 233168
 $
+```
