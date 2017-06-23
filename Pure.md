@@ -12,7 +12,7 @@ euler1 n = mySum [x | x = 0..n; x mod 3 == 0 || x mod 5 == 0];
 printf "%d\n" (euler1 999);
 ```
 
-Pure has full support for functional operations. Here's an example using the canonical functions _[map](http://en.wikipedia.org/wiki/Map_(higher-order_function))_, -[filter](http://en.wikipedia.org/wiki/Filter_(higher-order_function))_, and _[fold](http://en.wikipedia.org/wiki/Fold_(higher-order_function))_. Map’s only purpose here obviously is for illustration, since it returns itself. It also demonstrates use of [lambda](http://en.wikipedia.org/wiki/Anonymous_function) - an anonymous inline function using the \ operator, and [function composition](http://en.wikipedia.org/wiki/Function_composition), where we chain together our three functions with the _$_ operator:
+Pure has full support for functional operations. Here's an example using the canonical functions _[map](http://en.wikipedia.org/wiki/Map_(higher-order_function))_, _[filter](http://en.wikipedia.org/wiki/Filter_(higher-order_function))_, and _[fold](http://en.wikipedia.org/wiki/Fold_(higher-order_function))_. Map’s only purpose here obviously is for illustration, since it returns itself. It also demonstrates use of [lambda](http://en.wikipedia.org/wiki/Anonymous_function) - an anonymous inline function using the \ operator, and [function composition](http://en.wikipedia.org/wiki/Function_composition), where we chain together our three functions with the _$_ operator:
 
 ```ocaml
 // Euler1 in Pure
