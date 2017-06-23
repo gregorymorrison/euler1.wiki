@@ -1,6 +1,6 @@
-[Python](http://www.python.org/) happens to be my favorite language. This language, introduced in 1991, is a simple, dynamic, strongly typed, multiparadigm language language known for its small syntax and large library. Although Python's philosophy is that there should only be one way to do something, the multiparadigm nature of the language allows us to write Euler1 in lots of different ways.
+[Python](http://www.python.org/) happens to be my favorite language. This language, introduced in 1991, is a simple, dynamic, strongly typed, multiparadigm language language known for its small syntax and large library. Although Python's philosophy is that [there should only be one way to do something](http://programmers.stackexchange.com/questions/96411/concrete-examples-of-pythons-only-one-way-to-do-it-maxim), the multiparadigm nature of the language allows us to write [Euler1](http://projecteuler.net/problem=1) in lots of different ways.
 
-Python does straight Procedural - the Missionary Position of paradigms:
+Python does straight [Procedural](http://en.wikipedia.org/wiki/Procedural_programming) - the [Missionary Position](http://4.bp.blogspot.com/_Q9XXt7GwWKU/TFY-gw1YLZI/AAAAAAAAEoY/DvXOvMBQzn0/s1600/cat_help.jpg) of paradigms:
 
 ```python
 #!/usr/bin/python 
@@ -18,7 +18,7 @@ def euler1(x):
 print euler1(1000)
 ```
 
-This can be made a little more elegant using Python's built-in support for iterators - generators:
+This can be made a little more elegant using Python's built-in support for iterators - [generators](http://wiki.python.org/moin/Generators):
 
 ```python
 #!/usr/bin/python
@@ -33,7 +33,7 @@ def euler1(n):
 print sum(euler1(1000))
 ```
 
-Python gives you OOP. Here's a somewhat contrived version in which I create a class with a constructor, a member variable, and a method. It's contrived because OOP is way overkill for so simple a problem:
+Python gives you [OOP](http://en.wikipedia.org/wiki/Object-oriented_programming). Here's a somewhat contrived version in which I create a class with a constructor, a member variable, and a method. It's contrived because OOP is way overkill for so simple a problem:
 
 ```python
 #!/usr/bin/python
@@ -53,7 +53,7 @@ euler1.solve()
 print euler1.result
 ```
 
-Python fully supports the Functional paradigm. Here's an example where the problem is decomposed into the canonical Lambda, Map, Filter, and Reduce. Obviously myMap() here does nothing - it merely returns what's passed in; it's just included for illustration. Notice one of the hallmarks of the Functional paradigm - no mutable state. There is no variable manipulation here - only declarations:
+Python fully supports the [Functional](http://en.wikipedia.org/wiki/Functional_programming) paradigm. Here's an example where the problem is decomposed into the canonical Lambda, Map, Filter, and Reduce. Obviously _myMap()_ here does nothing - it merely returns what's passed in; it's just included for illustration. Notice one of the hallmarks of the Functional paradigm - no mutable state. There is no variable manipulation here - only declarations:
 
 ```python
 #!/usr/bin/python
@@ -65,7 +65,7 @@ myReduce = lambda filtered: reduce(lambda x,y: x+y, filtered)
 print myReduce(myFilter(myMap(1000)))
 ```
 
-Here is another Functional construct in Python- List Comprehension - a loop, a condition, and an accumulator, all in one line - very nice! This is probably the most idiomatic Python (Pythonic) example here (even though Guido hates lambdas):
+Here is another Functional construct in Python - [List Comprehension](http://www.secnetix.de/olli/Python/list_comprehensions.hawk) - a loop, a condition, and an accumulator, all in one line - very nice! This is probably the most idiomatic Python (Pythonic) example here (even though [Guido hates lambdas](http://www.artima.com/weblogs/viewpost.jsp?thread=98196)):
 
 ```python
 #!/usr/bin/python
@@ -75,7 +75,7 @@ euler1 = lambda x: sum(i for i in xrange(x) if i%3==0 or i%5==0)
 print euler1(1000)
 ```
 
-Python's extremely flexible nature even supports the Prototype paradigm. Classes are actually containers that are modifiable at runtime. Check this out - our class is nothing more than a dictionary into which we can shove whatever we want:
+Python's extremely flexible nature even supports the [Prototype](http://en.wikipedia.org/wiki/Prototype-based_programming) paradigm. Classes are actually containers that are modifiable at runtime. Check this out - our class is nothing more than a dictionary into which we can shove whatever we want:
 
 ```python
 #!/usr/bin/python
@@ -91,7 +91,7 @@ euler1.result = euler1.solver(euler1.range)
 print euler1.result
 ```
 
-To illustrate this, we can rewrite the last example using Python's built-in dictionary object. One limitation - Python's dictionary requires its objects to be fully resolved before being added, so I have to create temporary variables for solver and result before they get added:
+To illustrate this, we can rewrite the last example using Python's built-in dictionary object. One limitation - Python's dictionary requires its objects to be fully resolved before being added, so I have to create temporary variables for _solver_ and _result_ before they get added:
 
 ```python
 #!/usr/bin/python
@@ -109,7 +109,7 @@ euler1[result] = result
 print euler1[result]
 ```
 
-Python doesn't do tail recursion well, though. Apparently Guido doesn't believe in it. The following, while logically correct, only narrowly misses blowing the stack - Python's stack is only 1000 deep by default:
+Python doesn't do tail recursion well, though. Apparently [Guido doesn't believe in it](http://neopythonic.blogspot.com/2009/04/tail-recursion-elimination.html). The following, while logically correct, only narrowly misses blowing the stack - Python's stack is only 1000 deep by default:
 
 ```python
 #!/usr/bin/python 
@@ -125,7 +125,7 @@ def Euler1(n, acc=0):
 print Euler1(999)
 ```
 
-Let's try a variant based on QuickSort! Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we'll filter the pivot value, converting it to 0 if it's not divisible. I was actually able to run this out to 60M places without blowing the stack:
+Let's try a variant based on [QuickSort](http://rosettacode.org/wiki/Sorting_algorithms/Quicksort)! Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we'll filter the pivot value, converting it to 0 if it's not divisible. I was actually able to run this out to 60M places without blowing the stack:
 
 ```python
 #!/usr/bin/python 
@@ -141,7 +141,7 @@ def Euler1(L):
 print Euler1(range(1,1000))
 ```
 
-One more example - I just found this elegant algorithm based on an observation by little Carl Friedrich Gauss here - http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx. It operates in O(1) constant time. I tried it with 1 googol (1.0 × 10100), and not only did Python actually handle this without choking, it took no measurable time to calculate! Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
+One more example - I just found this elegant algorithm based on an [observation](http://rosettacode.org/wiki/Sorting_algorithms/Quicksort) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). I tried it with 1 googol (1.0 × 10^100), and not only did Python actually handle this without choking, it took no measurable time to calculate! Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
 
 ```python
 # Euler1 in Python
