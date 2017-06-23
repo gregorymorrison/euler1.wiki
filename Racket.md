@@ -8,6 +8,7 @@ A fourth function, lambda, is also included, which allows for creation of anonym
 
 Scheme is largely an academic language, with the goal of minimalism for pedagogical illustration. Racket is a "batteries included" version of Scheme, including an IDE, GUI tools, web server, package manager, etc., Still, it doesn't veer too far ideologically from its older brother, and omits many of the base functional operations you'd expect to find in a language, such as a range function, list slice, and bizarrely even map, filter, and fold. Scheme expects you to roll your own. Um, okay, let's write our own library with functions we'll use later. The last function, mod-3-5, is specific to our problem,  Euler1:
 
+```lisp
 #lang racket
 
 (provide map)
@@ -43,8 +44,11 @@ Scheme is largely an academic language, with the goal of minimalism for pedagogi
 (provide mod-3-5)
 (define (mod-3-5 n)
     (if (or (= (modulo n 3) 0) (= (modulo n 5) 0)) #t #f))
+```
+
 Now, let's get to work. Here's our first example of Euler1. It's a straight application of map, then filter, then fold. Map here is admittedly stupid - it takes a number and returns itself; it's included only for illustration:
 
+```lisp
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -56,10 +60,13 @@ Now, let's get to work. Here's our first example of Euler1. It's a straight appl
             	(range 0 x)))))
 
 (printf "~a\n" (euler1 999))
+```
+
 Notice that we are not maintaining any state to solve our problem. No loops, no variables, no mutable state. We simply call map, filter, and fold, and get the solution. This is an important part of the solution of the concurrency problem - how do you keep threads from stepping on each other's states? By eliminating mutable state!
 
 Here’s a functional version that uses tail recursion with an accumulator. One of the main points here is that the function euler() is deterministic – it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation – there are instead only functions which return values. The other main point is that this recursion uses tail call optimization – it’s written in such a way that an intelligent compiler can optimize its stack usage to be O(n) instead of O(n!). In English, this means that your program will probably not crash even for hugely recursive calls.
 
+```lisp
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -75,8 +82,11 @@ Here’s a functional version that uses tail recursion with an accumulator. On
     (euler x 0))
 
 (printf "~a\n" (euler1 999))
+```
+
 Although Racket is a functional language, and that last version is idiomatic of functional languages like Standard ML – no mutability, it’s not really idiomatic of Lisp. Lisp is all about lists. Here’s a more idiomatic version in which we pass around a list generated up front, peeling off and using the first value in each recursive call:
 
+```lisp
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -93,8 +103,11 @@ Although Racket is a functional language, and that last version is idiomatic of 
     (euler (range 0 n) 0))
 
 (printf "~a\n" (euler1 999))
+```
+
 Here’s another version using a Quicksort-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, euler1() returns euler1() calculated on the half of the list before the pivot element, euler1() calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
+```lisp
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -121,8 +134,11 @@ Here’s another version using a Quicksort-based algorithm. Here we recursively
     (euler (range 0 n)))
 
 (printf "~a\n" (euler1 999))
+```
+
 Here’s a version in which I define my own map/filter/reduce functions using lambdas, and then simply apply them using Racket's built-in function composition. Map’s only purpose here obviously is for illustration, since it returns itself:
 
+```lisp
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -140,11 +156,17 @@ Here’s a version in which I define my own map/filter/reduce functions using 
 	((compose myFold myFilter myMap) (range 0 x)))
 
 (printf "~a\n" (euler1 999))
+```
+
 One of Lisp’s greatest claims to fame is its regular syntax. It may appear illegible at first, but Lisp is not designed for human-readability – it’s designed for machine-readability. Unlike other languages where your code is written as a bunch of text, Lisp is written as collection of syntax symbols having a regular grammar. Lisp also has a precompilation stage called macros which generate and substitute code using user-defined routines, allowing you to extend the language arbitrarily. What does all this mean? Since I’m a macro novice myself, I’ll borrow some material from this StackOverflow answer. Let’s say you’re fond of the Python lisp comprehension syntax:
 
+```python
     S = [x for x in range(1000) if x%3==0 or x%5==0]
+```
+
 Well, Racket doesn’t have anything like that, but don’t despair – Racket lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. Here I've defined two different versions of lcomp - one that takes a filter and one that does not. I'm only using the second one but am including both to illustrate overloading of a macro definition by wildcard. I’ve colored the function parameters and arguments passed in for ease of illustration. Notice we do nothing with the tokens for, in, and conditional - they exist merely as part of our list comprehension’s grammar:
 
+```lisp
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -160,7 +182,11 @@ Well, Racket doesn’t have anything like that, but don’t despair – Racket 
 (printf "~a\n" 
     (fold + 0 
         (lcomp x for x in (range 0 999) if (mod-3-5 x))))
+```
+
 It actually took me much longer than I'd like to admit to get this code to work. Basically, you're going to have to read the documentation and get friendly with the admittedly nice debugging IDE. Racket has a tool to let you step through the macro expansion, which produced the following result from my source (including Racket's highlighting):
+
+```lisp
 (module euler1 racket
     (#%module-begin
         (require "util.rkt")
@@ -172,8 +198,11 @@ It actually took me much longer than I'd like to admit to get this code to work.
         (printf
             "~a\n"
             (fold + 0 (for/list ([x (range 0 999)] #:when (mod-3-5 x)) x)))))
+```
+
 Finally, here’s an elegant algorithm based on an observation by little Carl Friedrich Gauss – http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx. It operates in O(1) constant time. Don’t sweat it if this seems inscrutable; click the blog link above for an explanation. Racket sucks at making long math expressions legible outside of an IDE, so I’ve attempted to clarify it with indentation:
 
+```lisp
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -191,7 +220,12 @@ Finally, here’s an elegant algorithm based on an observation by little Carl Fr
     (- (+ (mySum 3 size) (mySum 5 size)) (mySum 15 size)))
 
 (printf "~a\n" (euler1 999))
+```
+
 To execute all this code, install Racket. There is no version for the yum package manager, so download and install from http://racket-lang.org/. Then, simply add racket to your path and execute:
+
+```bash
 $ racket euler1.rkt
 233168
 $
+```
