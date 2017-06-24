@@ -1,5 +1,6 @@
-Rust
+[Rust](http://www.rust-lang.org/)
 
+```rust
 // Euler1 in Rust
 
 fn euler1(size:int) -> int {
@@ -16,9 +17,13 @@ fn euler1(size:int) -> int {
 fn main() {
     println( euler1(1000).to_str() );
 }
+```
+
 http://www.compileonline.com/compile_rust_online.php
 
+```bash
 $ rustc euler1.rs 2>&1
 $ ./euler1
 233168
 $
+```
