@@ -1,5 +1,6 @@
-Scala, introduced in 2003, is an object-oriented, functional language for the JVM. Scala looks like it will be useful and fun to learn, but it seems to have a steep learning curve for me. It took me a whole day to figure out the constructs for even this simple version of Euler1:
+[Scala](http://www.scala-lang.org/), introduced in 2003, is an object-oriented, functional language for the [JVM](http://en.wikipedia.org/wiki/Java_virtual_machine). Scala looks like it will be useful and fun to learn, but it seems to have a steep learning curve for me. It took me a whole day to figure out the constructs for even this simple version of [Euler1](http://projecteuler.net/problem=1):
 
+```scala
 // Euler1 in Scala
 
 object euler1 {
@@ -12,7 +13,13 @@ object euler1 {
         Console.println( calc(999) )
     }
 }
-To install Scala on Fedora, simply yum install scala. Scala programs are executed like Java. First compile using the compiler, then run using the runtime:
+```
+
+To install Scala on Fedora, simply _yum install scala_. Scala programs are executed like Java. First compile using the compiler, then run using the runtime:
+
+```bash
 $ scalac euler1.scl
 $ scala -cp . euler1
 233168
+$
+```
