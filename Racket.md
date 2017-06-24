@@ -1,4 +1,4 @@
-Racket, introduced in 1994, is a variant of Scheme, which itself is a minimal version of lisp. Racket is a Functional language, in which the basic language construct is the list, and the basic computational operation is the function. It uses a completely different computational model than the standard Von Neumann model used by imperative and object-oriented languages, in which you write your program as a list of discrete steps for the machine to follow. Instead, functional languages use Church‘s Lambda calculus, in which programs are constructed as a collection of functions which are applied to other things (primitives and other functions) to produce results.
+Racket, introduced in 1994, is a <span style="color:blue">variant</span> of Scheme, which itself is a minimal version of lisp. Racket is a Functional language, in which the basic language construct is the list, and the basic computational operation is the function. It uses a completely different computational model than the standard Von Neumann model used by imperative and object-oriented languages, in which you write your program as a list of discrete steps for the machine to follow. Instead, functional languages use Church‘s Lambda calculus, in which programs are constructed as a collection of functions which are applied to other things (primitives and other functions) to produce results.
 
 The lambda calculus allows you to perform any computation using only three functions - map, filter, and fold. It takes only these three operations to make a language Turing-Complete. Now, the fact that a language has only three operations means that it takes very little time to understand, but it's also a red flag for being overly low-level (see Turing Tarpit). The imperative language Brainfuck is considered unusable despite having a relative abundance of eight instructions.
 
@@ -8,7 +8,7 @@ A fourth function, lambda, is also included, which allows for creation of anonym
 
 Scheme is largely an academic language, with the goal of minimalism for pedagogical illustration. Racket is a "batteries included" version of Scheme, including an IDE, GUI tools, web server, package manager, etc., Still, it doesn't veer too far ideologically from its older brother, and omits many of the base functional operations you'd expect to find in a language, such as a range function, list slice, and bizarrely even map, filter, and fold. Scheme expects you to roll your own. Um, okay, let's write our own library with functions we'll use later. The last function, mod-3-5, is specific to our problem,  Euler1:
 
-```lisp
+```scheme
 #lang racket
 
 (provide map)
@@ -48,7 +48,7 @@ Scheme is largely an academic language, with the goal of minimalism for pedagogi
 
 Now, let's get to work. Here's our first example of Euler1. It's a straight application of map, then filter, then fold. Map here is admittedly stupid - it takes a number and returns itself; it's included only for illustration:
 
-```lisp
+```scheme
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -66,7 +66,7 @@ Notice that we are not maintaining any state to solve our problem. No loops, no 
 
 Here’s a functional version that uses tail recursion with an accumulator. One of the main points here is that the function euler() is deterministic – it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation – there are instead only functions which return values. The other main point is that this recursion uses tail call optimization – it’s written in such a way that an intelligent compiler can optimize its stack usage to be O(n) instead of O(n!). In English, this means that your program will probably not crash even for hugely recursive calls.
 
-```lisp
+```scheme
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -86,7 +86,7 @@ Here’s a functional version that uses tail recursion with an accumulator. On
 
 Although Racket is a functional language, and that last version is idiomatic of functional languages like Standard ML – no mutability, it’s not really idiomatic of Lisp. Lisp is all about lists. Here’s a more idiomatic version in which we pass around a list generated up front, peeling off and using the first value in each recursive call:
 
-```lisp
+```scheme
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -107,7 +107,7 @@ Although Racket is a functional language, and that last version is idiomatic of 
 
 Here’s another version using a Quicksort-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, euler1() returns euler1() calculated on the half of the list before the pivot element, euler1() calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
-```lisp
+```scheme
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -138,7 +138,7 @@ Here’s another version using a Quicksort-based algorithm. Here we recursively
 
 Here’s a version in which I define my own map/filter/reduce functions using lambdas, and then simply apply them using Racket's built-in function composition. Map’s only purpose here obviously is for illustration, since it returns itself:
 
-```lisp
+```scheme
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -166,7 +166,7 @@ One of Lisp’s greatest claims to fame is its regular syntax. It may appear ill
 
 Well, Racket doesn’t have anything like that, but don’t despair – Racket lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. Here I've defined two different versions of lcomp - one that takes a filter and one that does not. I'm only using the second one but am including both to illustrate overloading of a macro definition by wildcard. I’ve colored the function parameters and arguments passed in for ease of illustration. Notice we do nothing with the tokens for, in, and conditional - they exist merely as part of our list comprehension’s grammar:
 
-```lisp
+```scheme
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
@@ -186,7 +186,7 @@ Well, Racket doesn’t have anything like that, but don’t despair – Racket 
 
 It actually took me much longer than I'd like to admit to get this code to work. Basically, you're going to have to read the documentation and get friendly with the admittedly nice debugging IDE. Racket has a tool to let you step through the macro expansion, which produced the following result from my source (including Racket's highlighting):
 
-```lisp
+```scheme
 (module euler1 racket
     (#%module-begin
         (require "util.rkt")
@@ -202,7 +202,7 @@ It actually took me much longer than I'd like to admit to get this code to work.
 
 Finally, here’s an elegant algorithm based on an observation by little Carl Friedrich Gauss – http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx. It operates in O(1) constant time. Don’t sweat it if this seems inscrutable; click the blog link above for an explanation. Racket sucks at making long math expressions legible outside of an IDE, so I’ve attempted to clarify it with indentation:
 
-```lisp
+```scheme
 #lang racket
 ;; Euler1 in Racket
 (require "util.rkt")
