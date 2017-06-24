@@ -1,6 +1,6 @@
 [Simula](http://en.wikipedia.org/wiki/Simula)
 
-```simula
+```pascal
 comment Euler1 in Simula;
 begin
 
