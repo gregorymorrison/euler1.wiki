@@ -1,9 +1,10 @@
-From the official site:
+From the official [site](http://www.squirrel-lang.org/):
 
-Squirrel is a high level imperative, object-oriented programming language, designed to be a light-weight scripting language that fits in the size, memory bandwidth, and real-time requirements of applications like video games.
+> Squirrel is a high level imperative, object-oriented programming language, designed to be a light-weight scripting language that fits in the size, memory bandwidth, and real-time requirements of applications like video games.
 
-Squirrel was introduced in 2003 as a replacement for Lua, which it takes its design cues from. Likewise, it was meant to serve the same purpose - a small, embeddable scripting runtime for applications like games. It has a checklist of modern features: OOP, garbage collection, C bindings, lambdas, closures, generators, a REPL, etc. So, what does it look like? Well, this imperative version of Euler1 looks pretty much like JavaScript - C-style syntax, dynamic typing, optional semicolons, etc:
+Squirrel was introduced in 2003 as a replacement for [Lua](http://gdm9000.wordpress.com/2011/10/16/lua/), which it takes its design cues from. Likewise, it was meant to serve the same purpose - a small, embeddable scripting runtime for applications like games. It has a checklist of modern features: OOP, garbage collection, C bindings, lambdas, closures, generators, a [REPL](http://en.wikipedia.org/wiki/Read–eval–print_loop), etc. So, what does it look like? Well, this imperative version of [Euler1](http://projecteuler.net/problem=1) looks pretty much like [JavaScript](http://gdm9000.wordpress.com/2011/10/15/javascript/) - [C](http://gdm9000.wordpress.com/2011/10/18/c/)-style syntax, dynamic typing, optional semicolons, etc:
 
+```squirrel
 // Euler1 in Squirrel
 
 function Euler1(size) {
@@ -16,8 +17,11 @@ function Euler1(size) {
 }
 
 print( Euler1(1000) + "\n" );
-Here's another version using a Quicksort-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, euler() returns euler() calculated on the half of the list before the pivot element, euler() calculated on the half of the list after the pivot element, the pivot element or 0, and the accumulated result, all added together. Note the short-circuit conditional in the middle of that mess. And I couldn't find a range generation function in Squirrel, so I had to roll my own, demonstrating tail recursion:
+```
 
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, the pivot element or 0, and the accumulated result, all added together. Note the [short-circuit conditional](http://en.wikipedia.org/wiki/Short-circuit_evaluation) in the middle of that mess. And I couldn't find a range generation function in Squirrel, so I had to roll my own, demonstrating tail recursion:
+
+```squirrel
 // Euler1 in Squirrel
 
 // calculate solution based on Quicksort problem decomposition
@@ -46,8 +50,11 @@ function Euler1(size) {
 }
 
 print ( Euler1(999) + "\n" );
-Here's an OOP example. As in other dynamic languages, classes are extensible at runtime; notice I added a method at runtime. Squirrel supports single inheritance, though I couldn't find evidence of interfaces. Classes also have accessible metadata, also.
+```
 
+Here's an [OOP](http://en.wikipedia.org/wiki/Object-oriented_programming) example. As in other dynamic languages, classes are extensible at runtime; notice I added a method at runtime. Squirrel supports single inheritance, though I couldn't find evidence of interfaces. Classes also have accessible metadata, also.
+
+```squirrel
 // Euler1 in Squirrel
 
 // a class with a constructor
@@ -70,11 +77,15 @@ function Euler1::solve() {
 local euler = Euler1(1000)
 euler.solve()
 print ( euler.result + "\n" )
-So, what's my opinion? Well, it didn't take that long to write these examples - maybe a few hours each. And the error messages are okay - particularly nice is the debug output including variable values as well as stack trace. But a lot of the language just felt immature. I couldn't get any of the functional elements to work after a few hours of trying. The documentation feels incomplete. The distribution is pretty bare-bones - it's meant to be embeddable, so it's Batteries Not Included. And it looks like the distribution has a REPL, but I couldn't get that to work, either, nor could I find documentation on it.
+```
+
+So, what's my opinion? Well, it didn't take that long to write these examples - maybe a few hours each. And the error messages are okay - particularly nice is the debug output including variable values as well as stack trace. But a lot of the language just felt immature. I couldn't get any of the functional elements to work after a few hours of trying. The documentation feels incomplete. The distribution is pretty bare-bones - it's meant to be embeddable, so it's [Batteries Not Included](http://www.python.org/about/). And it looks like the distribution has a REPL, but I couldn't get that to work, either, nor could I find documentation on it.
 
 Also, I didn't find anything compelling about the language. I didn't find anything new or different about it. Maybe there is a niche for the language in the embeddable space, but I'm not seeing it.
 
-If you want to try it, yum-install squirrel. Then, run squirrel, passing it your code as an argument:
+If you want to try it, [yum-install squirrel](http://pkgs.org/centos-5-rhel-5/epel-i386/squirrel-2.2.4-2.el5.i386.rpm.html). Then, run squirrel, passing it your code as an argument:
 
+```bash
 $ sq euler1.sql
 233168
+```
