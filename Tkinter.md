@@ -1,5 +1,6 @@
-My adventure with Tcl/Tk led me to compare it to my go-to scripting language, Python. Here is the simplest version of Euler1 in Python's port of Tk, Tkinter, a platform-independent GUI toolkit introduced in the mid '90s. I have to say, there really is no comparison - as much as I love me some Python, Tkinter requires 13 lines to display the simplest HelloWorld, whereas Tcl/Tk requires only two. However, Tcl's version of the Euler1 algorithm took 7 lines while Python's took 2. And it took me probably five minutes to write this. So overall, it's a tie:
+My adventure with [Tcl/Tk](http://gdm9000.wordpress.com/2011/10/25/tcltk/) led me to compare it to my go-to scripting language, [Python](http://gdm9000.wordpress.com/2011/10/15/python/). Here is the simplest version of [Euler1](http://projecteuler.net/problem=1) in Python's port of Tk, [Tkinter](http://en.wikipedia.org/wiki/Tkinter), a platform-independent GUI toolkit introduced in the mid '90s. I have to say, there really is no comparison - as much as I love me some Python, Tkinter requires 13 lines to display the simplest HelloWorld, whereas Tcl/Tk requires only two. However, Tcl's version of the Euler1 algorithm took 7 lines while Python's took 2. And it took me probably five minutes to write this. So overall, it's a tie:
 
+```python
 #!/usr/bin/python
 # Euler1 in Tkinter
 from Tkinter import *
@@ -21,7 +22,12 @@ root = Tk()
 app = Application(master=root)
 app.mainloop()
 root.destroy()
+```
+
 To run, simply call your script:
 
+```bash
 $ euler1.tk.py
+```
+
 And here is the result:
