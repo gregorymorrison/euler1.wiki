@@ -70,7 +70,7 @@ However, there's also a lot to like. For example. XSL can easily be used for [me
 </xsl:stylesheet>
 ~~~
 
-The _value-of_ directive is used to output values, in our case to console output at line 56. So what about line 39? We use the same directive to return a value from a function? I'm not an XSLT expert by any means, but it appears that the caller at line 50 captures the output and binds it to the variable declared at line 49. If it didn't, then we should see output for each _value-of_  statement, and yet there is only one line of output. Apparently XSLT  is more complex than it at first appears. This language _appears_ trivial, but its Turing-completeness puts a _lot_ of subtlety under its hood. My version here is XSLT version 1.0; version 2.0 adds a lot of new tricks, such as support for functions with typed return values.
+The _value-of_ directive is used to output values, in our case to console output at line 56. So what about where we create the return value at line 39? We use the same directive to return a value from a function? I'm not an XSLT expert by any means, but it appears that our call of _euler1_ at line 50 captures the output and binds it to the variable _result_ declared at line 49. If it didn't, then we should see output for each _value-of_  statement, and yet there is only one line of output. Apparently XSLT  is more complex than it at first appears. This language _appears_ trivial, but its Turing-completeness puts a _lot_ of subtlety under its hood. My version here is XSLT version 1.0; version 2.0 adds a lot of new tricks, such as support for functions with typed return values.
 
 Now, XSLT requires an XML as input, so we need to make an empty XML:
 
@@ -86,4 +86,5 @@ For this example, I used [xsltproc](http://xmlsoft.org/XSLT/xsltproc2.html). [Yu
 $ xsltproc euler1.xsl _.xml
 <?xml version="1.0"?>
 233168
+$
 ~~~
