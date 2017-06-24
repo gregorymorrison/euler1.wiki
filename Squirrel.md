@@ -88,4 +88,5 @@ If you want to try it, [yum-install squirrel](http://pkgs.org/centos-5-rhel-5/ep
 ```bash
 $ sq euler1.sql
 233168
+$
 ```
