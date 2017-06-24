@@ -2,7 +2,7 @@ The [Snobol](http://en.wikipedia.org/wiki/SNOBOL) language today feels pretty an
 
 Each statement in Snobol has three parts - a label, an operation, and a GOTO, and each part is optional. Here is [Euler1](http://projecteuler.net/problem=1) in Snobol:
 
-```snobol
+```cobol
 * Euler1 in Snobol
 
           DEFINE('Euler(size)')   :(Exit)
