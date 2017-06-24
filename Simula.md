@@ -1,5 +1,6 @@
-Simula
+[Simula](http://en.wikipedia.org/wiki/Simula)
 
+```simula
 comment Euler1 in Simula;
 begin
 
@@ -21,9 +22,13 @@ begin
     OutInt(result, 10);
     OutImage;
 end;
+```
+
 http://www.compileonline.com/compile_simula_online.php
 
+```bash
 $ cim euler1.sim -t 2>&1
 $ euler1
 233168
 $
+```
