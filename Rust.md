@@ -35,6 +35,7 @@ fn main() {
     println!("{}", euler1(1000));
 }
 ```
+Here we can see that the return statement is implied - it returns the last value calculated. 
 
 There are a couple of sandboxes that you can try Rust online with no installation. Here is the output from http://www.compileonline.com/compile_rust_online.php:
 
