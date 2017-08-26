@@ -1,5 +1,6 @@
 [Rust](http://www.rust-lang.org/)
 
+Let's try kicking the tires on Rust. Here is a simple iterative version:
 ```rust
 // Euler1 in Rust
 
@@ -19,11 +20,37 @@ fn main() {
 }
 ```
 
-http://www.compileonline.com/compile_rust_online.php
+Here is one using the canonical functional functions, map/filter/fold. It took me like five minutes to write this, having no experience with Rust before:
+```rust
+// Euler1 in Rust
+
+fn euler1(n: i32) -> i32 {
+    (1..n)
+        .map(|n| n)
+        .filter(|n| n%3 == 0 || n%5 == 0)
+        .fold(0, |sum, x| sum + x)
+}
+
+fn main() {
+    println!("{}", euler1(1000));
+}
+```
+
+There are a couple of sandboxes that you can try Rust online with no installation. Here is the output from http://www.compileonline.com/compile_rust_online.php:
 
 ```bash
 $ rustc euler1.rs 2>&1
 $ ./euler1
 233168
 $
+```
+
+And here is the output from https://play.rust-lang.org/
+```bash
+Standard Error
+   Compiling playground v0.0.1 (file:///playground)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.60 secs
+     Running `target/debug/playground`
+Standard Output
+233168
 ```
