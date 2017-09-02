@@ -37,6 +37,43 @@ fn main() {
 ```
 Here we can see that the return statement is implied - it returns the last value calculated. 
 
+Here's a version using tail-call recursion:
+```rust
+// Euler1 in Rust
+
+fn euler1(n: i32, acc: i32) -> i32 {
+    if n == 1 {
+        acc
+    } else if n%3 == 0 || n%5 == 0 {
+        euler1(n-1, acc+n)
+    } else {
+        euler1(n-1, acc)
+    }
+}
+
+fn main() {
+    println!("{}", euler1(999, 0));
+}
+```
+Rust has pattern matching and guards:
+```rust
+// Euler1 in Rust
+
+fn euler1(n: i32, acc: i32) -> i32 {
+    let x = n;
+    match x {
+        x if x == 1     => acc,
+        x if x % 3 == 0 => euler1(n-1, acc+n),
+        x if x % 5 == 0 => euler1(n-1, acc+n),
+        _               => euler1(n-1, acc)
+    }
+}
+
+fn main() {
+    println!("{}", euler1(999, 0));
+}
+```
+
 There are a couple of sandboxes that you can try Rust online with no installation. Here is the output from http://www.compileonline.com/compile_rust_online.php:
 
 ```bash
