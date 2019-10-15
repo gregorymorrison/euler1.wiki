@@ -23,7 +23,13 @@ begin
 end Euler;
 ```
 
-If you haven't tried this language before, it's worth giving it a chance. It produces very robust code, and has some great modern features like concurrency support. And it runs screamingly fast. I used the <a href="http://en.wikipedia.org/wiki/GNAT">GNAT</a> compiler to run this code, which also runs screamingly fast on this code. Just compile and execute:
+If you haven't tried this language before, it's worth giving it a chance. It produces very robust code, and has some great modern features like concurrency support. And it runs screamingly fast. I used the <a href="http://en.wikipedia.org/wiki/GNAT">GNAT</a> compiler to run this code, which also runs screamingly fast on this code. To install on Ubuntu,
+
+```bash
+$ apt-get install gnat
+```
+ 
+To compile and execute:
 
 ```bash
     $ gcc -c euler.adb gnatbind -x euler.ali gnatlink euler.ali 
