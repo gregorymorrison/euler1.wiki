@@ -32,7 +32,10 @@ $ apt-get install gnat
 To compile and execute:
 
 ```bash
-    $ gcc -c euler.adb gnatbind -x euler.ali gnatlink euler.ali 
-    $ ./euler1
+$ gnat euler1.adb
+x86_64-linux-gnu-gcc-7 -c euler1.adb
+x86_64-linux-gnu-gnatbind-7 -x euler1.ali
+x86_64-linux-gnu-gnatlink-7 euler1.ali
+$ ./euler1
     233168
 ```
