@@ -23,7 +23,36 @@ begin
 end Euler_1;
 ```
 
-One more example - I just found this elegant algorithm based on an observation by little Carl Friedrich Gauss here - <a href="http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx">http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx</a>. It operates in <a title="Time complexity" href="http://en.wikipedia.org/wiki/Time_complexity">O(1) constant time</a>. I tried it with 1 googol (1.0 x 10^<sup>100</sup>), and not only did Python actually handle this without choking, it took no measurable time to calculate! Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
+Next is a functional version that uses?<a title="TailRecursion" href="http://stackoverflow.com/questions/33923/what-is-tail-recursion">tail recursion</a> with an accumulator. One of the main points here is that the function <em>euler</em> is <a title="Determinism" href="http://en.wikipedia.org/wiki/Deterministic_algorithm">deterministic</a> - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be <a title="big o notation" href="http://en.wikipedia.org/wiki/Big_O_notation"><em>O(n)</em> instead of<em>O(n!)</em></a>. In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```ada
+-- Euler1 in Ada
+with Ada.Integer_Text_IO;
+
+procedure Euler1_3 is
+
+    function Euler(n : in Integer; acc : in Integer) return Integer is
+    begin
+        if n = 0 then
+	    return acc;
+	elsif n mod 3 = 0 or n mod 5 = 0 then
+	    return Euler(n-1, acc+n);
+	else
+	    return Euler(n-1, acc);
+	end if;
+    end Euler;
+
+    function Euler1(size : in Integer) return Integer is
+    begin
+	return Euler(size, 0);
+    end Euler1;
+
+begin
+    Ada.Integer_Text_IO.Put (Integer( Euler1(999) ));
+end Euler1_3;
+```
+
+One more example - I just found this elegant algorithm based on an observation by little Carl Friedrich Gauss here - <a href="http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx">http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx</a>. It operates in <a title="Time complexity" href="http://en.wikipedia.org/wiki/Time_complexity">O(1) constant time</a>. Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
 
 ```ada
 -- Euler1 in Ada
