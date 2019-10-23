@@ -33,7 +33,7 @@ with Ada.Integer_Text_IO;
 
 procedure Euler1_3 is
 
-    function Euler(n : in Integer; acc : in Integer) return Integer is
+    function Euler(n : in Integer; acc : in Integer := 0) return Integer is
     begin
         if n = 0 then
 	    return acc;
@@ -46,7 +46,7 @@ procedure Euler1_3 is
 
     function Euler1(size : in Integer) return Integer is
     begin
-	return Euler(size, 0);
+	return Euler(n => size);
     end Euler1;
 
 begin
@@ -54,6 +54,8 @@ begin
 end Euler1_3;
 ```
 
+You can see here the use of default parameter values, passing parameters by name, and optional parameter passing - awesome! Why the heck is this not more common (I'm looking at you, Java)?
+ 
 Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _Euler()_ returns _Euler()_ calculated on the half of the list before the pivot element, _Euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together.
 
 ```Ada
