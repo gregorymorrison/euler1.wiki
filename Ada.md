@@ -63,14 +63,14 @@ with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
 procedure Euler1_4 is
     type Integers is array (Natural range <>) of Integer;
 
-	function myRange(size : in Integer) return Integers is
-	    ints : Integers(1..size);
-	begin
-	    for i in 1..size loop
-		ints(i) := i;
-	    end loop;
-	    return ints;
-	end;
+    function myRange(size : in Integer) return Integers is
+	ints : Integers(1..size);
+    begin
+	for i in 1..size loop
+	    ints(i) := i;
+	end loop;
+	return ints;
+    end;
 	
     function Euler(ints : in Integers) return Integer is
 	pivot : Integer;
