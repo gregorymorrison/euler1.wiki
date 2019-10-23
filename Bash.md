@@ -95,6 +95,30 @@ euler1() {
 echo $( euler1 `seq 1 999` )
 ```
 
+Here is QuickSort one more time, written in a slightly different manner. This one runs dramatically faster than the last two, not sure why...
+
+```bash
+#!/bin/bash
+# Euler1 in Bash
+
+euler1(){
+    # if the list is empty, return 0
+    if [ $# -le 0 ]; then
+        echo 0
+
+    else
+        #get the index position of the list's middle element
+        pivot=$((($#-1)/2+1))
+
+        if [ $[${!pivot} % 3] = 0 ] || [ $[${!pivot} % 5] = 0 ]; then
+	    echo $(( ${!pivot} + `euler1 ${@:1:(($pivot-1))}` + `euler1 ${@:(($pivot+1))}` ))
+	else
+	    echo $(( 0         + `euler1 ${@:1:(($pivot-1))}` + `euler1 ${@:(($pivot+1))}` ))
+	fi
+    fi
+}
+```
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
 
 ```bash
