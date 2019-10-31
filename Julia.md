@@ -45,20 +45,24 @@ Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksor
 ```julia
 # Euler1 in Julia
 
-function euler1(L)
+function euler(L::Array)
     if length(L) == 0
-        return 0
+        0
+    else
+        pivot = round(Int, length(L)/2) + 1
+        pre =  euler( L[1:pivot-1] )
+        post = euler( L[pivot+1:end] )
+        i = (L[pivot]%3 == 0 || L[pivot]%5 == 0) ? L[pivot] : 0
+
+        pre + i + post
     end
-
-    pivot = int( length(L)/2 )
-    pre =  euler1( L[1:pivot-1])
-    post = euler1( L[pivot+1:] )
-    i = (L[pivot]%3 ==0 || L[pivot]%5 == 0) ? L[pivot] : 0
-
-    pre + post + i
 end
 
-println (euler1( [1:999] ))
+function euler1(size::Int)
+    return euler( collect(1:size) )
+end
+
+println( "euler1 = $(euler1(999))" )
 ```
 
 Julia's implementation of Functional programming puts a big smile on my face. It's so straightforward and clean, it couldn't really be any simpler. [First-class functions](http://en.wikipedia.org/wiki/First-class_functions), lambdas, map, filter, reduce... [everything in its right place](http://www.youtube.com/watch?v=VrpGhEVyrk0):
