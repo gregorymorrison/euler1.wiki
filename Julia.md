@@ -15,7 +15,7 @@ function euler1(n)
     result
 end
 
-println( euler1(999) )
+println("euler1 = $(euler1(999))")
 ```
 
 Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be _O(n)_ instead of _O(n!)_. In English, this means that your program will probably not crash even for hugely recursive calls.
@@ -37,7 +37,7 @@ function Euler1(n)
     euler(n, 0)
 end
 
-println( Euler1(999) )
+println("euler1 = $(Euler1(999))")
 ```
 
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. Note the [short-circuit conditional](http://en.wikipedia.org/wiki/Short-circuit_evaluation) in the middle of that mess. Oddly, I couldn't get the right answer without defining the variables _pre_, _post_, and _i_, even though they are never manipulated. This code demonstrates Julia's range generation and array slicing. Arrays in Julia are 1-based. It also displays a string template, declared types, and implicit return values without the return keyword.
@@ -70,17 +70,17 @@ Julia's implementation of Functional programming puts a big smile on my face. It
 ```julia
 # Euler1 in Julia
 
-myMap = x -> x
+myMap    = x -> x
 myFilter = x -> x%3==0 || x%5==0
 myReduce = (x,y) -> x+y
 
-function euler1(n)
-    mapped = map(myMap, [1:n])
+function euler1(n::Int)
+    mapped = map(myMap, collect(1:n))
     filtered = filter(myFilter, mapped)
-    reduced = reduce(myReduce, filtered)
+    reduce(myReduce, filtered)
 end
 
-println ( euler1(999) )
+println("euler1 = $(euler1(999))")
 ```
 
 Julia has support for symmetric coroutines, a sort of producer/consumer paradigm. Producers are like lightweight threads that go to sleep when they are not executing:
@@ -88,32 +88,32 @@ Julia has support for symmetric coroutines, a sort of producer/consumer paradig
 ```julia
 # Euler1 in Julia
 
-function euler()
+function euler(c::Channel)
     i = 0
     while true
         if i%3 ==0 || i%5 == 0
-             produce(i) 
+             put!(i) 
         end
         i += 1
     end
 end
 
 function euler1(n)
-    task = Task(euler)
+    task = Channel(euler)
 
     result = 0
     while true
-        i = consume(task)
+        i = take!(task)
         if i >= n
             break
         end
         result += i
     end
 
-    return result
+   result
 end
 
-println (euler1(1000))
+println("euler1 = $(euler1(1000))")
 ```
 
 Julia has an online REPL that lets you can kick its tires without installing anything - http://julia.forio.com/repl.htm. It seems like a great idea, though I didn't have a lot of luck with it - it kept locking up on me. Instead, I opted to install it from source using these [directions](https://github.com/JuliaLang/julia). The process was simple, though it took hours to compile on my netbook. To run your code, simply pass it as an argument to the runtime:
