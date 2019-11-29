@@ -116,11 +116,28 @@ end
 println("euler1 = $(euler1(1000))")
 ```
 
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+
+```julia
+# Euler1 in Julia
+
+function mySum(n::Int, size::Int)
+    (floor(size/n)^2 + floor(size/n)) * n / 2
+end
+
+function euler1(size::Int)
+    mySum(3, size) + mySum(5, size) - mySum(15, size)
+end
+
+println("euler1 = $(euler1(999))")
+```
+
 Julia has an online REPL that lets you can kick its tires without installing anything - http://julia.forio.com/repl.htm. It seems like a great idea, though I didn't have a lot of luck with it - it kept locking up on me. Instead, I opted to install it from source using these [directions](https://github.com/JuliaLang/julia). The process was simple, though it took hours to compile on my netbook. I also tried simply downloading a compiled binary, which also worked fine, using the following simple instructions:
 
 ```bash
 mkdir julia && cd julia
 wget https://julialang-s3.julialang.org/bin/linux/x64/1.2/julia-1.2.0-linux-x86_64.tar.gz
+tar -xzf julia-1.2.0-linux-x86_64.tar.gz
 sudo ln -s ./julia-1.2.0/bin/julia /usr/local/bin/julia
 ```
 
