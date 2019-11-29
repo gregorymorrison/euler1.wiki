@@ -2,7 +2,7 @@
 
 So what does it look like? Here is a simple iterative example of [Euler1](http://projecteuler.net/problem=1):
 
-```Algol
+```pascal
 # Euler1 in Algol 68 #
 
 PROC euler1 = (INT n) INT: (
@@ -20,7 +20,7 @@ print (euler1(1000))
 
 Next is a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) – it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation – there are instead only functions which return values. The other main point is that this recursion uses tail call optimization – it’s written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
 
-```Algol
+```pascal
 # Euler1 in Algol 68 #
 
 PROC euler = (INT n, acc) INT: (
@@ -40,7 +40,7 @@ print (euler1(999))
 
 Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
-```Algol
+```pascal
 # Euler1 in Algol 68 #
 
 PROC range = (INT size) [] INT: (
@@ -84,7 +84,7 @@ It didn't take me that long to translate this algorithm - maybe a few hours. The
 
 Since Algol 68 has pointers, we can relatively easily implement the [Functional](http://en.wikipedia.org/wiki/Functional_programming) [_map_](http://en.wikipedia.org/wiki/Map_(higher-order_function)), [_filter_](http://en.wikipedia.org/wiki/Filter_(higher-order_function)), and [_reduce_](http://en.wikipedia.org/wiki/Fold_(higher-order_function)). Let's define these generic functions, using the keyword _PROC_ to define a function parameter. Then, let's define some functions for _map_, _filter_, and _reduce_ to apply. Finally, let's define some functions to apply everything.
 
-```Algol
+```pascal
 # Euler1 in Algol 68 #
 
 PROC range = (INT size) [] INT: (
@@ -150,7 +150,7 @@ This took me a few hours to write. I had some frustration with this - my compile
 
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
 
-```Algol
+```pascal
 # Euler1 in Algol 68 #
 
 PROC mysum = (INT n, size) REAL: (
