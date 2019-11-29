@@ -8,7 +8,7 @@ BEGIN {sum = 0}
 {
     for (i = 1; i<1000; i++) {
         if (i%3==0 || i%5==0) {
-            sum+= i;
+            sum += i;
         }
     }
 }
@@ -25,7 +25,12 @@ $ echo . | ./euler1.awk
 My second attempt at Euler1 is more idiomatic of Awk. Here I feed it a list of integers. Awk evaluates some output for each line, updating a global variable. Finally in Awk's teardown section, it outputs the result:
 
 ```awk
+#!/bin/bash
+# Euler1 in AWK
+
 seq 999 | awk '{if ($1%3==0 || $1%5==0) sum+=$1} END{print sum}'
 ```
 
-My initial impression of this language was, 'Why do I need to learn yet another scripting language?' I had thought that Awk was just another obsolete language. And yet, this turned out to be the most compact version of _Euler1_ so far - only 57 bytes! It took me a couple of hours to write this, having no previous knowledge of Awk. I am very impressed with the power I see here, and I look forward to rocking it old skool with Awk in the future.
+Note here that since we are piping the result of _seq_ into _awk_, we don't need to pipe _echo_ into the script, so I've simply added _bin/bash_ as a shebang and run it as a normal file.
+
+My initial impression of this language was, 'Why do I need to learn yet another scripting language?' I had thought that Awk was just another obsolete language. And yet, this turned out to be the most compact version of _Euler1_ so far - only 57 bytes! It took me a couple of hours to write this, having no previous knowledge of Awk. I am very impressed with the power I see here, and I look forward to rocking it old-skool with Awk in the future.
