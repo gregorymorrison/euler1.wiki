@@ -1,0 +1,1 @@
+Back to the [main page](https://github.com/gdm9000/euler1/wiki)
