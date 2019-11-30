@@ -59,4 +59,27 @@ $ ./euler1.awk
 233168
 ```
 
+Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```awk
+#! /usr/bin/awk -f
+# Euler1 in AWK
+
+function euler(n, acc) {
+    if (n == 1) {
+        return acc;
+    } else if (n%3==0 || n%5==0) {
+        return euler(n-1, acc+n);
+    } else {
+        return euler(n-1, acc);
+    }
+}
+
+function euler1(n) {
+    return euler(n, 0);
+}
+
+BEGIN { print "euler1 = " euler1(999) }
+```
+
 My initial impression of this language was, 'Why do I need to learn yet another scripting language?' I had thought that Awk was just another obsolete language. And yet, this turned out to be the most compact version of _Euler1_ so far - only 57 bytes! It took me a couple of hours to write this, having no previous knowledge of Awk. I am very impressed with the power I see here, and I look forward to rocking it old-skool with Awk in the future.
