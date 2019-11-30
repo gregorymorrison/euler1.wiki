@@ -22,7 +22,7 @@ $ echo . | ./euler1.awk
 233168
 ```
 
-My second attempt at Euler1 is more idiomatic of Awk. Here I feed it a list of integers. Awk evaluates some output for each line, updating a global variable. Finally in Awk's teardown section, it outputs the result:
+My second attempt at Euler1 is more idiomatic of Awk. Here I feed it a list of integers. Awk evaluates some output for each line, updating a global variable. Finally in Awk's teardown section, it outputs the result. Note here that since we are piping the result of _seq_ into _awk_, we don't need to pipe _echo_ into the script, so I've simply added _bin/bash_ as a shebang and run it as a normal file:
 
 ```awk
 #! /bin/bash
@@ -31,9 +31,9 @@ My second attempt at Euler1 is more idiomatic of Awk. Here I feed it a list of 
 seq 999 | awk '{if ($1%3==0 || $1%5==0) sum+=$1} END{print sum}'
 ```
 
-Note here that since we are piping the result of _seq_ into _awk_, we don't need to pipe _echo_ into the script, so I've simply added _bin/bash_ as a shebang and run it as a normal file.
+My initial impression of this language was, 'Why do I need to learn yet another scripting language?' I had thought that Awk was just another obsolete language. And yet, this turned out to be the most compact version of _Euler1_ so far - only 57 bytes! It took me a couple of hours to write this, having no previous knowledge of Awk. 
 
-Does Awk support functions? Yes! Here is the first example written using a standalone function. Notice that I put my function before the standard awk sections, and I call euler() in the BEGIN section:
+Does Awk support user-defined functions? Yup. Here is the first example written using a standalone function. Notice that I put my function before the standard awk sections, and I call euler() in the BEGIN section:
 
 ```awk
 #! /usr/bin/awk -f
@@ -52,7 +52,7 @@ function euler(n) {
 BEGIN { print "euler1 = " euler(1000) }
 ```
 
-Note that this time we put our call in the BEGIN section. This work is done before awk iterates through what is passed in, and there is no awk iteration here. So we do not pipe echo nonsense to awk before running it - as a matter of fact, if we did, it would lock awk in an endless loop. Likewise, if we put our code in awk's middle section and did not pass it input, it would also lock up. So this time we must run it as a standard executable:
+Note that this time we put our call in the BEGIN section. This work is done before awk iterates through what is passed in, and there is no awk iteration here. So we do not pipe _echo_ nonsense to awk before running it - as a matter of fact, if we did, it would lock awk in an endless loop. Likewise, if we put our code in awk's middle section and did not pass it input, it would also lock up. So this time we must run it as a standard executable:
 
 ```bash
 $ ./euler1.awk
@@ -82,4 +82,4 @@ function euler1(n) {
 BEGIN { print "euler1 = " euler1(999) }
 ```
 
-My initial impression of this language was, 'Why do I need to learn yet another scripting language?' I had thought that Awk was just another obsolete language. And yet, this turned out to be the most compact version of _Euler1_ so far - only 57 bytes! It took me a couple of hours to write this, having no previous knowledge of Awk. I am very impressed with the power I see here, and I look forward to rocking it old-skool with Awk in the future.
+I've been very impressed with the power I see here, and I look forward to rocking it old-skool with Awk in the future.
