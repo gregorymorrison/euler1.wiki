@@ -82,4 +82,21 @@ function euler1(n) {
 BEGIN { print "euler1 = " euler1(999) }
 ```
 
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+
+```awk
+#! /usr/bin/awk -f
+# Euler1 in AWK
+
+function mySum (n, size) {
+    return (int(size/n)^2 + int(size/n)) * n / 2;
+}
+
+function euler(size) {
+    return mySum(3, size) + mySum(5, size) - mySum(15, size);
+}
+
+BEGIN { print "euler1 = " euler(999) }
+```
+
 I've been very impressed with the power I see here, and I look forward to rocking it old-skool with Awk in the future.
