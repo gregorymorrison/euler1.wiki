@@ -45,14 +45,14 @@ PRINT Euler1(999)
 QUIT
 
 DEF Euler1(n)
-LOCAL i, result
-result = 0
-FOR i = 1 TO n
-    IF i MOD 3 = 0 OR i MOD 5 = 0 THEN
-        result = result + i
-    ENDIF
-NEXT i
-=result
+    LOCAL i, result
+    result = 0
+    FOR i = 1 TO n
+        IF i MOD 3 = 0 OR i MOD 5 = 0 THEN
+            result = result + i
+        ENDIF
+    NEXT i
+    =result
 ```
 
 This example illustrates the effect of the interpreter on the language's design. Execution starts at the top and works its way down. The main body of the program must be at the top because BBC Basic's runtime isn't even smart enough to predefine functions - it only defines and executes them as needed. Moving _'DEF Euler1(n)'_ to the top merely confuses it. Likewise, I couldn't get recursion to work in BBC Basic, though the runtime supposedly supports it.
