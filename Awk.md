@@ -33,7 +33,7 @@ seq 999 | awk '{if ($1%3==0 || $1%5==0) sum+=$1} END{print sum}'
 
 My initial impression of this language was, 'Why do I need to learn yet another scripting language?' I had thought that Awk was just another obsolete language. And yet, this turned out to be the most compact version of _Euler1_ so far - only 57 bytes! It took me a couple of hours to write this, having no previous knowledge of Awk. 
 
-Does Awk support user-defined functions? Yup. Here is the first example again, this time written using a standalone function. The order of your functions relative to awk's BEGIN/run/END sections doesn't matter, so we'll put it first:
+Does Awk support user-defined functions? Yup. This is good, because we'll need it for recursion later. Here is the first example again, this time written using a standalone function. The order of your functions relative to awk's BEGIN/run/END sections doesn't matter, so we'll put it first:
 
 ```awk
 #! /usr/bin/awk -f
@@ -80,6 +80,74 @@ function euler1(n) {
 }
 
 BEGIN { print "euler1 = " euler1(999) }
+```
+
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
+
+```awk
+#! /usr/bin/gawk -f
+# Euler1 in AWK
+
+function range(size, ints,     i) {
+    for (i=1; i<=size; i++)
+        ints[i] = i;
+}
+
+function slice(_ints, start, end, sliced,     i, _sliced) {
+    for (i in _ints) {
+        if (int(i) >= int(start) && int(i) <= int(end)) {
+            _sliced[i] = i;
+        } else if (int(i) > int(end)) {
+            break;
+        }
+    }
+    delete sliced;
+    for (i in _sliced)
+        sliced[i] = i;
+}
+
+function euler(ints,     pivot, pivotVal, pre, post, first, last, i, j, postInts) {
+    if (length(ints) == 0)
+        return 0;
+
+    j = 0;
+    for (i in ints) {
+        postInts[i] = i;
+        if (int(first) == 0) {
+            first = i;
+        }	
+        last = i;
+        if (j == int(length(ints)/2))
+            pivot = i;
+        j += 1;
+    }
+
+    pivotVal = 0;
+    if (ints[pivot]%3==0 || ints[pivot]%5==0) {
+        pivotVal = ints[pivot];
+    }
+
+    slice(ints, first, pivot-1, sliced);
+    if (length(sliced) > 0) {
+        pre = euler(sliced);
+    }
+
+    slice(postInts, pivot+1, last, sliced);
+    if (length(sliced) > 0) {
+        post = euler(sliced);
+    }
+
+    return pre + pivotVal + post;
+}
+
+function euler1(size) {
+    range(size, ints);
+    return euler(ints);
+}
+
+BEGIN {
+    print "euler1 = " euler1(999)
+}
 ```
 
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
