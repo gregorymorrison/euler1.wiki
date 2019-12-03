@@ -1,6 +1,6 @@
 [BASIC](http://en.wikipedia.org/wiki/BASIC) _(Beginner's All-purpose Symbolic Instruction Code)_ is the language that I cut my teeth on. Introduced way back in 1964, it was the first exposure that many of had to programming, because it was the native language of the first personal computers. Machines from Apple, Commodore, Radio Shack, Atari, IBM, etc. all had Basic built in and many even booted up into a Basic interpreter. Compared to today's standards, it was pretty crude. Early version required line numbers and didn't have support for [procedures](http://en.wikipedia.org/wiki/Procedural_programming). Later versions like [Visual Basic](http://en.wikipedia.org/wiki/Visual_Basic) added limited [OOP](http://en.wikipedia.org/wiki/Object-oriented_programming) support. Here's a recursive version of Euler1 in QBasic:
 
-```basic
+```pascal
 ' Euler1 in QBasic
 
 DECLARE FUNCTION Euler1 (n)
@@ -19,7 +19,7 @@ PRINT Euler1(999)
 
 Notice there's no declared return variable - it's implicitly the same as the function name. Here's an iterative version of the same:
 
-```basic
+```pascal
 ' Euler1 in QBasic
 
 DECLARE FUNCTION Euler1 (n)
@@ -38,7 +38,7 @@ PRINT Euler1(999)
 
 And here is the same code, written in the BBC Basic dialect:
 
-```basic
+```pascal
 REM Euler1 in BBC Basic
 
 PRINT Euler1(999)
