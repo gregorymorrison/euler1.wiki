@@ -7,7 +7,7 @@ C is a general purpose programming language introduced in 1972. I grew up on C;
 int euler(int n) {
     int retval = 0;
     for (int i=0; i<n; i++) {
-        if ((i % 3 == 0) || (i % 5 == 0)) {
+        if (i % 3 == 0 || i % 5 == 0) {
             retval += i;
         }
     }
@@ -16,6 +16,28 @@ int euler(int n) {
 
 main() {
     printf("%i\n", euler(1000));
+}
+```
+
+Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```c
+// Euler1 in C
+
+#include<stdio.h>
+
+int euler(int n, int acc) {
+    if (n == 1) {
+        return acc;
+    } else if (n % 3 == 0 || n % 5 == 0) {
+        return euler(n-1, acc+n);
+    } else {
+        return euler(n-1, acc);
+    }
+}
+
+main() {
+    printf("euler1 = %i\n", euler(999, 0));
 }
 ```
 
