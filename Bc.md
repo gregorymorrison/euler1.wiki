@@ -48,6 +48,8 @@ bc has [associative arrays](https://en.wikipedia.org/wiki/Associative_array) lik
 
 Likewise, bc has no first-class functions, though I'm not surprised. Its roots adhere closely to its _C_ heritage.
 
+bc does run screamingly fast, so there is that. It does arbitrary-length math, which means you can have it do operations on numbers of unlimited length. And it does have math-based functions, such as being able to define the floating point precision you'd like. It's mainly a glorified calculator, surprise.
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
 
 ```bash
