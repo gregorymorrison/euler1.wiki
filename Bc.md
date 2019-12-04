@@ -71,5 +71,5 @@ Your Linux distro probably already has bc installed. Simply add a shebang to the
 ```bash
 $ ./euler1.bc
 233168
-```
 $
+```
