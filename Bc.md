@@ -13,10 +13,10 @@ define euler1(size) {
     for (i = 1; i < size; i++) {
         if (i % 3 == 0 || i % 5 == 0) { retval += i }
     }
-    return (retval)
+    return retval;
 }
 
-print euler1(1000), "\n"
+print "euler1 = ", euler1(1000), "\n"
 quit
 ```
 
@@ -27,18 +27,18 @@ Here's a functional version that uses [tail recursion](http://stackoverflow.com/
 /* Euler1 in bc */
 
 define euler(n, acc) {
-    if (n == 1) return acc
+    if (n == 1) return acc;
 
     if (n % 3 == 0 || n % 5 == 0) {
         return euler(n-1, acc+n);
     } else {
-        return (euler(n-1, acc));
+        return euler(n-1, acc);
     }
 }
 
-define euler1(size) { return (euler(size,0)); }
+define euler1(size) { return euler(size,0); }
 
-print euler1(999), "\n"
+print "euler1 = ", euler1(999), "\n"
 quit
 ```
 
@@ -49,14 +49,14 @@ Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-
 /* Euler1 in bc */
 
 define my_sum(n, size) {
-    return (n * (((size/n)^2 + (size/n)) / 2))
+    return ((size/n)^2 + (size/n)) * n / 2;
 }
 
 define euler1(size) {
-    return (my_sum(3,size) + my_sum(5,size) - my_sum(15,size))
+    return my_sum(3,size) + my_sum(5,size) - my_sum(15,size);
 }
 
-print euler1(999), "\n"
+print "euler1 = ", euler1(999), "\n";
 quit
 ```
 
