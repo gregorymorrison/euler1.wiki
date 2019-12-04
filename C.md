@@ -21,9 +21,12 @@ main() {
 
 My belated thanks to [Dennis Ritchie](http://en.wikipedia.org/wiki/Dennis_Ritchie) for giving us such a well-designed language.
 
-To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Compile to object code, enable execute permissions on the resultant object file, then execute:
+To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt-get install gcc`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
 
 ```bash
-$ g++ euler -o euler1
-$ chmod 777 euler1
+$ g++ euler1 -o euler1
+$ chmod +x euler1
+$ ./euler1
+euler1 = 233168
+$
 ```
