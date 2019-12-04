@@ -41,6 +41,8 @@ main() {
 }
 ```
 
+This is no surprise, but I am finding _gcc's_ compiler error output to be excellent - among the best I've used. This is due no doubt to the decades of maturity it enjoys.
+
 My belated thanks to [Dennis Ritchie](http://en.wikipedia.org/wiki/Dennis_Ritchie) for giving us such a well-designed language.
 
 To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt-get install gcc`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
