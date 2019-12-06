@@ -38,8 +38,7 @@ let fizbuzz (size : Int) : _ = fizz (1, size);;
 let _ = fizbuzz(100);;
 ```
 
-If you are masochistic enough to want to tackle it yourself, simply [yum-install](http://webcache.googleusercontent.c
-om/search?q=cache:http://joysofprogramming.com/install-xslt-fedora-rhel/&hl=en&strip=1) _cduce_, then execute your co
+If you are masochistic enough to want to tackle it yourself, simply `apt-get install cduce`, then execute your co
 de by passing it in to the runtime as an argument:
 
 ```bash
