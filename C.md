@@ -42,7 +42,7 @@ int main() {
 }
 ```
 
-This is no surprise, but I am finding _gcc's_ compiler error output to be excellent - among the best I've used. This is due no doubt to the decades of maturity it enjoys.
+Notice that we are not maintaining any state to solve our problem. No loops, no variables, no mutable state. We simply call _euler()_ recursively to get the solution. This is an important part of the solution of the concurrency problem - how do you keep threads from stepping on each other's states? By eliminating mutable state!
 
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
@@ -104,6 +104,8 @@ int main() {
 This took me a few hours to knock out; I had forgotten about how painful C's nonexistent memory management is. "Yay, pointers!" said nobody ever. C doesn't have array slicing, no surprise, so I had to roll my own. In my function slice, I declare memory from the heap for the array of ints I will construct using _malloc_. And you reference the array elements by an offset to this physical memory address. That's what the _int *_ syntax is - the memory address that I am passing around. When you're done with the memory, you tell C it can reclaim it using the _delete_ function. If you don't, you could quickly run out of memory from all these recursive calls. This is known as a _memory leak_. C really forces you to have a lower-level understanding of how the runtime works.
 
 The other part that's awkward is that there is no array end. Since you just have a memory address, you have to keep track of how many elements you put in the array. You can ask C for 10 bytes of memory, and C is happy to let you actually use 20 - it will just return undefined garbage for the other 10. One trick people use is to put a special character, '\0', known as a _null terminator_, at the end of the memory requested to keep track of where it's supposed to end. This is a built-in convention with strings to let the runtime know when it can stop reading memory to console output, for example.
+
+This is no surprise, but I am finding _gcc's_ compiler error output to be excellent - among the best I've used. This is due no doubt to the decades of maturity it enjoys.
 
 Here's a version in which I use the canonical functional _map/filter/reduce_. C doesn't have anything like this, so let's write some quick versions that take a function and an array, and return an array or an int. Of course C being C, we have to pass the array by reference as well as the array size. Now, filter returns a different size array than the one passed in, so we'll have to allocate memory for a new array, deallocate the original, and pass back the new array _and_ the new size. Since we're passing back two things, let's pass them both by reference - note _filter()'s_ _size_ is an int pointer, not an int.
 
