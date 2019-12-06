@@ -1,6 +1,6 @@
-[Ceylon](http://ceylon-lang.org/) is a Java replacement introduced in 2011 by Red Hat and Gavin King, author of the ORM Hibernate. It's designed to It runs on both Java and JavaScript. It has static typing and strong typing.
+[Ceylon](http://ceylon-lang.org/) is a [Java](https://github.com/gdm9000/euler1/wiki/Java) replacement introduced in 2011 by Red Hat and Gavin King, author of the ORM Hibernate. It's designed to run on both Java and JavaScript. It has static typing and strong typing.
 
-Here’s a standard iterative example of [Euler1](http://projecteuler.net/problem=1) in Ceylon, which looks very much like Java. Note the keyword _variable_ - objects in Ceylon are immutable by defauelt unless declared _variable_:
+Here’s a standard iterative example of [Euler1](http://projecteuler.net/problem=1) in Ceylon, which looks very much like Java. Note the keyword _variable_ - objects in Ceylon are immutable by default unless declared using _variable_:
 
 ```ceylon
 // Euler1 in Ceylon
