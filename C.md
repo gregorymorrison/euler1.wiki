@@ -15,7 +15,7 @@ int euler(int n) {
 }
 
 main() {
-    printf("%i\n", euler(1000));
+    printf("euler1 = %i\n", euler(1000));
 }
 ```
 
