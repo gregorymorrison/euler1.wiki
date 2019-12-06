@@ -1,6 +1,6 @@
 When [C#](http://msdn.microsoft.com/en-us/vstudio/hh341490) was originally introduced in 2001, it was criticized as a carbon-copy of [Java](https://github.com/gdm9000/euler1/wiki/Java). But since then, the C# camp has been marching right along in language development, adding all kinds of cool features such as the declarative-styled [LINQ](http://msdn.microsoft.com/en-us/library/bb397933.aspx).
 
-I haven't worked with [.NET](http://msdn.microsoft.com/en-us/netframework) before and expected a bit of a learning curve. To start off, I took a C# Hello World example and pasted in my [Euler1](http://projecteuler.net/problem=1) [Java class](http://gdm9000.wordpress.com/2011/10/27/305/). I tried to compile it just to see what it would return. And wouldn't you know it, that sumbitch worked!
+I haven't worked with [.NET](http://msdn.microsoft.com/en-us/netframework) before and expected a bit of a learning curve. To start off, I took a C# Hello World example and pasted in my [Euler1](http://projecteuler.net/problem=1) [Java](https://github.com/gdm9000/euler1/wiki/Java). I tried to compile it just to see what it would return. And wouldn't you know it, that sumbitch worked!
 
 ```c#
 // Euler1 in C #
