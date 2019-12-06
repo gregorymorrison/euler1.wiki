@@ -107,7 +107,7 @@ The other part that's awkward is that there is no array end. Since you just have
 
 Here's a version in which I use the canonical functional _map/filter/reduce_. C doesn't have anything like this, so let's write some quick versions that take a function and an array, and return an array or an int. Of course C being C, we have to pass the array by reference as well as the array size. Now, filter returns a different size array than the one passed in, so we'll have to allocate memory for a new array, deallocate the original, and pass back the new array _and_ the new size. Since we're passing back two things, let's pass them both by reference - note _filter()'s_ _size_ is an int pointer, not an int.
 
-Next, we'll define _myMap()_, _myFilter()_, and _myReduce()_ - the "lambdas" implemented as function pointers using C's ugly syntax. Finally, we allocate memory for our ints, call _map()_, _filter()_, and _reduce()_, then free our memory before printing the results. It's verbose and the syntax is ugly, but it is straightforward:
+Next, we'll define _myMap()_, _myFilter()_, and _myReduce()_ - the "lambdas" implemented as function pointers using C's ugly syntax. Finally, we allocate memory for our ints, call _map()_, _filter()_, and _reduce()_, then free our memory before printing the results. Map() here is used only for illustration; we are not interested in mapping anything in this problem, so _myMap()_ simply returns what was passed in. It's verbose and the syntax is ugly, but it is straightforward:
 
 ```c
 // Euler1 in C
@@ -188,7 +188,7 @@ int main() {
 }
 ```
 
-Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
 
 ```c
 #include <stdio.h>
