@@ -2,7 +2,7 @@ C is a general purpose programming language introduced in 1972. I grew up on C;
 
 ```c
 // Euler1 in C
-#include<stdio.h>
+#include <stdio.h>
 
 int euler(int n) {
     int retval = 0;
@@ -24,7 +24,7 @@ Here's a functional version that uses [tail recursion](http://stackoverflow.com/
 ```c
 // Euler1 in C
 
-#include<stdio.h>
+#include <stdio.h>
 
 int euler(int n, int acc) {
     if (n == 1) {
@@ -48,9 +48,9 @@ Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksor
 ```c
 // Euler1 in C
 
-#include<stdio.h>
-#include<stdlib.h>
-#include<math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
 
 int *slice(int start, int end) {
     int *ints = malloc(sizeof(int) * end-start);
