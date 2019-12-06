@@ -100,6 +100,10 @@ int main() {
 }
 ```
 
+This took me a few hours to knock out; I had forgotten about how painful C's nonexistent memory management is. "Yay, pointers!" said nobody ever. C doesn't have array slicing, no surprise, so I had to roll my own. In my function slice, I declare memory from the heap for the array of ints I will construct using _malloc_. And you reference the array elements by an offset to this physical memory address. That's what the _int *_ syntax is - the memory address that I am passing around. When you're done with the memory, you tell C it can reclaim it using the _delete_ function. If you don't, you could quickly run out of memory from all these recursive calls. This is known as a _memory leak_. C really forces you to have a lower-level understanding of how the runtime works.
+
+The other part that's awkward is that there is no array end. Since you just have a memory address, you have to keep track of how many elements you put in the array. You can ask C for 10 bytes of memory, and C is happy to let you actually use 20 - it will just return undefined garbage for the other 10. One trick people use is to put a special character, '\0', known as a _null terminator_, at the end of the memory requested to keep track of where it's supposed to end. This is a built-in convention with strings to let the runtime know when it can stop reading memory to console output, for example.
+
 My belated thanks to [Dennis Ritchie](http://en.wikipedia.org/wiki/Dennis_Ritchie) for giving us such a well-designed language.
 
 To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt-get install gcc`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
@@ -110,4 +114,12 @@ $ chmod +x euler1
 $ ./euler1
 euler1 = 233168
 $
+```
+
+C's command-line debugging is quite mature, also no surprise. It's a pleasure to use, and lets you set breakpoints, jump between stack frames, examine variables, etc. To use it, `apt-get install gdb`.
+Then compile your program with debug parameters:
+
+```bash
+$ cc -g euler1.c -o euler1.o
+$ ./euler1_2.o
 ```
