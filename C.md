@@ -104,6 +104,26 @@ This took me a few hours to knock out; I had forgotten about how painful C's non
 
 The other part that's awkward is that there is no array end. Since you just have a memory address, you have to keep track of how many elements you put in the array. You can ask C for 10 bytes of memory, and C is happy to let you actually use 20 - it will just return undefined garbage for the other 10. One trick people use is to put a special character, '\0', known as a _null terminator_, at the end of the memory requested to keep track of where it's supposed to end. This is a built-in convention with strings to let the runtime know when it can stop reading memory to console output, for example.
 
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+
+```c
+#include <stdio.h>
+#include <math.h>
+
+double mySum(int n, int size) {
+    return (pow(floor(size/n), 2) + floor(size/n)) * n / 2;
+}
+
+int euler1(int size) {
+    return mySum(3, size) + mySum(5, size) - mySum(15, size);
+}
+
+int main() {
+    printf("euler1 = %i\n", euler1(999));
+    return 0;
+}
+```
+
 My belated thanks to [Dennis Ritchie](http://en.wikipedia.org/wiki/Dennis_Ritchie) for giving us such a well-designed language.
 
 To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt-get install gcc`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
