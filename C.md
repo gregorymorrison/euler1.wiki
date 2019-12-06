@@ -14,8 +14,9 @@ int euler(int n) {
     return retval;
 }
 
-main() {
+int main() {
     printf("euler1 = %i\n", euler(1000));
+    return 0;
 }
 ```
 
@@ -31,13 +32,13 @@ int euler(int n, int acc) {
         return acc;
     } else if (n % 3 == 0 || n % 5 == 0) {
         return euler(n-1, acc+n);
-    } else {
-        return euler(n-1, acc);
     }
+    return euler(n-1, acc);
 }
 
-main() {
+int main() {
     printf("euler1 = %i\n", euler(999, 0));
+    return 0;
 }
 ```
 
@@ -103,6 +104,89 @@ int main() {
 This took me a few hours to knock out; I had forgotten about how painful C's nonexistent memory management is. "Yay, pointers!" said nobody ever. C doesn't have array slicing, no surprise, so I had to roll my own. In my function slice, I declare memory from the heap for the array of ints I will construct using _malloc_. And you reference the array elements by an offset to this physical memory address. That's what the _int *_ syntax is - the memory address that I am passing around. When you're done with the memory, you tell C it can reclaim it using the _delete_ function. If you don't, you could quickly run out of memory from all these recursive calls. This is known as a _memory leak_. C really forces you to have a lower-level understanding of how the runtime works.
 
 The other part that's awkward is that there is no array end. Since you just have a memory address, you have to keep track of how many elements you put in the array. You can ask C for 10 bytes of memory, and C is happy to let you actually use 20 - it will just return undefined garbage for the other 10. One trick people use is to put a special character, '\0', known as a _null terminator_, at the end of the memory requested to keep track of where it's supposed to end. This is a built-in convention with strings to let the runtime know when it can stop reading memory to console output, for example.
+
+Here's a version in which I use the canonical functional _map/filter/reduce_. C doesn't have anything like this, so let's write some quick versions that take a function and an array, and return an array or an int. Of course C being C, we have to pass the array by reference as well as the array size. Now, filter returns a different size array than the one passed in, so we'll have to allocate memory for a new array, deallocate the original, and pass back the new array _and_ the new size. Since we're passing back two things, let's pass them both by reference - note _filter()'s_ _size_ is an int pointer, not an int.
+
+Next, we'll define _myMap()_, _myFilter()_, and _myReduce()_ - the "lambdas" implemented as function pointers using C's ugly syntax. Finally, we allocate memory for our ints, call _map()_, _filter()_, and _reduce()_, then free our memory before printing the results. It's verbose and the syntax is ugly, but it's not too bad:
+
+```c
+// Euler1 in C
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+int* range(int start, int end) {
+    int *ints = (int*)malloc(sizeof(int) * (end-start));
+    for (int i = start; i < end; i++) {
+        ints[i-start] = i;
+    }
+    return ints;
+}
+
+int* map(int(*func)(int), int* ints, int size) {
+    for (int i = 0; i < size; i++) {
+        ints[i] = func(ints[i]);
+    }
+    return ints;
+}
+
+int* filter(bool(*func)(int), int* ints, int* size) {
+    int* newInts = (int*)malloc(sizeof(int) * *size);
+    int newSize = 0;
+    for (int i = 0; i < *size; i++) {
+        if (func(ints[i])) {
+            newInts[newSize] = ints[i];
+            newSize += 1;
+        }
+    }
+    void* new_ptr = realloc(newInts, sizeof(int) * newSize);
+    free(ints);
+    ints = newInts;
+    *size = newSize;
+    return ints;
+}
+
+int reduce(int(*func)(int, int), int *ints, int size) {
+    int result = 0;
+    for (int i = 0; i < size; i++) {
+        result = func(ints[i], result);
+    }
+    return result;
+}
+
+
+int myMap(int i) {
+    return i;
+}
+int (*map_ptr)(int) = &myMap;
+
+bool myFilter(int i) {
+    return i % 3 == 0 || i % 5 == 0;
+}
+bool (*flt_ptr)(int) = &myFilter;
+
+int myReduce(int i, int j) {
+    return i + j;
+}
+int (*rdc_ptr)(int, int) = &myReduce;
+
+
+int euler1(int size) {
+    int* ints = range(0, size);
+
+    ints = map((*map_ptr), ints, size);
+    ints = filter((*flt_ptr), ints, &size);
+    int sum = reduce((*rdc_ptr), ints, size);
+
+    free(ints);
+    return sum;
+}
+
+int main() {
+    printf("euler1 = %i\n", euler1(1000));
+    return 0;
+}
+```
 
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
 
