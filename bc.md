@@ -42,9 +42,64 @@ print "euler1 = ", euler1(999), "\n"
 quit
 ```
 
-I tried to write a version of my Quicksort algorithm, but _bc_ makes this _very_ difficult, and I gave up. bc has an even worse idea of namespaces than [Awk](https://github.com/gdm9000/euler1/wiki/Awk). If you don't explicitly declare a variable as local, it is global; seriously? And even worse, a function maintains its local variable values upon subsequent calls - there is no way to reinitialize a function's variables (that I could find) once they have been initialized. WTF, bc?
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
-bc has [associative arrays](https://en.wikipedia.org/wiki/Associative_array) like _bash_ and _awk_, which are basically just maps. But at least awk provides you some array functions like _length_ and _delete_. bc provides no array functions, so there's no good way I could find to clear out an array or find its length. I threw in the towel with Quicksort after a few hours. bc looks seriously gimped.
+```bash
+#!/usr/bin/bc -q
+/* Euler1 in bc */
+
+define range(start, end) {
+    auto ints, i;
+    for (i = start; i < end; i++) {
+        ints[i-start] = i;
+    }
+    return ints;
+}
+
+define euler(ints, size) {
+    auto pivot, pivotval, preints, presize, pre, postints, postsize, post;
+    if (size == 0) {
+        return 0;
+    }
+
+    pivot = size / 2;
+    pivotval = 0;
+    if (ints[pivot] % 3 == 0 || ints[pivot] % 5 == 0) {
+        pivotval = ints[pivot];
+    }
+
+    pre = 0;
+    if (ints[pivot]-ints[0] > 0) {
+        preints = range(ints[0], ints[pivot]);
+        presize = ints[pivot] - ints[0];
+        pre = euler(preints, presize);
+    }
+
+    post = 0;
+    if (ints[size-1] - ints[pivot] > 0) {
+        postints = range(ints[pivot]+1, ints[size-1]+1);
+        postsize = (ints[size-1]+1) - (ints[pivot]+1);
+        post = euler(postints, postsize);
+    }
+
+    return pre + pivotval + post;
+}
+
+define euler1(size) {
+    auto ints;
+    ints = range(0, size);
+    return euler(ints, size);
+}
+
+print "Euler1 = ", euler1(1000), "\n";
+quit;
+```
+
+I almost gave up on this version of Quicksort because of _bc's_ limitations. bc has an even worse idea of namespaces than [Awk](https://github.com/gdm9000/euler1/wiki/Awk). If you don't explicitly declare a variable as local, it is global; seriously? And even worse, a function maintains its local variable values upon subsequent calls - there is no way to reinitialize a function's variables (that I could find) once they have been initialized. WTF, bc?
+
+bc has [associative arrays](https://en.wikipedia.org/wiki/Associative_array) like _bash_ and _awk_, which are basically just maps. But at least awk provides you some array functions like _length_ and _delete_. bc provides no array functions, so there's no good way I could find to clear out an array or find its length. bc looks seriously gimped.
+
+But bc uses large parts of [C](https://github.com/gdm9000/euler1/wiki/C), and after the pain of writing my C version, I realized that it would work in bc almost verbatim. Yay!
 
 Likewise, bc has no first-class functions, though I'm not surprised. Its roots adhere closely to its _C_ heritage.
 
