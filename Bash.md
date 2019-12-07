@@ -23,6 +23,27 @@ It only took me a couple of hours to bang out this version of Euler1 upon first 
 
 Check out how a value is returned from a function. You have to toss it to _STDIO_, where it gets caught like an exception by the calling routine and then consumed. Notice above, that there are two _ECHO_ statements but only one value is displayed in the console output. This is because bash doesn't allow functions to return values to the caller. Instead, just like an OS process, a bash function returns a value to _STDIO_ on exit using _echo_. The calling routine then yanks it from _STDIO_ also using _echo_.
 
+Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```bash
+#!/bin/bash
+#Euler1 in bash
+
+euler1() {
+    if [[ $1 -eq 0 ]]; then
+        echo $2
+    elif [[ $[$1%3] -eq 0 ]] || [[ $[$1%5] -eq 0 ]]; then
+        echo $(( $(euler1 $(($1-1)) $(($2+$1)) ) ))
+    else    
+        echo $(( $(euler1 $(($1-1)) $(($2   )) ) ))
+    fi
+}
+
+echo "euler1 = $(euler1 999 0)"
+```
+
+Well, it turns out that this algorithm gives correct results for smaller values, but it seems that calling _euler1()_ for values ~900 DOES blow the stack. It grinds away for a few minutes, then returns 0. I was running this in a container, and once when the stack blew, it actually crashed not just my container but my docker daemon itself! I wonder if this can be rewritten to handle larger values, or if you can increase the stack space?
+
 Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler1_ returns _euler1_ calculated on the half of the list before the pivot element, _euler1_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. It took me approximately 8 hours to write it:
 
 ```bash
