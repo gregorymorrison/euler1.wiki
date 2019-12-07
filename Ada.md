@@ -100,9 +100,9 @@ procedure Euler1_4 is
 	return pre + pivotval + post;
     end Euler;
 
-	function Euler1(size : in Integer) return Integer is
-	begin
-	    return Euler( myRange(size));
+    function Euler1(size : in Integer) return Integer is
+    begin
+        return Euler( myRange(size));
     end Euler1;
 
 begin
