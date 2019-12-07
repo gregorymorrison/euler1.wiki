@@ -16,7 +16,7 @@ euler1() {
     echo $retval
 }
 
-echo $(euler1 999)
+echo "euler1 = $(euler1 999)"
 ```
 
 It only took me a couple of hours to bang out this version of Euler1 upon first playing with bash. At first glance, I was horrified by how clunky much of the syntax is - it feels like it has to jump through contextual hoops to get anything done. For example, integers are often passed into another context as string values and then have to be recast back as integer types to continue. And both whitespace and sigils are mandated.
@@ -54,7 +54,7 @@ euler1() {
     fi
 }
 
-echo $( euler1 `seq 1 999` )
+echo "euler1 = $( euler1 `seq 1 999` )"
 ```
 
 Of note is how recursive calls are made, and how an arbitrarily long list of parameters are passed. Also of note is all the strange sigils and punctuation, which, I'll be honest, I still haven't wrapped my head around. The runtime seems to be very anal about whitespace and punctuation, and the rules seem to be quite arbitrary. This language is quite capable, but I am not a fan of its syntax.
@@ -92,7 +92,7 @@ euler1() {
     fi
 }
 
-echo $( euler1 `seq 1 999` )
+echo euler1 = $( euler1 `seq 1 999` )"
 ```
 
 Here is QuickSort one more time, written in a slightly different manner. This one runs dramatically faster than the last two, not sure why...
@@ -134,7 +134,7 @@ euler1() {
     echo $[ $(mySum 3 $1) + $(mySum 5 $1) - $(mySum 15 $1) ]
 }
 
-echo $(euler1 999)
+echo "euler1 = $(euler1 999)"
 ```
 
 Bash does ship with a couple of debuggers, which look very capable, but for some reason I didn't have a lot of luck with them. To run this code: there's a shebang, simply call your script.
