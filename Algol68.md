@@ -87,6 +87,8 @@ Since Algol 68 has pointers, we can relatively easily implement the [Functional]
 ```pascal
 # Euler1 in Algol 68 #
 
+OP TOSTRING = ( INT n )STRING: whole( n, 0 );
+
 PROC range = (INT size) [] INT: (
     [1:size] INT ints;
     FOR i FROM 1 TO size DO ints[i] := i OD;
@@ -143,7 +145,7 @@ PROC myreduce = ([] INT ints) INT: reduce(ints, f_reduce);
 
 PROC euler1 = (INT size) INT: myreduce( myfilter( mymap( range(size))));
 
-print (euler1(999))
+print ("euler1 = " + TOSTRING euler1(999))
 ```
 
 This took me a few hours to write. I had some frustration with this - my compiler was very fussy about case, e.g. Also, I could not get my compiler to allow me to pass the integer array by reference, even though it should be possible. The documentation is not too bad for such an old language; I didn't have too much trouble finding what I needed with Google.
