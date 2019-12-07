@@ -90,30 +90,30 @@ euler1() {
 
     # if the list is empty, return 0
     len=${#ints[@]}
-    if [ $len -le 0 ]; then
+    if [ "$len" -le 0 ]; then
         echo 0
 
     else
         #get the index position of the list
-        pivot=$[ ($len-1)/2 ]
+        pivot=$(( (len-1)/2 ))
 
         thisVal=${ints[$pivot]}
-        if [ $[$thisVal%3] -gt 0 ] && [ $[$thisVal%5] -gt 0 ]; then
+        if [ $((thisVal%3)) -gt 0 ] && [ $((thisVal%5)) -gt 0 ]; then
             thisVal=0
         fi
 
         #recursively process the half of the list below the middle element
-        intsPre=${ints[@]:0:(($pivot))}
+        intsPre=${ints[*]:0:pivot}
         pre=$( euler1 $intsPre )
         #recursively process the half of the list above the middle element
-        intsPost=${ints[@]:(($pivot)+1)}
+        intsPost=${ints[*]:pivot+1}
         post=$( euler1 $intsPost )
 
-        echo $[ $pre+$thisVal+$post ]
+        echo $(( pre+thisVal+post ))
     fi
 }
 
-echo "euler1 = $( euler1 `seq 1 999` )"
+echo "euler1 = $( euler1 $(seq 1 999) )"
 ```
 
 Here is QuickSort one more time, written in a slightly different manner:
@@ -130,17 +130,17 @@ euler1(){
     else
         #get the index position of the list's middle element
         pivot=$((($#-1) / 2 + 1))
-        pre=`euler1 ${@:1:(($pivot - 1))}`
-        post=`euler1 ${@:(($pivot + 1))}`
+        pre=$(  euler1 "${@:1:(($pivot - 1))}" )
+        post=$( euler1 "${@:(($pivot + 1))}" )
         i=0
-        if [ $[${!pivot} % 3] = 0 ] || [ $[${!pivot} % 5] = 0 ]; then
+        if [ $((${!pivot} % 3)) = 0 ] || [ $((${!pivot} % 5)) = 0 ]; then
             i=${!pivot}
         fi
-        echo $(( $pre + $i + $post ))
+        echo $(( pre + i + post ))
     fi
 }
 
-echo "euler1 = $( euler1 `seq 1 999` )"
+echo "euler1 = $( euler1 $(seq 1 999) )"
 ```
 
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
@@ -154,7 +154,7 @@ mySum() {
 }
 
 euler1() {
-    echo $[ $(mySum 3 $1) + $(mySum 5 $1) - $(mySum 15 $1) ]
+    echo $(( $(mySum 3 "$1") + $(mySum 5 "$1") - $(mySum 15 "$1") ))
 }
 
 echo "euler1 = $(euler1 999)"
