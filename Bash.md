@@ -58,7 +58,7 @@ echo "euler1 = $( euler1 `seq 1 999` )"
 ```
 
 Of note is how recursive calls are made, and how an arbitrarily long list of parameters are passed. Also of note is all the strange sigils and punctuation, which, I'll be honest, I still haven't wrapped my head around. The runtime seems to be very anal about whitespace and punctuation, and the rules seem to be quite arbitrary. This language is quite capable, but I am not a fan of its syntax.
-I tried running the same code on a Bash shell in [Cygwin](http://www.cygwin.com/), but it wouldn't work - I think the shell was an older version. I actually had to make extensive changes to get this to work, including replacing the implicit passed-in variable with an explicitly declared one, different array access notation, and the way the recursive calls are made:
+I tried running the same code on a Bash shell in [Cygwin](http://www.cygwin.com/), but it wouldn't work - I think the shell was an older version. I actually had to make extensive changes to get this to work, including replacing the implicit passed-in variable with an explicitly declared one, different array access notation, and the way the recursive calls are made. This one runs half a second slower than the last one, not sure why:
 
 ```bash
 #!/bin/bash
@@ -92,10 +92,10 @@ euler1() {
     fi
 }
 
-echo euler1 = $( euler1 `seq 1 999` )"
+echo "euler1 = $( euler1 `seq 1 999` )"
 ```
 
-Here is QuickSort one more time, written in a slightly different manner. This one runs dramatically faster than the last two, not sure why...
+Here is QuickSort one more time, written in a slightly different manner:
 
 ```bash
 #!/bin/bash
@@ -118,6 +118,8 @@ euler1(){
         echo $(( $pre + $i + $post ))
     fi
 }
+
+echo "euler1 = $( euler1 `seq 1 999` )"
 ```
 
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
