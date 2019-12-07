@@ -23,6 +23,8 @@ Next is a functional version that uses [tail recursion](http://stackoverflow.co
 ```pascal
 # Euler1 in Algol 68 #
 
+OP TOSTRING = ( INT n )STRING: whole( n, 0 );
+
 PROC euler = (INT n, acc) INT: (
     IF n = 1 THEN
         acc
@@ -35,13 +37,15 @@ PROC euler = (INT n, acc) INT: (
 
 PROC euler1 = (INT n) INT: euler(n, 0);
 
-print (euler1(999))
+print ("euler1 = " + TOSTRING euler1(999))
 ```
 
 Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
 ```pascal
 # Euler1 in Algol 68 #
+
+OP TOSTRING = ( INT n )STRING: whole( n, 0 );
 
 PROC range = (INT size) [] INT: (
     [1:size] INT ints;
@@ -77,7 +81,8 @@ PROC euler = ([] INT ints) INT: (
 );
 
 PROC euler1 = (INT n) INT: euler(range(n));
-print (euler1( 999))
+
+print ("euler1 = " + TOSTRING euler1(999))
 ```
 
 It didn't take me that long to translate this algorithm - maybe a few hours. The runtime errors were not too bad for debugging. The program is disappointingly long, though. You can really see how control structure syntax has improved over the decades. Amusingly, Algol 68 has the only non-English function name I've ever encountered in a programming language. _ENTIER_ (French for _whole_, highlighted above in blue), is usually called _FLOOR_ in other languages.
@@ -155,6 +160,8 @@ Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-
 ```pascal
 # Euler1 in Algol 68 #
 
+OP TOSTRING = ( INT n )STRING: whole( n, 0 );
+
 PROC mysum = (INT n, size) REAL: (
     (ENTIER(size/n)**2 + ENTIER(size/n)) * n / 2
 );
@@ -163,13 +170,13 @@ PROC euler1 = (INT size) INT: (
     ROUND(mysum(3,size) + mysum(5,size) - mysum(15,size))
 );
 
-print (euler1(999))
+print ("euler1 = " + TOSTRING euler1(999))
 ```
 
 Algol 68 is available on Ubuntu as _algol68g_. It's imperative, so there is no compilation. Simply execute as follows:
 
 ```bash
 $ a68g euler1.a68
-    +233168
+euler1 = 233168
 $
 ```
