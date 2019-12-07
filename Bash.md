@@ -7,13 +7,13 @@ I am just beginning to learn [Linux](http://en.wikipedia.org/wiki/Linux), and so
 euler1() {
     retval=0
 
-    for i in $(seq $1); do
-        if [ $[$i%3] -eq 0 ]  ||  [ $[$i%5] -eq 0 ]; then
-            retval=$[ $retval+$i ]
+    for i in $(seq "$1"); do
+        if [ $((i%3)) -eq 0 ]  ||  [ $((i%5)) -eq 0 ]; then
+            retval=$(( retval+i ))
         fi
     done
 
-    echo $retval
+    echo "$retval"
 }
 
 echo "euler1 = $(euler1 999)"
@@ -31,15 +31,15 @@ Here's a functional version that uses [tail recursion](http://stackoverflow.com/
 
 euler1() {
     if [[ $1 -eq 0 ]]; then
-        echo $2
-    elif [[ $[$1%3] -eq 0 ]] || [[ $[$1%5] -eq 0 ]]; then
+        echo "$2"
+    elif [[ $(($1%3)) -eq 0 ]] || [[ $(($1%5)) -eq 0 ]]; then
         echo $(( $(euler1 $(($1-1)) $(($2+$1)) ) ))
     else    
         echo $(( $(euler1 $(($1-1)) $(($2   )) ) ))
     fi
 }
 
-echo "euler1 = $(euler1 999 0)"
+echo "euler1 = $(euler1 800 0)"
 ```
 
 Well, it turns out that this algorithm gives correct results for smaller values, but it seems that calling _euler1()_ for values ~900 DOES blow the stack. It grinds away for a few minutes, then returns 0. I was running this in a container, and once when the stack blew, it actually crashed not just my container but my docker daemon itself! I wonder if this can be rewritten to handle larger values, or if you can increase the stack space?
@@ -50,32 +50,32 @@ Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quick
 #!/bin/bash
 # Euler1 in Bash
 
-euler1() {
+euler1(){
     # if the list is empty, return 0
     if [ $# -le 0 ]; then
         echo 0
 
     else
         #get the index position of the list's middle element
-        pivot=(( ($#-1) / 2 + 1 ))
+        pivot=$(( ($#-1) / 2 + 1 ))
 
         #calculate a value for the middle element
         thisVal=${!pivot}
-        if [ $[$thisVal%3] -gt 0 ] && [ $[$thisVal%5] -gt 0 ]; then
+        if [ $((thisVal%3)) -gt 0 ] && [ $((thisVal%5)) -gt 0 ]; then
             thisVal=0
         fi
 
         #recursively process the half of the list below the middle element
-        pre=`euler1 ${@:1:(($pivot-1))}`
+        pre=$( euler1 "${@:1:pivot-1}" )
         #recursively process the half of the list above the middle element
-        post=`euler1 ${@:(($pivot+1))}`
-
+        post=$( euler1 "${@:pivot+1}" )
+        
         #return thisVal + the results from the first and last halves
-        echo $(( $thisVal + $pre + $post ))
+        echo $(( thisVal + pre + post ))
     fi
 }
 
-echo "euler1 = $( euler1 `seq 1 999` )"
+echo "euler1 = $( euler1 $(seq 1 999) )"
 ```
 
 Of note is how recursive calls are made, and how an arbitrarily long list of parameters are passed. Also of note is all the strange sigils and punctuation, which, I'll be honest, I still haven't wrapped my head around. The runtime seems to be very anal about whitespace and punctuation, and the rules seem to be quite arbitrary. This language is quite capable, but I am not a fan of its syntax.
