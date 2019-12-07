@@ -114,7 +114,7 @@ Notice that to pass an array to a function, I have created a type "Integers" of 
 
 Arrays in Ada are interesting. They don't have a 0-based or 1-based index; they let you define the index as desired. So I started out by creating an array with indices [1..999]. Then when calling Euler() recursively, I pass in an [array slice](http://en.wikipedia.org/wiki/Array_slicing) each time (yay, array slicing!). The problem, though, is that Euler() then gets passed an array with indices such as [250..499]. You can see, then, that array properties like ints'First and ints'Last are required for us to know how to discover what indices we have in a given iteration. Expect a learning curve with this!  
 
-One more example - I just found this elegant algorithm based on an observation by little Carl Friedrich Gauss here - <a href="http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx">http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx</a>. It operates in <a title="Time complexity" href="http://en.wikipedia.org/wiki/Time_complexity">O(1) constant time</a>. Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
 
 ```ada
 -- Euler1 in Ada
