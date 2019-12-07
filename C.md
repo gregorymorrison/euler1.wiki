@@ -7,9 +7,7 @@ C is a general purpose programming language introduced in 1972. I grew up on C;
 int euler(int n) {
     int retval = 0;
     for (int i=0; i<n; i++) {
-        if (i % 3 == 0 || i % 5 == 0) {
-            retval += i;
-        }
+        retval += (i%3 == 0 || i%5 == 0 ? i : 0);
     }
     return retval;
 }
@@ -27,22 +25,62 @@ Here's a functional version that uses [tail recursion](http://stackoverflow.com/
 
 #include <stdio.h>
 
-int euler(int n, int acc) {
-    if (n == 1) {
-        return acc;
-    } else if (n % 3 == 0 || n % 5 == 0) {
-        return euler(n-1, acc+n);
-    }
-    return euler(n-1, acc);
+int euler1(int n, int acc) {
+    return n == 0 ? acc :
+        euler1( n-1, acc+(n%3==0 || n%5==0 ? n : 0) );
 }
 
 int main() {
-    printf("euler1 = %i\n", euler(999, 0));
+    printf("euler1 = %i\n", euler1(999, 0));
     return 0;
 }
 ```
 
 Notice that we are not maintaining any state to solve our problem. No loops, no variables, no mutable state. We simply call _euler()_ recursively to get the solution. This is an important part of the solution of the concurrency problem - how do you keep threads from stepping on each other's states? By eliminating mutable state!
+
+
+I wanted to try to write a version of my [Scheme](https://github.com/gdm9000/euler1/wiki/Scheme) program where I pass around an array of ints instead of _n_, peeling off the last one until the array is empty, but C is too low-level and requires assignments for managing memory, which I'll cover later. At any rate, here is my tail-recursion version, albeit with assignments:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+int* range(int start, int end) {
+    int* ints = (int*)malloc(sizeof(int) * (end-start));
+    for (int i = start; i < end; i++) {
+        ints[i-start] = i;
+    }
+    return ints;
+}
+
+int _euler(int n) {
+    return n % 3 == 0 || n % 5 == 0 ? n : 0;
+}
+
+int euler(int* ints, int size, int acc) {
+    if (size == 0) {
+        return acc;
+    }
+
+    acc += _euler(ints[size-1]);
+    void* new_ptr = realloc(ints, sizeof(int) * (size-1));
+    euler(ints, size-1, acc);
+}
+
+int euler1(int size) {
+    int* ints = range(0, size);
+    int acc = 0;
+    int sum = euler(ints, size, acc);
+    free(ints);
+    return sum;
+}
+
+int main() {
+    printf("euler1 = %i\n", euler1(1000));
+    return 0;
+}
+```
 
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
