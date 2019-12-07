@@ -210,7 +210,7 @@ Finally, here’s an elegant algorithm based on an [observation](http://blog.smo
 To install on Fedora, use _yum_ to install _guile_. Then, to execute, just pass your program as an argument to Guile:
 
 ```bash
-$guile euler1.scm
+$ guile euler1.scm
 233168
 $
 ```
