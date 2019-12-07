@@ -38,10 +38,11 @@ main = do { print (euler1 1000) }
 
 Despite the fact that I've read a lot about this language and thought that I would have no problem with it, I found that this exercise took me over a day to complete. The learning curve is steep, and the tools are not that forgiving. Still, this is undoubtedly a fun language. Give it a try. Plus, what's not to like about a language that's named after the coolest character in 'Leave It To Beaver'?
 
-The instance of Haskell I'm using is the [Glasgow Haskell Compiler](http://www.haskell.org/ghc/). Haskell seems to run amazingly fast. To run this code, you need to compile your code and then execute the resultant object file:
+The instance of Haskell I'm using is the [Glasgow Haskell Compiler](http://www.haskell.org/ghc/) - `apt-get ghc`. Haskell seems to run amazingly fast. To run this code, you need to compile your code and then execute the resultant object file:
 
-~~~bash
+```bash
 $ ghc -o euler1_hs euler1.hs
+$ chmod +x euler1_hs
 $ ./euler1_hs
 233168
-~~~
+```
