@@ -17,6 +17,8 @@ main = do
     putStrLn $ "euler1 = " ++ show result
 ```
 
+Note the '(x:s)' syntax - this is borrowed from [Lisp](http://en.wikipedia.org/wiki/Lisp_(programming_language)) and [Standard ML](http://en.wikipedia.org/wiki/Standard_ML), and represents an array, where _x_ represents the first element and _xs_ represents the rest of the array.
+
 Haskell does things that you've never seen in another language, like _pattern matching_. Mutiple methods with identical signatures, for example, are typically not allowed in other languages, but Haskell is quite happy with this. Haskell manages to resolve this discrepancy by defining a method with not just types, but actual values.
 
 Here I've defined my own implementation of summation for illustration. The first two lines above define a function, _mySum()_, that takes one parameter, an array. When someone calls _mySum_ with an array containing something, the runtime starts at the top of the program and works its way down, looking for a method instance that takes an array with something. It sees that the first line defines an instance of _mySum_ that takes only an empty array and continues on. It then matches the method signature on the next line - the one with an array containing stuff. _mySum_ matching a non-empty array will return the first element of the array plus _mySum()_ called on the rest of the array. _mySum_ matching an empty array returns 0.
