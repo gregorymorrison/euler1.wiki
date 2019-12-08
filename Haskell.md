@@ -23,10 +23,10 @@ Here's a functional version that uses [tail recursion](http://stackoverflow.com/
 -- Euler1 in Haskell
 
 euler :: Integer -> Integer -> Integer
-euler n acc =
-  | n == 0                           = acc
-  | n `mod` 3 == 0 || n `mod` 5 == 0 = euler (n-1) (acc+n)
-  | otherwise                          euler (n-1) (acc)
+euler n acc
+    | n == 0                           = acc
+    | n `mod` 3 == 0 || n `mod` 5 == 0 = euler (n-1) (acc+n)
+    | otherwise                        = euler (n-1) (acc)
 
 euler1 :: Integer -> Integer
 euler1 n = euler n 0 
