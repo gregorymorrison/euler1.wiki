@@ -74,6 +74,37 @@ main = do
     putStrLn $ "euler1 = " ++ show result
 ```
 
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
+
+```haskell
+-- Euler1 in Haskell
+
+slice :: [a] -> Int -> Int -> [a]
+slice xs from to = take (to - from + 1) (drop from xs)
+
+euler xs =
+    if length xs == 0
+        then 0
+        else do
+            let pivot = (length xs) `div` 2
+            let pre = euler (slice xs 1 (pivot-1))
+            let post = euler (slice xs (pivot+1) (length xs))
+            let pivotval = xs !! pivot
+            if pivotval `mod` 3 == 0 || pivotval `mod` 5 == 0
+                then pre + pivotval + post
+                else pre + post 
+
+euler1 :: Int -> Int
+euler1 n = euler [0,1..n]
+
+main :: IO ()
+main = do
+    let result = euler1 6 
+    putStrLn $ "euler1 = " ++ show result
+```
+
+Notice here that Haskell uses significant whitespace to define control flow. Haskell requires you to use indenting with spaces to define conditionals, loops, etc. This tripped me up quite a bit as my editor was set up to use tabs, and I kept getting mixed tabs and spaces. Make sure you fix your editor for spaces! Otherwise, Haskell will just spit out cryptic compiler messages like `euler1_6.hs:11:25: error: parse error on input `let'`, and cause you to pull out clumps of hair in frustration. 
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
 
 ```haskell
