@@ -21,7 +21,7 @@ Haskell does things that you've never seen in another language, like _pattern ma
 
 Here I've defined my own implementation of summation for illustration. The first two lines above define a function, _mySum()_, that takes one parameter, an array. When someone calls _mySum_ with an array containing something, the runtime starts at the top of the program and works its way down, looking for a method instance that takes an array with something. It sees that the first line defines an instance of _mySum_ that takes only an empty array and continues on. It then matches the method signature on the next line - the one with an array containing stuff. _mySum_ matching a non-empty array will return the first element of the array plus _mySum()_ called on the rest of the array. _mySum_ matching an empty array returns 0.
 
-Here's a different version using the _IO.print_ monad. This one illustrates Haskell's optional strong typing. Haskell functions can return one value, so for a function signature with multiple values, all but the last are inputs. It uses the built-in right-fold function, and also generation of sequences from 0 to 999 counting by 3, 5, or 15:
+Here's a different version using the _IO.print_ monad. This one illustrates Haskell's optional strong typing. Haskell functions can return one value, so for a function signature with multiple values, all but the last are inputs. It uses the built-in right-fold function, and also generation of sequences from 0 to 999 counting by 3, 5, or 15. It subtracts the multiples of 15, since they're going the be the duplicate values found in the sequences of 3 and 5:
 
 ```haskell
 -- Euler1 in Haskell
@@ -40,7 +40,7 @@ main = do
 
 Here's a different version - I simply generate three arrays of ints up to 999, one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps, and we simply sum them all up. Cool!
 
-```
+```haskell
 -- Euler1 in Haskell
 
 euler1 :: Integer -> Integer
@@ -50,6 +50,23 @@ main :: IO ()
 main = do
     let result = euler1 999 
     putStrLn $ "euler1 = " ++ show result 
+```
+
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
+
+```haskell
+-- Euler1 in Haskell
+
+mysum :: Integer -> Integer -> Integer 
+mysum mul lim = ((lim `div` mul)^2 + (lim `div` mul)) * mul `div` 2
+
+euler1 :: Integer -> Integer
+euler1 n = mysum 3 n + mysum 5 n - mysum 15 n
+
+main :: IO ()
+main = do
+    let result = euler1 999 
+    putStrLn $ "euler1 = " ++ show result
 ```
 
 Despite the fact that I've read a lot about this language and thought that I would have no problem with it, I found that this exercise took me over a day to complete. The learning curve is steep, and the tools are not that forgiving. Still, this is undoubtedly a fun language. Give it a try. Plus, what's not to like about a language that's named after the coolest character in 'Leave It To Beaver'?
