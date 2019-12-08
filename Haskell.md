@@ -17,7 +17,7 @@ main = do
     putStrLn $ "euler1 = " ++ show result
 ```
 
-Note the '(x:s)' syntax - this is borrowed from [Lisp](http://en.wikipedia.org/wiki/Lisp_(programming_language)) and [Standard ML](http://en.wikipedia.org/wiki/Standard_ML), and represents an array, where _x_ represents the first element and _xs_ represents the rest of the array.
+Note the _'(x:s)'_ syntax - this is borrowed from [Lisp](http://en.wikipedia.org/wiki/Lisp_(programming_language)) and [Standard ML](http://en.wikipedia.org/wiki/Standard_ML), and represents an array, where _x_ represents the first element and _xs_ represents the rest of the array.
 
 Haskell does things that you've never seen in another language, like _pattern matching_. Mutiple methods with identical signatures, for example, are typically not allowed in other languages, but Haskell is quite happy with this. Haskell manages to resolve this discrepancy by defining a method with not just types, but actual values.
 
