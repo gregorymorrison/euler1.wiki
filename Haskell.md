@@ -17,6 +17,28 @@ main = do
     putStrLn $ "euler1 = " ++ show result
 ```
 
+Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```haskell
+-- Euler1 in Haskell
+
+euler :: Integer -> Integer -> Integer
+euler n acc =
+    if n == 0
+        then acc
+        else if n `mod` 3 == 0 || n `mod` 5 == 0
+            then euler (n-1) (acc+n)
+            else euler (n-1) (acc)
+
+euler1 :: Integer -> Integer
+euler1 n = euler n 0 
+
+main :: IO ()
+main = do
+    let result = euler1 999 
+    putStrLn $ "euler1 = " ++ show result
+```
+
 Haskell does things that you've never seen in another language, like _pattern matching_. Mutiple methods with identical signatures, for example, are typically not allowed in other languages, but Haskell is quite happy with this. Haskell manages to resolve this discrepancy by defining a method with not just types, but actual values.
 
 Here I've defined my own implementation of summation for illustration. The first two lines above define a function, _mySum()_, that takes one parameter, an array. When someone calls _mySum_ with an array containing something, the runtime starts at the top of the program and works its way down, looking for a method instance that takes an array with something. It sees that the first line defines an instance of _mySum_ that takes only an empty array and continues on. It then matches the method signature on the next line - the one with an array containing stuff. _mySum_ matching a non-empty array will return the first element of the array plus _mySum()_ called on the rest of the array. _mySum_ matching an empty array returns 0.
