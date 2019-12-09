@@ -114,6 +114,28 @@ Notice here that Haskell uses significant whitespace to define control flow. Has
 
 This version took me most of a day to write. I got tripped up with Haskell's array functions. Arrays are 0-based, and I had to write my own _slice()_ function. Because of Haskell's insistence on no side effects, it doesn't play well with the standard _printf_-type debugging used in most languages. Still, it does need to provide some assistance, so I've left some debug output here as an example. Note, though, that Haskell will only print output once a function completes, so your print statements will probably be out of order. Also, print statements can't simply be dropped anywhere - they have to be related somehow to the return value. Note that my debug statements all either are at the return statement or where it is defined. WTF, Haskell? You really don't want to give anything away from your vaunted purity, I guess...
 
+Haskell's implementation of Functional programming puts a big smile on my face. It's so straightforward and clean, it couldn't really be any simpler. [First-class functions](http://en.wikipedia.org/wiki/First-class_functions), lambdas, map, filter, reduce... [everything in its right place](http://www.youtube.com/watch?v=VrpGhEVyrk0):
+
+```haskell
+-- Euler1 in Haskell
+
+myMap :: Int -> Int
+myMap x = x
+
+myFilter :: Int -> Bool
+myFilter x = x `mod` 3 == 0 || x `mod` 5 == 0
+
+myFold :: Int -> Int -> Int
+myFold x y = x + y
+
+euler1 :: Int -> Int
+euler1 size = foldr myFold 0 (filter myFilter (map myMap [1..size]))
+
+main :: IO ()
+main = do
+    let result = euler1 999
+```
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
 
 ```haskell
