@@ -136,6 +136,32 @@ main = do
     let result = euler1 999
 ```
 
+Let's rewrite the above using [point-free notation](https://stackoverflow.com/questions/944446/what-is-point-free-style-in-functional-programming). In point-free notation, function arguments are assumed so are not required. Note that _euler()_ combines _myMap()_, _myFilter()_, and _myFold()_ using [function composition](https://wiki.haskell.org/Function_composition). And also note that _myFilter()_ uses a [lambda](https://wiki.haskell.org/Anonymous_function) - an anonymous function. Fun fact: the use of the backslash before the x is supposed to represent the greek character lambda, λ.
+
+```haskell
+-- Euler1 in Haskell
+
+myMap :: [Int] -> [Int]
+myMap = map (\x -> x)
+
+myFilter :: [Int] -> [Int]
+myFilter = filter (\x -> x `mod` 3 == 0 || x `mod` 5 == 0)
+
+myFold :: [Int] -> Int
+myFold = sum
+
+euler :: [Int] -> Int
+euler = myFold . myFilter . myMap
+
+euler1 :: Int -> Int
+euler1 size = euler [1..size]
+
+main :: IO ()
+main = do
+    let result = euler1 999 
+    putStrLn $ "euler1 = " ++ show result
+```
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
 
 ```haskell
@@ -155,7 +181,7 @@ main = do
 
 Despite the fact that I've read a lot about this language and thought that I would have no problem with it, I found that this exercise took me over a day to complete. The learning curve is steep, and the tools are not that forgiving. Still, this is undoubtedly a fun language. Give it a try. Plus, what's not to like about a language that's named after the coolest character in 'Leave It To Beaver'?
 
-The instance of Haskell I'm using is the [Glasgow Haskell Compiler](http://www.haskell.org/ghc/) - `apt-get ghc`. Haskell seems to run amazingly fast. To run this code, you need to compile your code and then execute the resultant object file:
+The instance of Haskell I'm using is the [Glasgow Haskell Compiler](http://www.haskell.org/ghc/) - `apt-get install ghc`. Haskell seems to run amazingly fast. To run this code, you need to compile your code and then execute the resultant object file:
 
 ```bash
 $ ghc -o euler1_hs euler1.hs
