@@ -14,7 +14,7 @@ euler1 = (size) ->
 
     return retval
 
-alert euler1(1000)
+alert "euler1 = " + euler1(1000)
 ```
 
 Here's a recursive version. Like Ruby, there are no return statements - a function implicitly returns anything that is evaluated in its last line:
@@ -33,6 +33,22 @@ euler1 = (n) ->
 alert euler1(999)
 ```
 
+But if you write functions like the above, your code is bad and so are you. You should be using [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```coffee script
+'Euler1 in CoffeeScript'
+
+euler1 = (n, acc=0) ->
+    if n is 0
+        acc
+    else if n%3 is 0 or n%5 is 0
+        euler1(n-1, acc+n)
+    else
+        euler1(n-1, acc)
+
+alert "euler1 = " + euler1(999)
+```
+
 CoffeeScript supports [Functional programming](http://en.wikipedia.org/wiki/Functional_programming). Here is an example. Note that there is no local state or variable manipulation. All that we've defined in the runtime is the function itself. It's written all in one line for maximum obnoxiousness:
 
 ```coffeescript
@@ -48,7 +64,7 @@ Well, yuck. Let's break that down into the canonical operations, _Map_, _Filter_
 ```coffeescript
 'Euler1 in CoffeeScript'
 
-myMap = (size) -> i for i in [1..size]
+myMap    = (size) -> i for i in [1..size]
 myFilter = (ints) -> i for i in ints when i % 3 is 0 or i % 5 is 0
 myReduce = (ints) -> ints.reduce (x,y) -> x+y
 
