@@ -6,8 +6,8 @@ The program I've chosen is [Problem 1](http://projecteuler.net/problem=1) from [
 
 I'll be using Linux for my coding, where possible. For each language, I'll be detailing my experience in getting the code compiled and executed.
 
-|||
----
+|sdf|sdf|
+|---||
 |* [Ada](https://github.com/gdm9000/euler1/wiki/Ada)||
 |* [Algol68](https://github.com/gdm9000/euler1/wiki/Algol68)||
 |* [AppleScript](https://github.com/gdm9000/euler1/wiki/AppleScript)||
