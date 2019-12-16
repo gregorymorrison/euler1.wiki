@@ -17,6 +17,8 @@ euler1 = (size) ->
 alert "euler1 = " + euler1(1000)
 ```
 
+You'll notice immediately that whitespace is significant here, if you're into that sort of thing.
+
 Here's a recursive version. Like Ruby, there are no return statements - a function implicitly returns anything that is evaluated in its last line:
 
 ```coffeescript
