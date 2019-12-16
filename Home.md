@@ -6,11 +6,14 @@ The program I've chosen is [Problem 1](http://projecteuler.net/problem=1) from [
 
 I'll be using Linux for my coding, where possible. For each language, I'll be detailing my experience in getting the code compiled and executed.
 
-* [Ada](https://github.com/gdm9000/euler1/wiki/Ada)
-* [Algol68](https://github.com/gdm9000/euler1/wiki/Algol68)
-* [AppleScript](https://github.com/gdm9000/euler1/wiki/AppleScript)
-* [Awk](https://github.com/gdm9000/euler1/wiki/Awk)
-* [Bash](https://github.com/gdm9000/euler1/wiki/Bash)
+|||
+---
+|* [Ada](https://github.com/gdm9000/euler1/wiki/Ada)||
+|* [Algol68](https://github.com/gdm9000/euler1/wiki/Algol68)||
+|* [AppleScript](https://github.com/gdm9000/euler1/wiki/AppleScript)||
+|* [Awk](https://github.com/gdm9000/euler1/wiki/Awk)||
+|* [Bash](https://github.com/gdm9000/euler1/wiki/Bash)||
+
 * [Basic](https://github.com/gdm9000/euler1/wiki/Basic)
 * [Batch](https://github.com/gdm9000/euler1/wiki/Batch)
 * [Bc](https://github.com/gdm9000/euler1/wiki/Bc)
