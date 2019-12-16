@@ -1,4 +1,4 @@
-[Q](http://en.wikipedia.org/wiki/Q_(equational_programming_language)), introduced in 1991, is a programming language designed to manipulate mathematical equations. Its author, Albert Gräf, has since updated it with a more full-featured replacement, the language [Pure](http://gdm9000.wordpress.com/2013/05/26/pure/). Here is an example of [Euler1](http://projecteuler.net/problem=1) in Q using a [list comprehension](http://en.wikipedia.org/wiki/List_comprehension):
+[Q](http://en.wikipedia.org/wiki/Q_(equational_programming_language)), introduced in 1991, is a programming language designed to manipulate mathematical equations. Its author, Albert Gräf, has since updated it with a more full-featured replacement, the language [Pure](https://github.com/gdm9000/euler1/wiki/Pure). Here is an example of [Euler1](http://projecteuler.net/problem=1) in Q using a [list comprehension](http://en.wikipedia.org/wiki/List_comprehension):
 
 ```haskell
 #!/usr/bin/q -c main
@@ -9,7 +9,7 @@ euler1 N = sum [X : X in [1..N], (X mod 3 = 0) or else (X mod 5 = 0)];
 main = write (euler1 999);
 ```
 
-Q has full support for functional operations. Here’s an example using the canonical functions [_map_](http://en.wikipedia.org/wiki/Map_(higher-order_function)), [_filter_}(http://en.wikipedia.org/wiki/Filter_(higher-order_function)), and [_fold_}(http://en.wikipedia.org/wiki/Fold_(higher-order_function)). Map’s only purpose here obviously is for illustration, since it returns itself. It also demonstrates use of [lambda](http://en.wikipedia.org/wiki/Anonymous_function) - an anonymous inline function using the \ operator, and [function composition](http://en.wikipedia.org/wiki/Function_composition), where we chain together our three functions with the . operator:
+Q has full support for functional operations. Here’s an example using the canonical functions [_map_](http://en.wikipedia.org/wiki/Map_(higher-order_function)), [_filter_](http://en.wikipedia.org/wiki/Filter_(higher-order_function)), and [_fold_](http://en.wikipedia.org/wiki/Fold_(higher-order_function)). Map’s only purpose here obviously is for illustration, since it returns itself. It also demonstrates use of [lambda](http://en.wikipedia.org/wiki/Anonymous_function) - an anonymous inline function using the \ operator, and [function composition](http://en.wikipedia.org/wiki/Function_composition), where we chain together our three functions with the . operator:
 
 ```haskell
 #!/usr/bin/q -c main
