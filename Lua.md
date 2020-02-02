@@ -19,9 +19,11 @@ end
 print (euler(999))
 ```
 
-I look forward to investigating this language further. To install on Fedora, _yum install lua_. Then to execute, simply call your script:
+I look forward to investigating this language further. To install on Ubuntu, _apt-get install lua5.3_. Then to execute:
 
 ```bash
-$ ./euler1.lua
+$ alias lua=/usr/bin/lua5.3
+$ chmod +x euler1.lea
+$ lua euler1.lua
 233168
 ```
