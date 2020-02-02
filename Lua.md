@@ -42,6 +42,23 @@ end
 print (string.format("Euler1 = %d", euler1(999)))
 ```
 
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation.
+
+```lua
+#!/usr/bin/lua5.3
+-- Euler1 in Lua
+
+function euler(n, size)
+	return (math.floor(size/n)^2 + math.floor(size/n)) * n / 2 
+end
+
+function euler1(n)
+	return euler(3, n) + euler(5, n) - euler(15, n)
+end
+
+print (string.format("Euler1 = %d", euler1(999)))
+```
+
 I look forward to investigating this language further. To install on Ubuntu, _apt-get install lua5.3_. Then to execute:
 
 ```bash
