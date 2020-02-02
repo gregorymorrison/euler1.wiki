@@ -16,13 +16,14 @@ function euler(n)
     return retval
 end
 
-print (euler(999))
+print (string.format("Euler1 = %d", euler1(999)))
 ```
 
 Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
 
 ```lua
-# Euler1 in Lua
+#!/usr/bin/lua5.3
+-- Euler1 in Lua
 
 function euler(n, acc)
     if n == 1 then
@@ -35,10 +36,10 @@ function euler(n, acc)
 end
 
 function euler1(n)
-    euler(n, 0)
+    return euler(n, 0)
 end
 
-print (string.format("euler1 = %d", euler1(999) ))
+print (string.format("Euler1 = %d", euler1(999)))
 ```
 
 I look forward to investigating this language further. To install on Ubuntu, _apt-get install lua5.3_. Then to execute:
