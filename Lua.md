@@ -22,8 +22,7 @@ print (euler(999))
 I look forward to investigating this language further. To install on Ubuntu, _apt-get install lua5.3_. Then to execute:
 
 ```bash
-$ alias lua=/usr/bin/lua5.3
 $ chmod +x euler1.lea
-$ lua euler1.lua
+$ ./euler1.lua
 233168
 ```
