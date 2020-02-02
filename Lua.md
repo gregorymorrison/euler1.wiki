@@ -3,7 +3,7 @@
 My version of [Euler1](http://projecteuler.net/problem=1) here is straight out of the imperative school - it looks just like [JavaScript](http://gdm9000.wordpress.com/2011/10/15/javascript/), [Java](http://gdm9000.wordpress.com/2011/10/27/305/), [VBScript](http://en.wikipedia.org/wiki/VBScript)... It's so familiar that it literally took me only 15 minutes to bang this out with no prior knowledge of this language. It's actually disappointingly verbose for what it is, but I can't complain about the development time:
 
 ```lua
-#!/usr/bin/lua
+#!/usr/bin/lua5.3
 -- Euler1 in Lua
 
 function euler(n)
