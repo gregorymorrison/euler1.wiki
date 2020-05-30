@@ -37,7 +37,7 @@ PROC euler = (INT n, acc) INT: (
 
 PROC euler1 = (INT n) INT: euler(n, 0);
 
-print ("euler1 = " + TOSTRING euler1(999))
+print (("euler1 = ", TOSTRING euler1(999), newline))
 ```
 
 Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
@@ -82,7 +82,7 @@ PROC euler = ([] INT ints) INT: (
 
 PROC euler1 = (INT n) INT: euler(range(n));
 
-print ("euler1 = " + TOSTRING euler1(999))
+print (("euler1 = ", TOSTRING euler1(999), newline))
 ```
 
 It didn't take me that long to translate this algorithm - maybe a few hours. The runtime errors were not too bad for debugging. The program is disappointingly long, though. You can really see how control structure syntax has improved over the decades. Amusingly, Algol 68 has the only non-English function name I've ever encountered in a programming language. _ENTIER_ (French for _whole_, highlighted above in blue), is usually called _FLOOR_ in other languages.
@@ -150,7 +150,7 @@ PROC myreduce = ([] INT ints) INT: reduce(ints, f_reduce);
 
 PROC euler1 = (INT size) INT: myreduce( myfilter( mymap( range(size))));
 
-print ("euler1 = " + TOSTRING euler1(999))
+print (("euler1 = ", TOSTRING euler1(999), newline))
 ```
 
 This took me a few hours to write. I had some frustration with this - my compiler was very fussy about case, e.g. Also, I could not get my compiler to allow me to pass the integer array by reference, even though it should be possible. The documentation is not too bad for such an old language; I didn't have too much trouble finding what I needed with Google.
@@ -170,7 +170,7 @@ PROC euler1 = (INT size) INT: (
     ROUND(mysum(3,size) + mysum(5,size) - mysum(15,size))
 );
 
-print ("euler1 = " + TOSTRING euler1(999))
+print (("euler1 = ", TOSTRING euler1(999), newline))
 ```
 
 Algol 68 is available on Ubuntu as _algol68g_. It's imperative, so there is no compilation. Simply execute as follows:
