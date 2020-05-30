@@ -16,7 +16,7 @@ function! g:Euler1(size)
     return s:result
 endfunc
 
-:echo g:Euler1(999)
+:echo "euler1 =" + g:Euler1(999)
 ```
 
 This should be pretty easy to read even for the uninitiated - it's simple Procedural code. One interesting twist visible here is its optional, built-in scoping operators - _g:_ denotes global, _s:_ denotes local to this script, and _a:_ denotes arguments, among others.
@@ -53,7 +53,7 @@ let euler = Euler1.New(999)
 
 :call euler.solve()
 
-:echo euler.result
+:echo "euler1 =" + g:euler.result
 ```
 
 To run a Vim script, you first load your script as a file into Vim and execute it using the command '_:so %_'. Output gets displayed in Vim's command line. But what if you want to simply run it as a command-line script? I found a shell script, [vimsh](http://www.vim.org/scripts/script.php?script_id=1069), that does just that - it feeds your file into Vim and outputs the results to the command line. There's even a Windows batch file version. It's a kind of hacky process involving temp files, but it works. It choked on the scoping operators from my first example, but when I removed them, all was copacetic. Simply add the shebang at the top of your file and execute it.
