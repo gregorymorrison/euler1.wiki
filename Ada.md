@@ -2,6 +2,7 @@ I had a semester of <a href="http://en.wikipedia.org/wiki/Ada_(programming_langu
 
 ```ada
 -- Euler1_1 in Ada
+with Ada.Text_IO;
 with Ada.Integer_Text_IO;
 
 procedure Euler is
@@ -19,7 +20,8 @@ procedure Euler is
     end Euler1;
 
 begin
-    Ada.Integer_Text_IO.Put (Integer( Euler1(1000) ));
+    Ada.Text_IO.Put ("Euler1 - ");
+    Ada.Integer_Text_IO.Put (Integer(Euler1(1000)), 6);
 end Euler_1;
 ```
 
@@ -146,18 +148,18 @@ $ apt-get install gnat
 To compile, bind, link, and execute:
 
 ```bash
-$ gcc -c euler1.adb
-$ gnatbind euler1
-$ gnatlink euler1
-$ ./euler1
-    233168
+$ gcc -c euler1_1.adb
+$ gnatbind euler1_1
+$ gnatlink euler1_1
+$ ./euler1_1
+Euler1 = 233168
 $
 ```
 
 Because I'm a masochist looking to brush up on his bash skills, let's try to write these steps as a bash one-liner:
 
 ```bash
-$ echo euler1 | xargs -I {} sh -c 'gcc -c $1.adb && gnatbind $1 && gnatlink $1 && ./$1' sh {}
+$ echo euler1_2 | xargs -I {} sh -c 'gcc -c $1.adb && gnatbind $1 && gnatlink $1 && ./$1' sh {}
     233168
 $
 ```
@@ -165,8 +167,8 @@ $
 Luckily, GNAT also has a command to do all of this for us - _gnatmake_:
 
 ```bash
-$ gnatmake euler1
-$ ./euler1
+$ gnatmake euler1_2
+$ ./euler1_2
     233168
 $
 ```
