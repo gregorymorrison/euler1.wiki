@@ -143,13 +143,29 @@ If you haven't tried this language before, it's worth giving it a chance. It pro
 $ apt-get install gnat
 ```
  
-To compile and execute:
+To compile, bind, link, and execute:
 
 ```bash
-$ gnat euler1.adb
-x86_64-linux-gnu-gcc-7 -c euler1.adb
-x86_64-linux-gnu-gnatbind-7 -x euler1.ali
-x86_64-linux-gnu-gnatlink-7 euler1.ali
+$ gcc -c euler1.adb
+$ gnatbind euler1
+$ gnatlink euler1
+$ ./euler1
+    233168
+$
+```
+
+Because I'm a masochist looking to brush up on his bash skills, let's try to write these steps as a bash one-liner:
+
+```bash
+$ echo euler1 | xargs -I {} sh -c 'gcc -c $1.adb && gnatbind $1 && gnatlink $1 && ./$1' sh {}
+    233168
+$
+```
+
+Luckily, GNAT also has a command to do all of this for us - _gnatmake_:
+
+```bash
+$ gnatmake euler1
 $ ./euler1
     233168
 $
