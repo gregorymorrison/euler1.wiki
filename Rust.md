@@ -83,6 +83,13 @@ $ ./euler1
 $
 ```
 
+I chose to install Rust using [these directions](https://www.rust-lang.org/tools/install):
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+export PATH=~/.cargo/bin:$PATH
+```
+
 And here is the output from https://play.rust-lang.org/
 ```bash
 Standard Error
