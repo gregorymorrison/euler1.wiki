@@ -77,7 +77,7 @@ fn main() {
 There are a couple of sandboxes that you can try Rust online with no installation. Here is the output from http://www.compileonline.com/compile_rust_online.php:
 
 ```bash
-$ rustc euler1.rs 2>&1
+$ rustc euler1.rs
 $ ./euler1
 233168
 $
