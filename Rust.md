@@ -4,19 +4,22 @@ Let's try kicking the tires on Rust. Here is a simple iterative version:
 ```rust
 // Euler1 in Rust
 
-fn euler1(size:int) -> int {
-    let mut retval:int = 0;
+fn euler1(n: i32) -> i32 {
+    let mut retval: i32 = 0;
 
-    for i in range(1,size) {
+    for i in 0.. {
+        if i >= n {
+            break;
+        }
         if i % 3 == 0 || i % 5 == 0 {
             retval += i;
-        };
+        }
     }
-    return retval;
+    retval
 }
 
 fn main() {
-    println( euler1(1000).to_str() );
+    println!("Euler1 = {}", euler1(1000));
 }
 ```
 
@@ -24,15 +27,19 @@ Here is one using the canonical functional functions, map/filter/fold. It took m
 ```rust
 // Euler1 in Rust
 
+fn is_euler1(n: i32) -> bool {
+    n%3 == 0 || n%5 == 0
+}
+
 fn euler1(n: i32) -> i32 {
     (1..n)
         .map(|n| n)
-        .filter(|n| n%3 == 0 || n%5 == 0)
+        .filter(|&n| is_euler1(n))
         .fold(0, |sum, x| sum + x)
 }
 
 fn main() {
-    println!("{}", euler1(1000));
+    println!("Euler1 = {}", euler1(1000));
 }
 ```
 Here we can see that the return statement is implied - it returns the last value calculated. 
@@ -41,10 +48,14 @@ Here's a version using tail-call recursion:
 ```rust
 // Euler1 in Rust
 
+fn is_euler1(n: i32) -> bool {
+    n%3 == 0 || n%5 == 0
+}
+
 fn euler1(n: i32, acc: i32) -> i32 {
     if n == 1 {
         acc
-    } else if n%3 == 0 || n%5 == 0 {
+    } else if is_euler1(n) {
         euler1(n-1, acc+n)
     } else {
         euler1(n-1, acc)
@@ -52,25 +63,28 @@ fn euler1(n: i32, acc: i32) -> i32 {
 }
 
 fn main() {
-    println!("{}", euler1(999, 0));
+    println!("Euler1 = {}", euler1(1000));
 }
 ```
 Rust has pattern matching and guards:
 ```rust
 // Euler1 in Rust
 
+fn is_euler1(n: i32) -> bool {
+    n%3 == 0 || n%5 == 0
+}
+
 fn euler1(n: i32, acc: i32) -> i32 {
     let x = n;
     match x {
-        x if x == 1     => acc,
-        x if x % 3 == 0 => euler1(n-1, acc+n),
-        x if x % 5 == 0 => euler1(n-1, acc+n),
-        _               => euler1(n-1, acc)
+        x if x == 1       => acc,
+        x if is_euler1(x) => euler1(n-1, acc+n),
+        _                 => euler1(n-1, acc)
     }
 }
 
 fn main() {
-    println!("{}", euler1(999, 0));
+    println!("Euler1 = {}", euler1(1000));
 }
 ```
 
