@@ -112,7 +112,7 @@ There are a couple of sandboxes that you can try Rust online with no installatio
 ```bash
 $ rustc euler1.rs
 $ ./euler1
-233168
+Euler1 = 233168
 $
 ```
 
@@ -130,5 +130,5 @@ Standard Error
     Finished dev [unoptimized + debuginfo] target(s) in 0.60 secs
      Running `target/debug/playground`
 Standard Output
-233168
+Euler1 = 233168
 ```
