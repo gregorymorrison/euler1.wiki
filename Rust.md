@@ -1,4 +1,4 @@
-[Rust](http://www.rust-lang.org/) is a systems-programming language, introduced in 2010 and sponsored by Mozilla. Let's try kicking the tires on Rust. Here is a simple iterative version:
+[Rust](http://www.rust-lang.org/) is a systems-programming language, introduced in 2010 and sponsored by Mozilla. It prides itself on performance and safety (of both type- and concurrency-). It competes in the same space as languages such as [Go](https://golang.org/) and [D](https://dlang.org/). Let's try kicking the tires on Rust. Here is a simple iterative version:
 
 ```rust
 // Euler1 in Rust
