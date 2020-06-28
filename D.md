@@ -21,7 +21,7 @@ int euler1(int n) {
 
 int main(char[][] args)
 {
-    writef( euler1(1000) );
+    writeln( "Euler1 = ", euler1(1000) );
     return 0;
 }
 ```
