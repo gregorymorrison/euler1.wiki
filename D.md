@@ -39,7 +39,7 @@ Euler1 = 233168
 $
 ```
 
-I also tried to install the [DMD](https://www.digitalmars.com/) reference compiler in an Ubuntu container, but the apt-get version complained about obsolete dependencies, and apparently you can't install snap packages inside a container? Luckily, I found a D docker image, dlang2/dmd-ubuntu, which I was able to get working immediately:
+I also tried to install the [DMD](https://www.digitalmars.com/) reference compiler in an Ubuntu container, but the apt-get version complained about obsolete dependencies, and apparently you can't install snap packages inside a container? Luckily, I found a D docker image, dlang2/dmd-ubuntu, which I was able to get working immediately. Well alright, we're in business!
 
 ```bash
 $ docker run --rm -ti -v $(pwd):/src dlang2/dmd-ubuntu bash
@@ -49,3 +49,4 @@ $ ./euler1
 Euler1 = 233168
 $
 ```
+
