@@ -48,3 +48,23 @@ Euler1 = 233168
 $
 ```
 
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
+```c
+// Euler1 in C
+import std.stdio;
+import std.math;
+
+double mySum(int n, int size) {
+        float myFloor = floor(cast(float)(size/n));
+        return (pow(myFloor, 2) + myFloor) * n / 2;
+}
+
+double euler1(int size) {
+    return mySum(3, size) + mySum(5, size) - mySum(15, size);
+}
+
+int main() {
+    writeln("Euler1 = ", euler1(999));
+        return 0;
+}
+```
