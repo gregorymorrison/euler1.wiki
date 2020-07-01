@@ -28,6 +28,7 @@ Here's a functional version that uses [tail recursion](http://stackoverflow.com/
 
 ```c
 // Euler1 in D
+
 import std.stdio;
 
 int euler1(int n, int acc) {
