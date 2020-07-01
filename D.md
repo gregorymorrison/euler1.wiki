@@ -88,6 +88,63 @@ int main() {
 }
 ```
 
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
+
+```d
+// Euler1 in D
+
+import std.stdio;
+import core.stdc.stdlib;
+import std.math;
+
+int *slice(int start, int end) {
+    int *ints = cast(int*)malloc(int.sizeof * (end-start));
+    for (int i = start; i < end; i++) {
+        ints[i-start] = i;
+    }
+    return ints;
+}
+
+int euler(int *ints, int size) {
+    if (size == 0) {
+        return 0;
+    }
+
+    int pivot = size / 2;
+    int pivotVal = (ints[pivot]%3 == 0 || ints[pivot]%5 == 0) ? ints[pivot] : 0;
+
+    int pre = 0;
+    if (ints[pivot]-ints[0] > 0) {
+        int *preInts = slice(ints[0], ints[pivot]);
+        int preSize = ints[pivot] - ints[0];
+        pre = euler(preInts, preSize);
+        free(preInts);
+    }
+
+    int post = 0;
+    if (ints[size-1] - ints[pivot] > 0) {
+        int *postInts = slice(ints[pivot]+1, ints[size-1]+1);
+        int postSize = (ints[size-1]+1) - (ints[pivot]+1);
+        post = euler(postInts, postSize);
+        free(postInts);
+    }
+
+    return pre + pivotVal + post;
+}
+
+int euler1(int size) {
+    int *ints = slice(0, size);
+    int sum = euler(ints, size);
+    free(ints);
+    return sum;
+}
+
+int main() {
+    printf("Euler1 = %i\n", euler1(1000));
+    return 0;
+}
+```
+
 I tried using the [LDC](http://www.dsource.org/projects/ldc) under Linux, but failed to get it to work. I did get the [GDC](http://dgcc.sourceforge.net/) compiler to work, easily, under [Cygwin](http://www.cygwin.com/), but Cygwin only supports D 1.x, not the more recent D 2.x.
 
 I was very intrigued to explore D's additions of the functional and concurrent paradigms. Alas, these were added in D 2.x, so I didn't get to play with them. This language looks like it has a lot of potential, but my experience with D was that it still feels immature in its support, documentation, etc.
