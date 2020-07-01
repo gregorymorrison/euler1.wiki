@@ -95,7 +95,6 @@ Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksor
 
 import std.stdio;
 import core.stdc.stdlib;
-import std.math;
 
 int *slice(int start, int end) {
     int *ints = cast(int*)malloc(int.sizeof * (end-start));
