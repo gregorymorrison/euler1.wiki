@@ -43,6 +43,51 @@ int main(char[][] args)
 }
 ```
 
+Notice that we are not maintaining any state to solve our problem. No loops, no variables, no mutable state. We simply call _euler()_ recursively to get the solution. This is an important part of the solution of the concurrency problem - how do you keep threads from stepping on each other's states? By eliminating mutable state!
+
+I wanted to try to write a version of my [Scheme](https://github.com/gdm9000/euler1/wiki/Scheme) program where I pass around an array of ints instead of _n_, peeling off the last one until the array is empty, but C is too low-level and requires assignments for managing memory, which I'll cover later. At any rate, here is my tail-recursion version, albeit with assignments:
+
+```d
+// Euler1 in D
+
+import std.stdio;
+import core.stdc.stdlib : free, malloc, realloc;
+
+int* range(int start, int end) {
+    int* ints = cast(int*) malloc(int.sizeof * (end-start));
+    for (int i = start; i < end; i++) {
+        ints[i-start] = i;
+    }
+    return ints;
+}
+
+int _euler(int n) {
+    return n % 3 == 0 || n % 5 == 0 ? n : 0;
+}
+
+int euler(int* ints, int size, int acc) {
+    if (size == 0) {
+        return acc;
+    }
+
+    acc += _euler(ints[size-1]);
+    ints = cast(int*) realloc(ints, int.sizeof*(size-1));
+    return euler(ints, size-1, acc);
+}
+
+int euler1(int size) {
+    int* ints = range(0, size);
+    int sum = euler(ints, size, 0);
+    free(ints);
+    return sum;
+}
+
+int main() {
+    writeln("Euler1 = ", euler1(1000));
+    return 0;
+}
+```
+
 I tried using the [LDC](http://www.dsource.org/projects/ldc) under Linux, but failed to get it to work. I did get the [GDC](http://dgcc.sourceforge.net/) compiler to work, easily, under [Cygwin](http://www.cygwin.com/), but Cygwin only supports D 1.x, not the more recent D 2.x.
 
 I was very intrigued to explore D's additions of the functional and concurrent paradigms. Alas, these were added in D 2.x, so I didn't get to play with them. This language looks like it has a lot of potential, but my experience with D was that it still feels immature in its support, documentation, etc.
