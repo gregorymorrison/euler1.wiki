@@ -248,10 +248,10 @@ int main() {
 
 My belated thanks to [Dennis Ritchie](http://en.wikipedia.org/wiki/Dennis_Ritchie) for giving us such a well-designed language.
 
-To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt-get install gcc`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
+To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt-get install build-essential`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
 
 ```bash
-$ g++ euler1 -o euler1
+$ g++ euler1.c -o euler1
 $ chmod +x euler1
 $ ./euler1
 euler1 = 233168
@@ -262,6 +262,6 @@ This is no surprise, but I am finding _gcc's_ compiler error output to be excell
 Then compile your program with debug parameters:
 
 ```bash
-$ cc -g euler1.c -o euler1.o
+$ gcc -g euler1.c -o euler1.o
 $ ./euler1_2.o
 ```
