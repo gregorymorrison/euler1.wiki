@@ -42,6 +42,8 @@ Notice that we are not maintaining any state to solve our problem. No loops, no 
 I wanted to try to write a version of my [Scheme](https://github.com/gdm9000/euler1/wiki/Scheme) program where I pass around an array of ints instead of _n_, peeling off the last one until the array is empty, but C is too low-level and requires assignments for managing memory, which I'll cover later. At any rate, here is my tail-recursion version, albeit with assignments:
 
 ```c
+// Euler1 in C
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -65,22 +67,24 @@ int euler(int* ints, int size, int acc) {
 
     acc += _euler(ints[size-1]);
     void* new_ptr = realloc(ints, sizeof(int) * (size-1));
-    euler(ints, size-1, acc);
+    return euler(ints, size-1, acc);
 }
 
 int euler1(int size) {
     int* ints = range(0, size);
     int acc = 0;
     int sum = euler(ints, size, acc);
-    free(ints);
+    // free(ints);
     return sum;
 }
 
 int main() {
-    printf("euler1 = %i\n", euler1(1000));
+    printf("Euler1 = %i\n", euler1(1000));
     return 0;
 }
 ```
+
+Oddly, when I tried running this on a newer version of _gcc_, it complains that _free_ is being called twice, so here I have commented out _free()_. Perhaps it has implicit garbage collection now?
 
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
