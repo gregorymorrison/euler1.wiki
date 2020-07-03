@@ -148,6 +148,86 @@ This took me a few hours to knock out; I had forgotten about how painful C's non
 
 The other part that's awkward is that there is no array end. Since you just have a memory address, you have to keep track of how many elements you put in the array. You can ask C for 10 bytes of memory, and C is happy to let you actually use 20 - it will just return undefined garbage for the other 10. One trick people use is to put a special character, '\0', known as a _null terminator_, at the end of the memory requested to keep track of where it's supposed to end. This is a built-in convention with strings to let the runtime know when it can stop reading memory to console output, for example.
 
+Here's a version in which I use the canonical functional _map/filter/reduce_. C doesn't have anything like this, so let's write some quick versions that take a function and an array, and return an array or an int. Of course C being C, we have to pass the array by reference as well as the array size. Now, filter returns a different size array than the one passed in, so we'll have to allocate memory for a new array, deallocate the original, and pass back the new array _and_ the new size. Since we're passing back two things, let's pass them both by reference - note _filter()'s_ _size_ is an int pointer, not an int.
+
+Next, we'll define _myMap()_, _myFilter()_, and _myReduce()_ - the "lambdas" implemented as function pointers using C's ugly syntax. Finally, we allocate memory for our ints, call _map()_, _filter()_, and _reduce()_, then free our memory before printing the results. Map() here is used only for illustration; we are not interested in mapping anything in this problem, so _myMap()_ simply returns what was passed in. It's verbose and the syntax is ugly, but it is straightforward:
+
+```d
+// Euler1 in C
+
+import std.stdio;
+import core.stdc.stdlib;
+
+int* range(int start, int end) {
+ int *ints = cast(int*)malloc(int.sizeof * (end-start));
+ for (int i = start; i < end; i++) {
+  ints[i-start] = i;
+ }
+ return ints;
+}
+
+int* map(int function(int i) func, int* ints, int size) {
+ for (int i = 0; i < size; i++) {
+  ints[i] = func(ints[i]);
+ }
+ return ints;
+}
+
+int* filter(bool function(int i) func, int* ints, int* size) {
+ int* newInts = cast(int*)malloc(int.sizeof * *size);
+ int newSize = 0;
+ for (int i = 0; i < *size; i++) {
+  if (func(ints[i])) {
+   newInts[newSize] = ints[i];
+   newSize += 1;
+  }
+ }
+ void* new_ptr = realloc(newInts, int.sizeof * newSize);
+ free(ints);
+ ints = newInts;
+ *size = newSize;
+ return ints;
+}
+
+int reduce(int function(int i, int j) func, int *ints, int size) {
+ int result = 0;
+ for (int i = 0; i < size; i++) {
+  result = func(ints[i], result);
+ }
+ return result;
+}
+
+
+int myMap(int i) {
+ return i;
+}
+
+bool myFilter(int i) {
+ return i % 3 == 0 || i % 5 == 0;
+}
+
+int myReduce(int i, int j) {
+ return i + j;
+}
+
+
+int euler1(int size) {
+ int* ints = range(0, size);
+
+ ints = map(&myMap, ints, size);
+ ints = filter(&myFilter, ints, &size);
+ int sum = reduce(&myReduce, ints, size);
+
+ free(ints);
+ return sum;
+}
+
+int main() {
+ printf("euler1 = %i\n", euler1(1000));
+ return 0;
+}
+```
+
 I tried using the [LDC](http://www.dsource.org/projects/ldc) under Linux, but failed to get it to work. I did get the [GDC](http://dgcc.sourceforge.net/) compiler to work, easily, under [Cygwin](http://www.cygwin.com/), but Cygwin only supports D 1.x, not the more recent D 2.x.
 
 I was very intrigued to explore D's additions of the functional and concurrent paradigms. Alas, these were added in D 2.x, so I didn't get to play with them. This language looks like it has a lot of potential, but my experience with D was that it still feels immature in its support, documentation, etc.
