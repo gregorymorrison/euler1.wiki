@@ -110,7 +110,7 @@ int main() {
 
 This is _much_ shorter than my _C_ example. No pointers, no array bound to manually keep track of, no manually freeing memory, yay! D is definitely more productive than C.
 
-Like most modern languages now, D has functional operations built-in, yay! Here's a version where I chain together calls to the canonical _map()_, _filter()_, and _fold()_. _map()_ here is used only for illustration; we are not interested in mapping anything in this problem, so _map()_ simply returns what was passed in:
+Like most modern languages now, D has functional operations built-in, yay! Here's a version where I chain together calls to the canonical _map()_, _filter()_, and _fold()_. _map()_ here is used only for illustration; we are not interested in mapping anything in this problem, so _map()_ simply returns what was passed in. I could have written _myMap()_, _myFilter()_, and _myFold()_ here as inline lambdas, but here I have defined them as standalone functions to show how _D_ supports first-class functions:
 
 ```d
 // Euler1 in C
@@ -118,11 +118,21 @@ Like most modern languages now, D has functional operations built-in, yay! Here'
 import std.stdio, std.range;
 import std.algorithm.iteration : map, filter, fold;
 
+int myMap(int i) {
+   return i;
+}
+bool myFilter(int i) {
+        return i % 3 == 0 || i % 5 == 0;
+}
+int myFold(int i, int j) {
+        return i + j;
+}
+
 int euler1(int size) {
     return iota(0, size)
-        .map!(i => i)
-        .filter!(i => i % 3 == 0 || i % 5 == 0)
-        .fold!((a, b) => a + b);
+        .map!myMap
+        .filter!myFilter
+        .fold!myFold;
 }
 
 int main() {
