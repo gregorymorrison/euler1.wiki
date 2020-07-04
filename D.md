@@ -80,62 +80,35 @@ int main() {
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
 ```d
-// Euler1 in D
+// Euler1 in C
 
-import std.stdio;
-import core.stdc.stdlib;
+import std.stdio : writeln;
+import std.range;
 
-int *slice(int start, int end) {
-    int *ints = cast(int*)malloc(int.sizeof * (end-start));
-    for (int i = start; i < end; i++) {
-        ints[i-start] = i;
-    }
-    return ints;
-}
-
-int euler(int *ints, int size) {
-    if (size == 0) {
+int euler(R)(R ints) {
+    if (ints.empty()) {
         return 0;
     }
+    ulong pivot = ints.length / 2;
 
-    int pivot = size / 2;
+    int pre  = euler( iota(ints[0],       ints[pivot]) );
+    int post = euler( iota(ints[pivot]+1, ints[ints.length-1]+1) );
     int pivotVal = (ints[pivot]%3 == 0 || ints[pivot]%5 == 0) ? ints[pivot] : 0;
-
-    int pre = 0;
-    if (ints[pivot]-ints[0] > 0) {
-        int *preInts = slice(ints[0], ints[pivot]);
-        int preSize = ints[pivot] - ints[0];
-        pre = euler(preInts, preSize);
-        free(preInts);
-    }
-
-    int post = 0;
-    if (ints[size-1] - ints[pivot] > 0) {
-        int *postInts = slice(ints[pivot]+1, ints[size-1]+1);
-        int postSize = (ints[size-1]+1) - (ints[pivot]+1);
-        post = euler(postInts, postSize);
-        free(postInts);
-    }
 
     return pre + pivotVal + post;
 }
 
 int euler1(int size) {
-    int *ints = slice(0, size);
-    int sum = euler(ints, size);
-    free(ints);
-    return sum;
+    return euler(iota(0, size));
 }
 
 int main() {
-    printf("Euler1 = %i\n", euler1(1000));
+    writeln("Euler1 = ", euler1(1000));
     return 0;
-}
+ }
 ```
 
-This took me a few hours to knock out; I had forgotten about how painful C's nonexistent memory management is. "Yay, pointers!" said nobody ever. C doesn't have array slicing, no surprise, so I had to roll my own. In my function slice, I declare memory from the heap for the array of ints I will construct using _malloc_. And you reference the array elements by an offset to this physical memory address. That's what the _int *_ syntax is - the memory address that I am passing around. When you're done with the memory, you tell C it can reclaim it using the _delete_ function. If you don't, you could quickly run out of memory from all these recursive calls. This is known as a _memory leak_. C really forces you to have a lower-level understanding of how the runtime works.
-
-The other part that's awkward is that there is no array end. Since you just have a memory address, you have to keep track of how many elements you put in the array. You can ask C for 10 bytes of memory, and C is happy to let you actually use 20 - it will just return undefined garbage for the other 10. One trick people use is to put a special character, '\0', known as a _null terminator_, at the end of the memory requested to keep track of where it's supposed to end. This is a built-in convention with strings to let the runtime know when it can stop reading memory to console output, for example.
+This is _much_ shorter than my _C_ example. No pointers, no array bound to manually keep track of, no manually freeing memory, yay! D is definitely more productive than C.
 
 Here's a version in which I use the canonical functional _map/filter/reduce_. C doesn't have anything like this, so let's write some quick versions that take a function and an array, and return an array or an int. Of course C being C, we have to pass the array by reference as well as the array size. Now, filter returns a different size array than the one passed in, so we'll have to allocate memory for a new array, deallocate the original, and pass back the new array _and_ the new size. Since we're passing back two things, let's pass them both by reference - note _filter()'s_ _size_ is an int pointer, not an int.
 
