@@ -177,6 +177,45 @@ int main(char[][] args) {
 }
 ```
 
+As expected, _D_ is [object-oriented](http://en.wikipedia.org/wiki/Object-oriented_programming). What do classes look like in D? Pretty much what they look like in Java. I wanted to write a representative version of [Euler1](http://projecteuler.net/problem=1), but OOP is terribly overkill for what is essentially a simple math problem. Please don't actually write anything this stupid yourself - your coworkers will laugh at you behind your back. I will write it for you - here is a version where we instantiate a class using a constructor, call a method on it to solve the problem, then call an accessor function to return the value.:
+
+```d
+// Euler1 in D
+
+import std.algorithm.iteration;
+import std.stdio, std.range;
+
+class Euler1 {
+    private int size;
+    private int result;
+
+    this(int size) {
+        this.size = size;
+    }
+
+    void solve() {
+        this.result = sum(iota(0, this.size, 3)) + sum(iota(0, this.size, 5)) - sum(iota(0, this.size, 15));
+    }
+
+    int getResult() {
+        return this.result;
+    }
+}
+
+int euler1(int n) {
+    Euler1 euler1 = new Euler1(n);
+
+    euler1.solve();
+
+    return euler1.getResult();
+}
+
+int main(char[][] args) {
+    writeln( "Euler1 = ", euler1(1000) );
+    return 0;
+}
+```
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
 
 ```c
