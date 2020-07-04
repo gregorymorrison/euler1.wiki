@@ -62,7 +62,8 @@ int euler(R)(R ints, int acc) {
     }
 
     acc += _euler(ints.front());
-    return euler(ints.drop(1), acc);
+    ints = ints.drop(1);
+    return euler(ints, acc);
 }
 
 int euler1(int size) {
