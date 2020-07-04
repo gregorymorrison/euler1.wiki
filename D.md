@@ -141,6 +141,24 @@ int main() {
 }
 ```
 
+Here's a version where we generate three ranges - multiples of 3, 5, and 15, and we subtract the multiples of 15 since they're going to be the duplicate values found in the other two sequences:
+
+```d
+// Euler1 in D
+
+import std.algorithm.iteration;
+import std.stdio, std.range;
+
+int euler1(int n) {
+    return sum(iota(0, n, 3)) + sum(iota(0, n, 5)) - sum(iota(0, n, 15));
+}
+
+int main(char[][] args) {
+    writeln( "Euler1 = ", euler1(1000) );
+    return 0;
+}
+```
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
 
 ```c
