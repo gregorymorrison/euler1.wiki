@@ -131,6 +131,28 @@ int main() {
 }
 ```
 
+Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
+
+```c
+// Euler1 in D
+import std.stdio;
+import std.math;
+
+double mySum(int n, int size) {
+    float myFloor = floor(cast(float)(size/n));
+    return (pow(myFloor, 2) + myFloor) * n / 2;
+}
+
+double euler1(int size) {
+    return mySum(3, size) + mySum(5, size) - mySum(15, size);
+}
+
+int main() {
+    writeln("Euler1 = ", euler1(999));
+    return 0;
+}
+```
+
 I tried using the [LDC](http://www.dsource.org/projects/ldc) under Linux, but failed to get it to work. I did get the [GDC](http://dgcc.sourceforge.net/) compiler to work, easily, under [Cygwin](http://www.cygwin.com/), but Cygwin only supports D 1.x, not the more recent D 2.x.
 
 I was very intrigued to explore D's additions of the functional and concurrent paradigms. Alas, these were added in D 2.x, so I didn't get to play with them. This language looks like it has a lot of potential, but my experience with D was that it still feels immature in its support, documentation, etc.
@@ -153,26 +175,4 @@ $ dmd euler1.d
 $ ./euler1
 Euler1 = 233168
 $
-```
-
-Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
-
-```c
-// Euler1 in D
-import std.stdio;
-import std.math;
-
-double mySum(int n, int size) {
-    float myFloor = floor(cast(float)(size/n));
-    return (pow(myFloor, 2) + myFloor) * n / 2;
-}
-
-double euler1(int size) {
-    return mySum(3, size) + mySum(5, size) - mySum(15, size);
-}
-
-int main() {
-    writeln("Euler1 = ", euler1(999));
-    return 0;
-}
 ```
