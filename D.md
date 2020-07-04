@@ -159,6 +159,24 @@ int main(char[][] args) {
 }
 ```
 
+Here's a different version - I simply generate three arrays of ints up to 999, one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps, and we simply sum them all up. Cool!
+
+```d
+// Euler1 in D
+
+import std.algorithm.iteration;
+import std.stdio, std.range;
+
+int euler1(int n) {
+    return sum(iota(0, n, 3)) + sum(iota(5, n, 15)) + sum(iota(10, n, 15));
+}
+
+int main(char[][] args) {
+    writeln( "Euler1 = ", euler1(1000) );
+    return 0;
+}
+```
+
 Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-fun-project-euler-1-gauss-being-smart.aspx) – an elegant algorithm based on an observation by little [Carl Friedrich Gauss](http://en.wikipedia.org/wiki/Carl_Friedrich_Gauss). It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don’t sweat it if this seems inscrutable; click the blog link above for an explanation:
 
 ```c
