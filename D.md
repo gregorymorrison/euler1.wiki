@@ -67,8 +67,7 @@ int euler(R)(R ints, int acc) {
 
 int euler1(int size) {
     auto ints = iota(0, size);
-    int sum = euler(ints, 0);
-    return sum;
+    return sum = euler(ints, 0);
 }
 
 int main() {
