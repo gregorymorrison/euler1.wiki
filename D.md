@@ -45,7 +45,7 @@ int main(char[][] args)
 
 Notice that we are not maintaining any state to solve our problem. No loops, no variables, no mutable state. We simply call _euler()_ recursively to get the solution. This is an important part of the solution of the concurrency problem - how do you keep threads from stepping on each other's states? By eliminating mutable state!
 
-Here is a version of my [Scheme](https://github.com/gdm9000/euler1/wiki/Scheme) program where I pass around an array of ints instead of _n_, peeling off the last one until the array is empty. I was thrilled to find out that _D_ has a rich library of _range_ functions:
+I was thrilled to find out that _D_ has a rich library of _range_ functions. Here I use _iota()_ to generate a range, and _front()_, _drop()_, and _empty()_ to manipulate one. Here is a version of my [Scheme](https://github.com/gdm9000/euler1/wiki/Scheme) program where I pass around an array of ints instead of _n_, peeling off the last one until the array is empty:
 
 ```d
 // Euler1 in D
