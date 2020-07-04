@@ -110,83 +110,24 @@ int main() {
 
 This is _much_ shorter than my _C_ example. No pointers, no array bound to manually keep track of, no manually freeing memory, yay! D is definitely more productive than C.
 
-Here's a version in which I use the canonical functional _map/filter/reduce_. C doesn't have anything like this, so let's write some quick versions that take a function and an array, and return an array or an int. Of course C being C, we have to pass the array by reference as well as the array size. Now, filter returns a different size array than the one passed in, so we'll have to allocate memory for a new array, deallocate the original, and pass back the new array _and_ the new size. Since we're passing back two things, let's pass them both by reference - note _filter()'s_ _size_ is an int pointer, not an int.
-
-Next, we'll define _myMap()_, _myFilter()_, and _myReduce()_ - the "lambdas" implemented as function pointers using C's ugly syntax. Finally, we allocate memory for our ints, call _map()_, _filter()_, and _reduce()_, then free our memory before printing the results. Map() here is used only for illustration; we are not interested in mapping anything in this problem, so _myMap()_ simply returns what was passed in. It's verbose and the syntax is ugly, but it is straightforward:
+Like most modern languages now, D has functional operations built-in, yay! Here's a version where I chain together calls to the canonical _map()_, _filter()_, and _fold()_. _map()_ here is used only for illustration; we are not interested in mapping anything in this problem, so _map()_ simply returns what was passed in:
 
 ```d
 // Euler1 in C
 
-import std.stdio;
-import core.stdc.stdlib;
-
-int* range(int start, int end) {
- int *ints = cast(int*)malloc(int.sizeof * (end-start));
- for (int i = start; i < end; i++) {
-  ints[i-start] = i;
- }
- return ints;
-}
-
-int* map(int function(int i) func, int* ints, int size) {
- for (int i = 0; i < size; i++) {
-  ints[i] = func(ints[i]);
- }
- return ints;
-}
-
-int* filter(bool function(int i) func, int* ints, int* size) {
- int* newInts = cast(int*)malloc(int.sizeof * *size);
- int newSize = 0;
- for (int i = 0; i < *size; i++) {
-  if (func(ints[i])) {
-   newInts[newSize] = ints[i];
-   newSize += 1;
-  }
- }
- void* new_ptr = realloc(newInts, int.sizeof * newSize);
- free(ints);
- ints = newInts;
- *size = newSize;
- return ints;
-}
-
-int reduce(int function(int i, int j) func, int *ints, int size) {
- int result = 0;
- for (int i = 0; i < size; i++) {
-  result = func(ints[i], result);
- }
- return result;
-}
-
-
-int myMap(int i) {
- return i;
-}
-
-bool myFilter(int i) {
- return i % 3 == 0 || i % 5 == 0;
-}
-
-int myReduce(int i, int j) {
- return i + j;
-}
-
+import std.stdio, std.range;
+import std.algorithm.iteration : map, filter, fold;
 
 int euler1(int size) {
- int* ints = range(0, size);
-
- ints = map(&myMap, ints, size);
- ints = filter(&myFilter, ints, &size);
- int sum = reduce(&myReduce, ints, size);
-
- free(ints);
- return sum;
+    return iota(0, size)
+        .map!(i => i)
+        .filter!(i => i % 3 == 0 || i % 5 == 0)
+        .fold!((a, b) => a + b);
 }
 
 int main() {
- printf("euler1 = %i\n", euler1(1000));
- return 0;
+    printf("Euler1 = %i\n", euler1(1000));
+    return 0;
 }
 ```
 
