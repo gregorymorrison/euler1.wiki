@@ -7,7 +7,8 @@ let euler x =
     let rec aux i n =
         match i with
             | 0 -> n
-            | _ aux (i-1) (if i % 3 = 0 || i % 5 = 0 then n + i else n)
+            | i when i % 3 = 0 || i % 5 = 0 -> aux (i-1) (n+1)
+            | _ -> aux (i-1) n
     in aux x 0
 
 printfn "%i" (euler 999)
