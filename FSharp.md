@@ -19,7 +19,7 @@ Well, the F# team has a handy-dandy [web client](http://www.tryfsharp.org/Tutor
 val euler : int -> int
 ```
 
-That was too easy! How about the OCaml version that I wrote - the one based on my [Haskell](http://gdm9000.wordpress.com/2011/10/15/haskell/) code with the weird 998 iterator size? Can anyone _please_ tell me why this version needs to operate on 998?
+That was too easy! How about the OCaml version that I wrote - the one based on my [Haskell](https://github.com/gregorymorrison/euler1/wiki/haskell) code with the weird 998 iterator size? Can anyone _please_ tell me why this version needs to operate on 998?
 
 ```ocaml
 (* Euler1 in F# *)
