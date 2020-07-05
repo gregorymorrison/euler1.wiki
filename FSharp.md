@@ -19,7 +19,7 @@ Well, the F# team has a handy-dandy [web client](http://www.tryfsharp.org/Tutor
 val euler : int -> int
 ```
 
-That was too easy! Let's try my other [OCaml](https://github.com/gregorymorrison/euler1/wiki/ocaml) example and try that:
+That was too easy! Let's try my other [OCaml](https://github.com/gregorymorrison/euler1/wiki/ocaml) example:
 
 ```ocaml
 (* Euler1 in F# *)
