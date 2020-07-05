@@ -80,7 +80,7 @@ int main() {
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
 ```d
-// Euler1 in C
+// Euler1 in D
 
 import std.stdio : writeln;
 import std.range;
@@ -113,7 +113,7 @@ This is _much_ shorter than my _C_ example. No pointers, no array bound to manua
 Like most modern languages now, D has functional operations built-in, yay! Here's a version where I chain together calls to the canonical _map()_, _filter()_, and _fold()_. _map()_ here is used only for illustration; we are not interested in mapping anything in this problem, so _map()_ simply returns what was passed in. I could have written _myMap()_, _myFilter()_, and _myFold()_ here as inline lambdas, but here I have defined them as standalone functions to show how _D_ supports [First-class functions](http://en.wikipedia.org/wiki/First-class_functions):
 
 ```d
-// Euler1 in C
+// Euler1 in D
 
 import std.stdio, std.range;
 import std.algorithm.iteration : map, filter, fold;
