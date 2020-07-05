@@ -19,19 +19,20 @@ Well, the F# team has a handy-dandy [web client](http://www.tryfsharp.org/Tutor
 val euler : int -> int
 ```
 
-That was too easy! How about the OCaml version that I wrote - the one based on my [Haskell](https://github.com/gregorymorrison/euler1/wiki/haskell) code with the weird 998 iterator size? Can anyone _please_ tell me why this version needs to operate on 998?
+That was too easy! Let's try my other [OCaml](https://github.com/gregorymorrison/euler1/wiki/ocaml) example and try that:
 
 ```ocaml
 (* Euler1 in F# *)
 
-let rec range i j = i :: if i>j then [] else (range (i+1) j);;
-let sum xs = List.fold (+) 0 xs;;
+let rec range i j = i :: if i=j then [] else (range (i+1) j);;
 
 let myTest = fun x -> if x % 3 = 0 || x % 5 = 0 then true else false;;
 
+let sum xs = List.fold (+) 0 xs;;
+
 let euler n = sum (List.filter myTest (range 0 n));;
 
-Printf.printf "%d\n" (euler 998);;
+Printf.printf "Euler1 = %d\n" (euler 999);;
 ```
 
 Well, at first it threw errors, but after changing the names of the fold and mod functions, it worked! It produces a lot of gibberish along with the solution:
