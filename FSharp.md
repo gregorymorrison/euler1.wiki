@@ -52,6 +52,26 @@ val it : unit = ()
 > >
 ```
 
+Here is an example that uses the canonical _map_, _filter_, and _fold_. Notice here that we actually don't need the map function, so it just returns what was passed into it; it is here only for illustration:
+
+```ocaml
+(* Euler1 in F# *)
+
+let rec range i j = i :: if i=j then [] else (range (i+1) j);;
+
+let myTest = fun x -> x % 3 = 0 || x % 5 = 0;;
+
+let myMap xs = List.map (fun x -> x) xs;;
+
+let myFilter xs = List.filter (fun x -> x % 3 = 0 || x % 5 = 0) xs;;
+
+let myFold xs = List.fold (+) 0 xs;;
+
+let euler n = myFold (myFilter (myMap (range 0 n)));;
+
+Printf.printf "Euler1 = %d\n" (euler 999);;
+```
+
 So it appears that F# really is OCaml on .NET.
 
 To set up a compiler, I tried [these instructions](https://www.digitalocean.com/community/tutorials/how-to-install-f-and-set-up-a-local-programming-environment-on-ubuntu-18-04). I tried installing .NET Core on Ubuntu, but got dependency errors. I then tried installing Mono, and although it took a few minutes, it worked fine. To run your code:
