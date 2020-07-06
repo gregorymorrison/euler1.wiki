@@ -82,6 +82,16 @@ let euler n = Seq.sum(seq{0..3..n}) + Seq.sum(seq{0..5..n}) - Seq.sum(seq{0..15.
 Printf.printf "Euler1 = %d\n" (euler 999);;
 ```
 
+Here is another version of the above, using a slightly different algorithm:
+
+```ocaml
+(* Euler1 in F# *)
+
+let euler n = Seq.sum(seq{0..3..n}) + Seq.sum(seq{5..20..n}) + Seq.sum(seq{10..25..n})
+
+Printf.printf "Euler1 = %d\n" (euler 999);;
+```
+
 So it appears that F# really is OCaml on .NET.
 
 To set up a compiler, I tried [these instructions](https://www.digitalocean.com/community/tutorials/how-to-install-f-and-set-up-a-local-programming-environment-on-ubuntu-18-04). I tried installing .NET Core on Ubuntu, but got dependency errors. I then tried installing Mono, and although it took a few minutes, it worked fine. To run your code:
