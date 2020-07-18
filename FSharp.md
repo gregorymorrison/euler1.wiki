@@ -28,9 +28,9 @@ That was too easy! Let's try my other [OCaml](https://github.com/gregorymorrison
 
 let rec range i j = i :: if i=j then [] else (range (i+1) j);;
 
-let myTest = fun x -> x % 3 = 0 || x % 5 = 0;;
+let myTest x = x % 3 = 0 || x % 5 = 0;;
 
-let sum xs = List.fold (+) 0 xs;;
+let sum = List.fold (+) 0;;
 
 let euler n = sum (List.filter myTest (range 0 n));;
 
