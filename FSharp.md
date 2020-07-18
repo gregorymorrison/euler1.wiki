@@ -72,7 +72,7 @@ let euler n = myFold (myFilter (myMap (range 0 n)));;
 Printf.printf "Euler1 = %d\n" (euler 999);;
 ```
 
-Here is an example that uses the built-in sequence library functions:
+Here is an example that uses the built-in sequence library functions. We simply generate three arrays of ints up to 999 - one step 3, one step 5, and one step 15. The step-15 ints are subtracted from the other sequences because they're going to be the duplicate values found in the sequences of 3 and 5:
 
 ```ocaml
 (* Euler1 in F# *)
@@ -82,7 +82,7 @@ let euler n = Seq.sum(seq{0..3..n}) + Seq.sum(seq{0..5..n}) - Seq.sum(seq{0..15.
 Printf.printf "Euler1 = %d\n" (euler 999);;
 ```
 
-Here is another version of the above, using a slightly different algorithm:
+Here is another version of the above, using a slightly different algorithm. Here we generate three arrays of ints - one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps, and we simply sum them all up. Cool!
 
 ```ocaml
 (* Euler1 in F# *)
