@@ -59,8 +59,6 @@ Here is an example that uses the canonical _map_, _filter_, and _fold_. Notice h
 
 let rec range i j = i :: if i=j then [] else (range (i+1) j);;
 
-let myTest = fun x -> x % 3 = 0 || x % 5 = 0;;
-
 let myMap = List.map (fun x -> x);;
 
 let myFilter = List.filter (fun x -> x % 3 = 0 || x % 5 = 0);;
