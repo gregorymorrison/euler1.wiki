@@ -61,11 +61,11 @@ let rec range i j = i :: if i=j then [] else (range (i+1) j);;
 
 let myTest = fun x -> x % 3 = 0 || x % 5 = 0;;
 
-let myMap xs = List.map (fun x -> x) xs;;
+let myMap = List.map (fun x -> x);;
 
-let myFilter xs = List.filter (fun x -> x % 3 = 0 || x % 5 = 0) xs;;
+let myFilter = List.filter (fun x -> x % 3 = 0 || x % 5 = 0);;
 
-let myFold xs = List.fold (+) 0 xs;;
+let myFold = List.fold (+) 0;;
 
 let euler n = myFold (myFilter (myMap (range 0 n)));;
 
