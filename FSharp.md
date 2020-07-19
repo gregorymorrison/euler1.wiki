@@ -34,7 +34,10 @@ let sum = List.fold (+) 0;;
 
 let euler n = range 0 n |> List.filter myTest |> sum;;
 
-Printf.printf "Euler1 = %d\n" (euler 999);;
+[<EntryPoint>]
+let main argv =
+    printfn "Euler1 = %d" (euler 999)
+    0
 ```
 
 Well, at first it threw errors, but after changing the names of the fold and mod functions, it worked! It produces a lot of gibberish along with the solution:
