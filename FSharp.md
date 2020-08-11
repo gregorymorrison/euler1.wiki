@@ -108,7 +108,7 @@ $
 
 Pro tip: to only have to type the file name once, enter the whole thing in one line using [xargs](https://en.wikipedia.org/wiki/Xargs) like so:
 
-```bash
+```c
 $ echo "euler1" | xargs -I {} sh -c 'fsharpc $1.fs -o $1 && mono $1' sh {}
 Microsoft (R) F# Compiler version 10.2.3 for F# 4.5
 Copyright (c) Microsoft Corporation. All Rights Reserved.
