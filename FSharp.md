@@ -97,7 +97,7 @@ So it appears that F# really is OCaml on .NET.
 
 To set up a compiler, I tried [these instructions](https://www.digitalocean.com/community/tutorials/how-to-install-f-and-set-up-a-local-programming-environment-on-ubuntu-18-04). I tried installing .NET Core on Ubuntu, but got dependency errors. I then tried installing Mono, and although it took a few minutes, it worked fine. To run your code:
 
-```shell
+```ocaml
 $ fsharpc euler1.fs -o euler1
 Microsoft (R) F# Compiler version 10.2.3 for F# 4.5
 Copyright (c) Microsoft Corporation. All Rights Reserved.
