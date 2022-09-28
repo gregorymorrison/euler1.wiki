@@ -81,7 +81,6 @@ I'll be using Linux for my coding, where possible. For each language, I'll be de
 * [SQL](https://github.com/gdm9000/euler1/wiki/SQL)
 * [Squirrel](https://github.com/gdm9000/euler1/wiki/Squirrel)
 * [StandardML](https://github.com/gdm9000/euler1/wiki/StandardML)
-* [SuperCollider](https://github.com/gdm9000/euler1/wiki/SuperCollider)
 * [Tcl](https://github.com/gdm9000/euler1/wiki/Tcl)
 * [Tcl-Tk](https://github.com/gdm9000/euler1/wiki/Tcl-Tk)
 * [Tkinter](https://github.com/gdm9000/euler1/wiki/Tkinter)
