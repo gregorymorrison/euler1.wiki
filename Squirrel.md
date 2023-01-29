@@ -19,6 +19,33 @@ function Euler1(size) {
 print( Euler1(1000) + "\n" );
 ```
 
+```squirrel
+#!/usr/bin/squirrel
+// Euler1 in Squirrel
+
+// generate a list of ints
+function genInts (i, acc=[]) {
+    acc.append(i);
+    if (i == 0) {
+        return acc;
+    } else {
+        return genInts(i-1, acc);
+    }
+};
+
+function Euler1(size) {
+	local ints = genInts(size)
+
+	local mapped = ints.map( function(val) {return val} )
+	local filtered = mapped.filter( function(idx,val) {return val%3==0 || val%5==0} )
+	local reduced = filtered.reduce( function(x,y) {return x+y} )
+
+	return reduced;
+}
+
+print ( "Euler1 = " + Euler1(999) + "\n" );
+```
+
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, the pivot element or 0, and the accumulated result, all added together. Note the [short-circuit conditional](http://en.wikipedia.org/wiki/Short-circuit_evaluation) in the middle of that mess. And I couldn't find a range generation function in Squirrel, so I had to roll my own, demonstrating tail recursion:
 
 ```squirrel
