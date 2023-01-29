@@ -19,6 +19,8 @@ function Euler1(size) {
 print( Euler1(1000) + "\n" );
 ```
 
+Here is an example using the canonical functional functions, map/filter/reduce. I'm not sure if squirrel can generate ranges of integers, so I rolled my own. Here, _map_ is kinda contrived - this algorithm doesn't need anything mapped, so it just returns itself, but it is illustrative of how the operations work:
+
 ```squirrel
 #!/usr/bin/squirrel
 // Euler1 in Squirrel
