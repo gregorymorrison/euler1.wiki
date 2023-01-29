@@ -141,6 +141,12 @@ tar -xzf julia-1.2.0-linux-x86_64.tar.gz
 sudo ln -s ./julia-1.2.0/bin/julia /usr/local/bin/julia
 ```
 
+Update - those instructions were so last-century. Today, just install julia from the apt package manager:
+
+```bash
+apt install julia
+```
+
 To run your code, simply pass it as an argument to the runtime:
 
 ```bash
