@@ -83,7 +83,7 @@ end
 println("euler1 = $(euler1(999))")
 ```
 
-Julia has support for symmetric coroutines, a sort of producer/consumer paradigm. Producers are like lightweight threads that go to sleep when they are not executing:
+Julia has support for symmetric coroutines, a sort of producer/consumer paradigm. Producers are like lightweight threads that go to sleep when they are not executing. This is kind of a contrived example, but it shows how coroutines work. The main thread, _euler1()_, loops through the numbers from 1 to 1000. For each number, it calls the other thread, _euler()_, that has a function which takes a number and returns a result. The main thread blocks until the child thread returns. I know what you're thinking - that's a function, right? Well, a function would normally be implemented using a stack frame. This implementation uses a separate thread. Like I said, it's a trivial, contrived example:
 
 ```julia
 # Euler1 in Julia
