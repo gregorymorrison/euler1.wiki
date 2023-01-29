@@ -28,11 +28,11 @@ Here's a functional version that uses [tail recursion](http://stackoverflow.com/
 function euler(n, acc)
     if n == 1 then
         return acc
-    end
-    if n%3 == 0 || n%5 == 0
+    elseif n%3 == 0 || n%5 == 0 then
         return euler(n-1, acc+n)
+    else
+        return euler(n-1, acc)
     end
-    return euler(n-1, acc)
 end
 
 function euler1(n)
