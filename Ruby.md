@@ -1,4 +1,4 @@
-[Ruby](http://www.ruby-lang.org/), introduced in 1995, is a simple, dynamic, strongly typed, multiparadigm language language that gets compared often to [Python](http://gdm9000.wordpress.com/2012/01/07/python/). Both serve the same niche, so pick one or the other to learn. I expected that getting a version of [Euler1](http://projecteuler.net/problem=1) in Ruby up and running would be an easiest case, which it turned out to be.
+[Ruby](http://www.ruby-lang.org/), introduced in 1995, is a simple, dynamic, strongly typed, multiparadigm language language that gets compared often to [Python](https://github.com/gregorymorrison/euler1/wiki/python). Both serve the same niche, so pick one or the other to learn. I expected that getting a version of [Euler1](http://projecteuler.net/problem=1) in Ruby up and running would be an easiest case, which it turned out to be.
 
 ```ruby
 #!/usr/bin/ruby

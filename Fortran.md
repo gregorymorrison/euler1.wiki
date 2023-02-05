@@ -2,7 +2,7 @@ Does anyone still use [Fortran](http://en.wikipedia.org/wiki/Fortran) anymore? 
 
 After maybe three hours of frustration I was able to turn out this version of Euler1:
 
-~~~fortran
+```fortran
 ! Euler1 in Fortran90
 
 program euler1
@@ -21,12 +21,12 @@ function euler(size)
         end if
  end do
 end
-~~~
+```
 
 I used [gfortran](http://gcc.gnu.org/wiki/GFortran) for this exercise. To run this code, compile and execute as below:
 
-~~~bash
+```bash
 $ gfortran -ffree-form euler1.f -o euler1.out
 $ ./euler1.out
  233168
-~~~
+```

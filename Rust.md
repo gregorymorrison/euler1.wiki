@@ -94,7 +94,7 @@ fn main() {
 
 Here's a different version - I simply generate three arrays of ints up to 999, one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps, and we simply sum them all up. Cool!
 
-```bash
+```rust
 // Euler1 in Rust
 
 fn my_ints(i: i32, step: usize, n: i32) -> i32 {

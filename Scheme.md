@@ -1,4 +1,4 @@
-[Scheme](http://en.wikipedia.org/wiki/Scheme_(programming_language)) is a variant of [lisp](http://gdm9000.wordpress.com/2011/10/15/lisp/) designed for academic purity which debuted in 1975. Whereas Lisps usually include all sorts of libraries to make them more generally useful, Scheme is stripped down for elegance. At first upon exploring this language, I was horrified that it was missing so much basic functionality. I thought that I would hate this language. Instead though, I found myself fascinated by a language so simple that you could learn the basics in one sitting.
+[Scheme](http://en.wikipedia.org/wiki/Scheme_(programming_language)) is a variant of [lisp](https://github.com/gregorymorrison/euler1/wiki/lisp) designed for academic purity which debuted in 1975. Whereas Lisps usually include all sorts of libraries to make them more generally useful, Scheme is stripped down for elegance. At first upon exploring this language, I was horrified that it was missing so much basic functionality. I thought that I would hate this language. Instead though, I found myself fascinated by a language so simple that you could learn the basics in one sitting.
 
 What users of Scheme do is build up their own libraries, functions, and utilities to get things done - it's a Lego language. I found the exercise of having to write operations like _sum_ and _filter_ to be not tedious, but academically interesting, since they're not just magic routines that you call. Rather, writing them imparts a deep understanding of how the language functions.  And you can find most operations that you'd want already written on the 'net.
 
@@ -85,7 +85,7 @@ Here’s a functional version that uses [tail recursion](http://stackoverflow.c
 (display (euler1 999))(newline)
 ```
 
-Although Scheme is a functional language, and that last version is idiomatic of functional languages like [Standard ML](http://gdm9000.wordpress.com/2011/11/23/standard-ml/) – no mutability, it’s not really idiomatic of a Lisp. Lisp is all about lists. Here’s a more idiomatic version in which we pass around a list generated up front, peeling off and using the first value in each recursive call:
+Although Scheme is a functional language, and that last version is idiomatic of functional languages like [Standard ML](https://github.com/gregorymorrison/euler1/wiki/standard-ml) – no mutability, it’s not really idiomatic of a Lisp. Lisp is all about lists. Here’s a more idiomatic version in which we pass around a list generated up front, peeling off and using the first value in each recursive call:
 
 ```scheme
 ; Euler1 in Scheme

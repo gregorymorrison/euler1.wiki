@@ -21,7 +21,7 @@ Public Module modmain
 End Module
 ```
 
-To compile this code, I simply used [Yum](http://fedoraproject.org/wiki/Yum) to install [mono-basic](http://joysofprogramming.com/install-mono-basic-fedora-rhel/). Then, I compiled my code with [vbnc](http://webcache.googleusercontent.com/search?q=cache:ZdATrmWXi6oJ:linux.die.net/man/1/vbnc+&cd=2&hl=en&ct=clnk&gl=us). I couldn't find how to execute the resultant .exe, so I guessed and tried to execute it the same way I ran my [C#](http://gdm9000.wordpress.com/2011/11/05/c-2/) code - with the _mono_ runtime. Success!
+To compile this code, I simply used [Yum](http://fedoraproject.org/wiki/Yum) to install [mono-basic](http://joysofprogramming.com/install-mono-basic-fedora-rhel/). Then, I compiled my code with [vbnc](http://webcache.googleusercontent.com/search?q=cache:ZdATrmWXi6oJ:linux.die.net/man/1/vbnc+&cd=2&hl=en&ct=clnk&gl=us). I couldn't find how to execute the resultant .exe, so I guessed and tried to execute it the same way I ran my [C#](https://github.com/gdm9000/euler1/wiki/c#) code - with the _mono_ runtime. Success!
 
 ```bash
 $ vbnc euler1.vb

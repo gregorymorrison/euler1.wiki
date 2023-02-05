@@ -1,4 +1,4 @@
-[Objective-C](http://en.wikipedia.org/wiki/Objective-C) is a superset of [C](http://gdm9000.wordpress.com/2011/10/18/c/) introduced by Apple in 1983. On my first try with this language, I took my [Euler1.C](http://projecteuler.net/problem=1) program and tried compiling it with the GNU Objective-C compiler, [gcc-objc](http://gcc.gnu.org/).  Presto - it worked!
+[Objective-C](http://en.wikipedia.org/wiki/Objective-C) is a superset of [C](https://github.com/gregorymorrison/euler1/wiki/c) introduced by Apple in 1983. On my first try with this language, I took my [Euler1.C](http://projecteuler.net/problem=1) program and tried compiling it with the GNU Objective-C compiler, [gcc-objc](http://gcc.gnu.org/).  Presto - it worked!
 
 ```c
 // Euler1 in Objective-C

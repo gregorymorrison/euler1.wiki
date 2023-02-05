@@ -1,8 +1,8 @@
-[D](http://www.digitalmars.com/d/2.0/index.html), introduced in 2001, is a modernized [C](http://gdm9000.wordpress.com/2011/10/18/c/). All of C's good parts were kept - programming-to-the-metal including inline assembly, compiling to native code, etc. Its bad parts were tossed out - memory management, [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s complexity, etc. And many modern language developments were added - garbage collection, lambdas, concurrency support, etc. D supports multiple paradigms - imperative, OOP, functional, concurrent, and metaprogramming (whatever that last one is).
+[D](http://www.digitalmars.com/d/2.0/index.html), introduced in 2001, is a modernized [C](https://github.com/gregorymorrison/euler1/wiki/c). All of C's good parts were kept - programming-to-the-metal including inline assembly, compiling to native code, etc. Its bad parts were tossed out - memory management, [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s complexity, etc. And many modern language developments were added - garbage collection, lambdas, concurrency support, etc. D supports multiple paradigms - imperative, OOP, functional, concurrent, and metaprogramming (whatever that last one is).
 
 Since D is a superset of C, you can write plain-ass C code, which is just what I did for [Euler1](http://projecteuler.net/problem=1):
 
-```d
+```c
 // Euler1 in D
 
 import std.stdio;
@@ -26,7 +26,7 @@ int main(char[][] args)
 
 Here's a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
 
-```d
+```c
 // Euler1 in D
 
 import std.stdio;
@@ -47,7 +47,7 @@ Notice that we are not maintaining any state to solve our problem. No loops, no 
 
 I was thrilled to find out that _D_ has a rich library of _range_ functions. Here I use _iota()_ to generate a range, and _front()_, _drop()_, and _empty()_ to manipulate one. Here is a version of my [Scheme](https://github.com/gdm9000/euler1/wiki/Scheme) program where I pass around an array of ints instead of _n_, peeling off the last one until the array is empty:
 
-```d
+```c
 // Euler1 in D
 
 import std.stdio, std.range;
@@ -79,7 +79,7 @@ int main() {
 
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together:
 
-```d
+```c
 // Euler1 in D
 
 import std.stdio : writeln;
@@ -112,7 +112,7 @@ This is _much_ shorter than my _C_ example. No pointers, no array bound to manua
 
 Like most modern languages now, D has functional operations built-in, yay! Here's a version where I chain together calls to the canonical _map()_, _filter()_, and _fold()_. _map()_ here is used only for illustration; we are not interested in mapping anything in this problem, so _map()_ simply returns what was passed in. I could have written _myMap()_, _myFilter()_, and _myFold()_ here as inline lambdas, but here I have defined them as standalone functions to show how _D_ supports [First-class functions](http://en.wikipedia.org/wiki/First-class_functions):
 
-```d
+```c
 // Euler1 in D
 
 import std.stdio, std.range;
@@ -143,7 +143,7 @@ int main() {
 
 Here's a version where we generate three ranges - multiples of 3, 5, and 15, and we subtract the multiples of 15 since they're going to be the duplicate values found in the other two sequences:
 
-```d
+```c
 // Euler1 in D
 
 import std.algorithm.iteration;
@@ -161,7 +161,7 @@ int main(char[][] args) {
 
 Here's a different version - I simply generate three arrays of ints up to 999, one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps, and we simply sum them all up. Cool!
 
-```d
+```c
 // Euler1 in D
 
 import std.algorithm.iteration;
@@ -179,7 +179,7 @@ int main(char[][] args) {
 
 As expected, _D_ is [object-oriented](http://en.wikipedia.org/wiki/Object-oriented_programming). What do classes look like in D? Pretty much what they look like in Java. I wanted to write a representative version of [Euler1](http://projecteuler.net/problem=1), but OOP is terribly overkill for what is essentially a simple math problem. Please don't actually write anything this stupid yourself - your coworkers will laugh at you behind your back. I will write it for you - here is a version where we instantiate a class using a constructor, call a method on it to solve the problem, then call an accessor function to return the value.:
 
-```d
+```c
 // Euler1 in D
 
 import std.algorithm.iteration;

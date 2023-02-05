@@ -1,4 +1,4 @@
-PL/SQL is [Oracle](http://www.oracle.com/us/products/database/index.html)'s procedural language. It originated in the early 90's, and closely resembles [Ada](https://gdm9000.wordpress.com/wp-admin/en.wikipedia.org/wiki/Ada_(programming_language)) - no surprise, since it evolved from a government contract. As such it has a somewhat dated feel to it, though Oracle has been keeping it up to date, adding such things as object-orientation and regular expressions. It also has a nice package system that I might rewrite this example to illustrate in the future.
+PL/SQL is [Oracle](http://www.oracle.com/us/products/database/index.html)'s procedural language. It originated in the early 90's, and closely resembles [Ada](https://github.com/gregorymorrison/euler1/wiki/ada) - no surprise, since it evolved from a government contract. As such it has a somewhat dated feel to it, though Oracle has been keeping it up to date, adding such things as object-orientation and regular expressions. It also has a nice package system that I might rewrite this example to illustrate in the future.
 
 Its compiler is very picky about syntax and context - the compiler in one environment might refuse to compile until you end your code with a slash, while _the same compiler in the same editor in a different context_ will refuse to work unless you remove the slash, and will only help with cryptic error messages. Sigh... It's not exactly a fun language to work in, but it's not complicated and it does pay the bills... Even though I know this logic and know Oracle well, it took me around 20 minutes to get the following version of Euler1 to make Oracle's compiler happy.
 
@@ -44,7 +44,7 @@ Process exited.
 Disconnecting from the database XE.
 ```
 
-If you want to execute your code from a SQL worksheet, you can run it as a script (F5); just make sure you enable DBMS Output first so that your output gets sent to the console. Here, I've wrapped my PL/SQL function with a SQL declaration and call statement, which resembles my [Ada version](http://gdm9000.wordpress.com/2011/11/12/ada/) almost verbatim:
+If you want to execute your code from a SQL worksheet, you can run it as a script (F5); just make sure you enable DBMS Output first so that your output gets sent to the console. Here, I've wrapped my PL/SQL function with a SQL declaration and call statement, which resembles my [Ada version](https://github.com/gregorymorrison/euler1/wiki/ada) almost verbatim:
 
 ```ada
 -- Euler1 in PL/SQL

@@ -1,4 +1,4 @@
-The [Pure](http://purelang.bitbucket.org/) language, introduced in 2008, is a [Functional](http://en.wikipedia.org/wiki/Functional_programming) language aimed mostly at academic mathematical and scientific uses. It's the successor to an earlier effort, [Q](http://en.wikipedia.org/wiki/Q_(equational_programming_language)), by the same author, Albert Gräf. Given its math roots, it has the expected equation-like syntax of a language like [ML](http://en.wikipedia.org/wiki/ML_(programming_language)) or [Haskell](http://gdm9000.wordpress.com/2012/02/27/haskell/). Here is an example of [Euler1](http://projecteuler.net/problem=1) in Pure:
+The [Pure](http://purelang.bitbucket.org/) language, introduced in 2008, is a [Functional](http://en.wikipedia.org/wiki/Functional_programming) language aimed mostly at academic mathematical and scientific uses. It's the successor to an earlier effort, [Q](http://en.wikipedia.org/wiki/Q_(equational_programming_language)), by the same author, Albert Gräf. Given its math roots, it has the expected equation-like syntax of a language like [ML](http://en.wikipedia.org/wiki/ML_(programming_language)) or [Haskell](https://github.com/gregorymorrison/euler1/wiki/haskell). Here is an example of [Euler1](http://projecteuler.net/problem=1) in Pure:
 
 ```ocaml
 // Euler1 in Pure
@@ -47,15 +47,19 @@ printf "%d\n" (euler1 999);
 Here, our function _euler_  takes two parameters, but we wrap it in an outer function using the _with_ keyword so that we can expose a simpler signature _euler1_ having only one parameter. Unlike imperative languages, which require each function to have a unique signature, Pure allows multiple instances having the same signature. The runtime uses _pattern matching_ and _guards_ to resolve which instance to call. When a function is called, the runtime checks all functions with a given name, and starting at the top of the code and working down, it finds the first function that matches and executes that. Obviously then, you'll need to order your functions from most restrictive to least.
 
 With pattern matching, not only does the runtime match parameter types, but it matches parameter values. If the first parameter has value 0, it calls the first function, else it calls the second. Obviously, the version with 0 needs to be listed first; if the version with n was listed first, the runtime would always choose it:
+
 ```ocaml
     euler 0 acc = acc;
     euler n acc = euler (n-1) (acc+n)  if (n mod 3 == 0 || n mod 5 == 0);
 ```
+
 Guards are additional checks against parameters. Here a guard is added to assert that n be divisible by 3 and 5. Again, obviously, this version must be listed first:
+
 ```ocaml
     euler n acc = euler (n-1) (acc+n)  if (n mod 3 == 0 || n mod 5 == 0);
                 = euler (n-1)  acc;
 ```
+
 Pure has an extensible type system. Here we create a new type - an int that is divisible by 3 and 5. Types can be used as guards; let's use it to replace the _if_ condition from the last version:
 
 ```ocaml

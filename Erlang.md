@@ -1,4 +1,4 @@
-[Erlang](http://www.erlang.org/), introduced in 1986, is a language that you should learn because they've solved the concurrency problem. Whereas in other languages like [Java](http://gdm9000.wordpress.com/2011/10/27/305/) or, God forbid, [Python](http://gdm9000.wordpress.com/2011/10/15/python/), concurrency is difficult if not, well, very difficult, in Erlang it's a breeze. Erlang programs are constructed of a bunch of independent actors that pass messages between each other.
+[Erlang](http://www.erlang.org/), introduced in 1986, is a language that you should learn because they've solved the concurrency problem. Whereas in other languages like [Java](https://github.com/gregorymorrison/euler1/wiki/java) or, God forbid, [Python](https://github.com/gregorymorrison/euler1/wiki/python), concurrency is difficult if not, well, very difficult, in Erlang it's a breeze. Erlang programs are constructed of a bunch of independent actors that pass messages between each other.
 
 Now, since [Euler1](http://projecteuler.net/problem=1) is a trivial problem, it didn't require any usage of Erlang's facilities for concurrency. Here I just define a simple recursive function and call it:
 
@@ -16,7 +16,7 @@ euler(X, Acc) when X rem 3 == 0; X rem 5 == 0 ->
 euler(X, Acc) -> euler(X-1, Acc).
 ```
 
-Notice the [Haskell](http://gdm9000.wordpress.com/2011/10/15/haskell/)-style pattern-matching? Function _euler()_ is defined four times, three having the same datatypes. I've given all my functions the same name for illustration. Erlang distinguishes them by starting at the top and working its way down, executing the first signature that matches its arguments.
+Notice the [Haskell](https://github.com/gregorymorrison/euler1/wiki/haskell)-style pattern-matching? Function _euler()_ is defined four times, three having the same datatypes. I've given all my functions the same name for illustration. Erlang distinguishes them by starting at the top and working its way down, executing the first signature that matches its arguments.
 * The first euler() with no arguments is the entry point, defined at the top.
 * The second euler() will match any method call where the first argument is 0.
 * The third and fourth definitions of euler() only differ by a guard - checking if X is divisible by 3 or 5.

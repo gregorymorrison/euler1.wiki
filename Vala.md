@@ -1,4 +1,4 @@
-[Vala](http://en.wikipedia.org/wiki/Vala_(programming_language)), introduced in 2006, is a language designed to facilitate Linux GUI development. It's a modernized [C](http://gdm9000.wordpress.com/tag/c/) with the [GObject](http://en.wikipedia.org/wiki/GObject) system built in. Here's a simple iterative version of [Euler1](http://projecteuler.net/problem=1):
+[Vala](http://en.wikipedia.org/wiki/Vala_(programming_language)), introduced in 2006, is a language designed to facilitate Linux GUI development. It's a modernized [C](https://github.com/gdm9000/euler1/wiki/c) with the [GObject](http://en.wikipedia.org/wiki/GObject) system built in. Here's a simple iterative version of [Euler1](http://projecteuler.net/problem=1):
 
 ```c
 // Euler1 in Vala

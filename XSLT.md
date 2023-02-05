@@ -8,7 +8,7 @@ So, what's XSLT like to work with? Well, like its big brother XML, it's horribly
 
 However, there's also a lot to like. For example. XSL can easily be used for [metaprogramming](http://en.wikipedia.org/wiki/Metaprogramming). Since XSL can produce any document type, it can be used to produce _XSL_, which can then be fed back into the XSLT processor to produce, well, other stuff. Yay, meta recursion! It can theoretically emit any source or even object code which can then be processed. Have fun, but if you do this heavy metaprogramming, expect to be kicked in the [frank-and-beans](http://movieclips.com/FHeyR-theres-something-about-mary-movie-frank-and-beans/) by your teammates... Here's a version of [Euler1](http://projecteuler.net/problem=1) in XSLT, which took me a couple of hours to write:
 
-~~~xslt
+```xslt
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Euler1 in XSLT -->
 
@@ -68,23 +68,23 @@ However, there's also a lot to like. For example. XSL can easily be used for [me
   </xsl:template>
 
 </xsl:stylesheet>
-~~~
+```
 
 The _value-of_ directive is used to output values, in our case to console output at line 56. So what about where we create the return value at line 39? We use the same directive to return a value from a function? I'm not an XSLT expert by any means, but it appears that our call of _euler1_ at line 50 captures the output and binds it to the variable _result_ declared at line 49. If it didn't, then we should see output for each _value-of_  statement, and yet there is only one line of output. Apparently XSLT  is more complex than it at first appears. This language _appears_ trivial, but its Turing-completeness puts a _lot_ of subtlety under its hood. My version here is XSLT version 1.0; version 2.0 adds a lot of new tricks, such as support for functions with typed return values.
 
 Now, XSLT requires an XML as input, so we need to make an empty XML:
 
-~~~xml
+```xml
 <?xml version="1.0"?>
 <node>
 </node>
-~~~
+```
 
 For this example, I used [xsltproc](http://xmlsoft.org/XSLT/xsltproc2.html). [Yum-install](http://webcache.googleusercontent.com/search?q=cache:http://joysofprogramming.com/install-xslt-fedora-rhel/&hl=en&strip=1), then invoke _xsltproc_ with your XSL and dummy XML:
 
-~~~bash
+```bash
 $ xsltproc euler1.xsl _.xml
 <?xml version="1.0"?>
 233168
 $
-~~~
+```

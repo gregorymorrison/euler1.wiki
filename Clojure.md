@@ -13,7 +13,7 @@ Here is [Euler1](http://projecteuler.net/problem=1) in Clojure. It uses a [list 
 (pr (euler1 1000))
 ```
 
-Here is another version, which took me an hour to write. It’s analogous to my [Standard ML](http://gdm9000.wordpress.com/2011/11/23/standard-ml/) version, which uses [tail recursion](http://paulbarry.com/articles/2009/08/30/tail-call-optimization) and an accumulator. Notice also the multiple method signatures for _euler1()_ – the first one takes one param while the second takes two. This lets us internally initialize an accumulator for our recursion:
+Here is another version, which took me an hour to write. It’s analogous to my [Standard ML](https://github.com/gdm9000/euler1/wiki/standard-ml) version, which uses [tail recursion](http://paulbarry.com/articles/2009/08/30/tail-call-optimization) and an accumulator. Notice also the multiple method signatures for _euler1()_ – the first one takes one param while the second takes two. This lets us internally initialize an accumulator for our recursion:
 
 ```clojure
 ; Euler1 in Clojure
@@ -152,12 +152,14 @@ Here’s [one more](http://blog.smoothfriction.nl/archive/2011/01/23/powershell-
 ```
 
 One of Lisp’s greatest claims to fame is its regular syntax. It may appear illegible at first, but Lisp is not designed for _human-readability_ – it’s designed for _machine-readability_. Unlike other languages where your code is written as a bunch of text, Lisp is written as collection of syntax symbols having a regular grammar. Lisp also has a precompilation stage called [macros](http://www.apl.jhu.edu/~hall/Lisp-Notes/Macros.html) which generate and substitute code using user-defined routines, allowing you to extend the language arbitrarily. What does all this mean? Since I’m a macro novice myself, I’ll borrow some material from [this StackOverflow answer](http://stackoverflow.com/a/4621882/105101). Let’s say you’re fond of the Python lisp comprehension syntax:
+
 ```python
     S = [x for x in range(1000) if x%3==0 or x%5==0]
 ```
+
 Well, Clojure doesn’t have anything like that, but don’t despair – Clojure lets you roll your own! The macro stage takes source tokens as input, transforms it, and then returns syntax that replaces the original tokens. I’ve attempted to use emojis to show how the the function parameters map to the arguments passed in for ease of illustration. Notice we do nothing with the tokens _in_ and _conditional_ – they exist merely as part of our list comprehension’s grammar:
 
- 
+```clojure
 ; Euler1 in Clojure
 
 (defmacro lcomp [⚡️expression⚡️ 🍰for🍰 🌵var🌵 🅰️in🅰️ 🗡list🗡 🌍conditional🌍 🇬🇦conditional-test🇬🇦]
@@ -167,7 +169,7 @@ Well, Clojure doesn’t have anything like that, but don’t despair – Clojure
     (or (=(mod n 3)0) (=(mod n 5)0)))
 
 (prn (reduce + (lcomp ⚡️x⚡️ 🍰for🍰 🌵x🌵 🅰️in🅰️ 🗡(range 1000)🗡 🌍if🌍 🇬🇦(mod-3-5 x)🇬🇦)))
-
+```
 
 The following code is what is generated in my environment, returned by the macro and substituted for the original tokens:
 

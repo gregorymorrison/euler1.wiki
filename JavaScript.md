@@ -1,6 +1,6 @@
-JavaScript, the Little Language That Could, is no longer just for the browser, as there are general-purpose runtimes available for it. I chose to try out [Rhino](http://www.mozilla.org/rhino/), a version that runs on the [JVM](http://en.wikipedia.org/wiki/Java_virtual_machine). Notice here that my script uses the JVM's generic IO functionality to perform functions that would normally be outside of the scope of a simple DOM-scripting tool. It took me almost no time to write this [Imperative](http://en.wikipedia.org/wiki/Imperative_programming) version of [Euler1](http://projecteuler.net/problem=1) because the code is lifted almost verbatim from [C](http://gdm9000.wordpress.com/2011/10/18/c/) and [Java](http://gdm9000.wordpress.com/2011/10/27/305/):
+JavaScript, the Little Language That Could, is no longer just for the browser, as there are general-purpose runtimes available for it. I chose to try out [Rhino](http://www.mozilla.org/rhino/), a version that runs on the [JVM](http://en.wikipedia.org/wiki/Java_virtual_machine). Notice here that my script uses the JVM's generic IO functionality to perform functions that would normally be outside of the scope of a simple DOM-scripting tool. It took me almost no time to write this [Imperative](http://en.wikipedia.org/wiki/Imperative_programming) version of [Euler1](http://projecteuler.net/problem=1) because the code is lifted almost verbatim from [C](https://github.com/gregorymorrison/euler1/wiki/c) and [Java](https://github.com/gregorymorrison/euler1/wiki/java):
 
-~~~javascript
+```javascript
 // Euler1 in JavaScript
 
 importPackage(java.io);
@@ -19,11 +19,11 @@ function euler1(x) {
 }
 
 System.out.println (euler1 (1000));
-~~~
+```
 
 JavaScript, introduced in 1995, is a [Prototype](http://en.wikipedia.org/wiki/Prototype-based_programming#Languages) language, a style of [Object-Oriented Programming](http://en.wikipedia.org/wiki/Object-oriented_programming) in which new objects are not instantiated from classes. Instead, they are cloned and modified copies of existing instances, typically of a type Object. At its heart, an object in JavaScript is nothing more than a key-value dictionary, which makes them trivial to modify at runtime. Let's rewrite the previous example using an object:
 
-~~~javascript
+```javascript
 // Euler1 in JavaScript
 
 importPackage(java.io);
@@ -48,11 +48,11 @@ euler1.solver = function(x){
 euler1.result = euler1.solver(euler1.range);
 
 System.out.println(euler1.result);
-~~~
+```
 
 JavaScript also lets you write in a [Functional](http://en.wikipedia.org/wiki/Functional_programming) style. Functions _are_ first-class members, and you _can_ write your code in Map/Filter/Reduce/Lambda, etc, but it's a bit like putting [lipstick on a pig](http://www.google.com/search?q=Lipstick+on+a+pig&hl=en&prmd=imvns&tbm=isch&tbo=u&source=univ&sa=X). Let's try anyway. In the following example, I define Map/Filter/Reduce and then apply them to an array of ints. There is now no mutable state - only declarations and function calls. State is managed through the careful use of recursion with accumulators and [tail-call optimization](http://paulbarry.com/articles/2009/08/30/tail-call-optimization):
 
-~~~javascript
+```javascript
 // Euler1 in JavaScript
 
 importPackage(java.io);
@@ -119,11 +119,11 @@ var myReduce = function(ints) {
 
 // Now apply everything
 System.out.println( myReduce(myFilter(myMap( range(999) ))) );
-~~~
+```
 
 To execute your script, simply pass it as an argument to Rhino:
 
-~~~bash
+```bash
 $ rhino euler1.js
 233168.0
-~~~
+```

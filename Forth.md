@@ -6,11 +6,11 @@ Toss out your existing programming preconceptions - experience with other langua
 
 It took me a few days to wrap my head around how this odd language works. Curl up with a manual for a while, starting at the beginning. Here's a good one - [Starting Forth](http://www.forth.com/starting-forth/sf0/sf0.html). It is a minimalist language with few constructs that should take you only a few days to learn, once you understand what's going on. The mind expansion is well worth the effort.
 
-Forth is a minimal language, like [Scheme](http://gdm9000.wordpress.com/2013/05/20/scheme/) and [Assembly](http://en.wikipedia.org/wiki/Assembly_language) - a metalanguage in which you construct your own elements. It is so minimal that it has no immutable syntax! The compiler does have keywords and operators supplied with initial definitions, but really this is just a convenience - every single element can be redefined. All the language really has is a parser and a stack. And the parser is brain-dead simple - just tokenizes on spaces, so any Unicode garbage can be a syntax element.
+Forth is a minimal language, like [Scheme](https://github.com/gregorymorrison/euler1/wiki/scheme) and [Assembly](http://en.wikipedia.org/wiki/Assembly_language) - a metalanguage in which you construct your own elements. It is so minimal that it has no immutable syntax! The compiler does have keywords and operators supplied with initial definitions, but really this is just a convenience - every single element can be redefined. All the language really has is a parser and a stack. And the parser is brain-dead simple - just tokenizes on spaces, so any Unicode garbage can be a syntax element.
 
 Once I put the time into understanding the language, it took me maybe an hour to write my first Forth program, this version of [Euler1](http://projecteuler.net/problem=1). The runtime didn't seem to help me out much with its error messages, but the code's brevity and that old standby, the print statement, was all I needed to crank this out:
 
-~~~forth
+```forth
 1.   ( Euler1 in Forth )
 2.  
 3.   : Euler1 ( n -- r )
@@ -25,7 +25,7 @@ Once I put the time into understanding the language, it took me maybe an hour to
 12.  1000 Euler1
 13.  .
 14.  BYE
-~~~
+```
 
 Let's break it down. I'll draw the stack contents at each step, as a list with the top at the right:
 
@@ -43,7 +43,7 @@ Let's break it down. I'll draw the stack contents at each step, as a list with t
 
 Here's a recursive version. It took me a couple hours to write this. I thought after doing the previous example that I would fly through this, but such was not the case. I found I tripped on the postfix quite a bit, and I actually had to diagram in comments what was in the stack at all times. Forth actually has a large number of stack manipulation operations, but for purpose of illustration I am limiting myself to only the bare minimum - _DUP, DROP, SWAP_, and _OVER_. The current stack contents are included as comments following each line:
 
-~~~forth
+```forth
 ( Euler1 in Forth )
 
 : Euler1 RECURSIVE   ( acc n -- r )
@@ -70,11 +70,11 @@ Here's a recursive version. It took me a couple hours to write this. I thought a
     THEN ;
 
 0 999 Euler1 . BYE 
-~~~
+```
 
 If you want to play around with Forth without any installation, there is a JavaScript interpreter available that is hosted here - http://forthfreak.net/jsforth80x25.html. To run this code, I've used GNU's [gforth](http://bernd-paysan.de/gforth.html). Just run gforth, passing it your file as an argument:
 
-~~~bash
+```bash
 $ gforth euler1.forth
 233168
-~~~
+```
