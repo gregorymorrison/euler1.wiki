@@ -1,4 +1,4 @@
-I had a semester of <a href="http://en.wikipedia.org/wiki/Ada_(programming_language)">Ada</a> way back when I started programming. This language was introduced back in 1980. I didn't think I'd remember much of it, but surprisingly writing this felt like putting on a pair of old shoes. It is about as unsexy as languages get - everything is explicit, but the compiler also holds your hand with great error messages. Here is <a title="Euler1" href="http://projecteuler.net/problem=1">Euler1</a> in Ada:
+I had a semester of [Ada](http://en.wikipedia.org/wiki/Ada_\(programming_language\)) way back when I started programming. This language was introduced back in 1980. I didn't think I'd remember much of it, but surprisingly writing this felt like putting on a pair of old shoes. It is about as unsexy as languages get - everything is explicit, but the compiler also holds your hand with great error messages. Here is [Euler1](http://projecteuler.net/problem=1) in Ada:
 
 ```ada
 -- Euler1_1 in Ada
@@ -27,7 +27,7 @@ end Euler_1;
 
 You'll notice that Ada is not case-sensitive, so be careful when defining things that you don't have a name collision.
 
-Next is a functional version that uses <a title="TailRecursion" href="http://stackoverflow.com/questions/33923/what-is-tail-recursion">tail recursion</a> with an accumulator. One of the main points here is that the function <em>euler</em> is <a title="Determinism" href="http://en.wikipedia.org/wiki/Deterministic_algorithm">deterministic</a> - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be <a title="big o notation" href="http://en.wikipedia.org/wiki/Big_O_notation"><em>O(n)</em> instead of<em>O(n!)</em></a>. In English, this means that your program will probably not crash even for hugely recursive calls.
+Next is a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function <em>euler</em> is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [O(n)](http://en.wikipedia.org/wiki/Big_O_notation) instead of<em>O(n!)</em>. In English, this means that your program will probably not crash even for hugely recursive calls.
 
 ```ada
 -- Euler1 in Ada
@@ -139,7 +139,7 @@ begin
 end Euler1_2;
 ```
 
-If you haven't tried this language before, it's worth giving it a chance. It produces very robust code, and has some great modern features like concurrency support. And it runs screamingly fast. I used the <a href="http://en.wikipedia.org/wiki/GNAT">GNAT</a> compiler to run this code, which also runs screamingly fast on this code. To install on Ubuntu,
+If you haven't tried this language before, it's worth giving it a chance. It produces very robust code, and has some great modern features like concurrency support. And it runs screamingly fast. I used the [GNAT](http://en.wikipedia.org/wiki/GNAT) compiler to run this code, which also runs screamingly fast on this code. To install on Ubuntu,
 
 ```bash
 $ apt-get install gnat

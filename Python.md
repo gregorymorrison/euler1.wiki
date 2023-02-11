@@ -109,7 +109,7 @@ euler1[result] = result
 print euler1[result]
 ```
 
-Python doesn't do tail recursion well, though. Apparently [Guido doesn't believe in it](http://neopythonic.blogspot.com/2009/04/tail-recursion-elimination.html). The following, while logically correct, only narrowly misses blowing the stack - Python's stack is only 1000 deep by default:
+Python doesn't do [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) well, though. Apparently [Guido doesn't believe in it](http://neopythonic.blogspot.com/2009/04/tail-recursion-elimination.html). The following, while logically correct, only narrowly misses blowing the stack - Python's stack is only 1000 deep by default:
 
 ```python
 #!/usr/bin/python 
