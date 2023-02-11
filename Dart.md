@@ -20,7 +20,7 @@ main() {
 }
 ```
 
-After writing a Functional version of Euler1 in JavaScript, I decided to try my hand at it with Dart. Although for any Imperative code there should be an equivalent Functional translation, I was not completely success. This language still feels a little immature. My attempt is not terrible to read, though.
+After writing a [functional](http://en.wikipedia.org/wiki/Functional_programming) version of Euler1 in JavaScript, I decided to try my hand at it with Dart. Although for any Imperative code there should be an equivalent Functional translation, I was not completely success. This language still feels a little immature. My attempt is not terrible to read, though.
 
 ```dart
 // Euler1 in Dart

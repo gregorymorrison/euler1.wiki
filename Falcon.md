@@ -1,4 +1,4 @@
-The [Falcon](http://www.falconpl.org/) programming language, introduced in 2003, claims to support six different paradigms - procedural, object oriented, prototype, functional, tabular, and message oriented. It comes with an interpretive shell, and also a tool to easily bundle the runtime with your script for distribution. So, let's jump in.
+The [Falcon](http://www.falconpl.org/) programming language, introduced in 2003, claims to support six different paradigms - procedural, [object-oriented](http://en.wikipedia.org/wiki/Object-oriented_programming), prototype, [functional](http://en.wikipedia.org/wiki/Functional_programming), tabular, and message oriented. It comes with an interpretive shell, and also a tool to easily bundle the runtime with your script for distribution. So, let's jump in.
 
 I found procedural programming in Falcon immediately intuitive. It took me maybe five minutes to churn out this version of [Euler1](http://projecteuler.net/problem=1) on my first time looking at the language. It looks to have borrowed from [Python](http://python.org/) quite heavily:
 

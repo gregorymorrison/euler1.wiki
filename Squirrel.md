@@ -1,6 +1,6 @@
 From the official [site](http://www.squirrel-lang.org/):
 
-> Squirrel is a high level imperative, object-oriented programming language, designed to be a light-weight scripting language that fits in the size, memory bandwidth, and real-time requirements of applications like video games.
+> Squirrel is a high level imperative, [object-oriented](http://en.wikipedia.org/wiki/Object-oriented_programming) programming language, designed to be a light-weight scripting language that fits in the size, memory bandwidth, and real-time requirements of applications like video games.
 
 Squirrel was introduced in 2003 as a replacement for [Lua](https://github.com/gdm9000/euler1/wiki/lua), which it takes its design cues from. Likewise, it was meant to serve the same purpose - a small, embeddable scripting runtime for applications like games. It has a checklist of modern features: OOP, garbage collection, C bindings, lambdas, closures, generators, a [REPL](http://en.wikipedia.org/wiki/Read–eval–print_loop), etc. So, what does it look like? Well, this imperative version of [Euler1](http://projecteuler.net/problem=1) looks pretty much like [JavaScript](https://github.com/gdm9000/euler1/wiki/javascript) - [C](https://github.com/gdm9000/euler1/wiki/c)-style syntax, dynamic typing, optional semicolons, etc:
 
@@ -19,7 +19,7 @@ function Euler1(size) {
 print( Euler1(1000) + "\n" );
 ```
 
-Here is an example using the canonical functional functions, map/filter/reduce. I'm not sure if squirrel can generate ranges of integers, so I rolled my own. Here, _map_ is kinda contrived - this algorithm doesn't need anything mapped, so it just returns itself, but it is illustrative of how the operations work:
+Here is an example using the canonical [functional](http://en.wikipedia.org/wiki/Functional_programming) functions, map/filter/reduce. I'm not sure if squirrel can generate ranges of integers, so I rolled my own. Here, _map_ is kinda contrived - this algorithm doesn't need anything mapped, so it just returns itself, but it is illustrative of how the operations work:
 
 ```squirrel
 #!/usr/bin/squirrel

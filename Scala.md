@@ -1,4 +1,4 @@
-[Scala](http://www.scala-lang.org/), introduced in 2003, is an object-oriented, functional language for the [JVM](http://en.wikipedia.org/wiki/Java_virtual_machine). Scala looks like it will be useful and fun to learn, but it seems to have a steep learning curve for me. It took me a whole day to figure out the constructs for even this simple version of [Euler1](http://projecteuler.net/problem=1):
+[Scala](http://www.scala-lang.org/), introduced in 2003, is an [object-oriented](http://en.wikipedia.org/wiki/Object-oriented_programming), [functional](http://en.wikipedia.org/wiki/Functional_programming) language for the [JVM](http://en.wikipedia.org/wiki/Java_virtual_machine). Scala looks like it will be useful and fun to learn, but it seems to have a steep learning curve for me. It took me a whole day to figure out the constructs for even this simple version of [Euler1](http://projecteuler.net/problem=1):
 
 ```scala
 // Euler1 in Scala

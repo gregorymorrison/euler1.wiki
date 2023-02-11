@@ -39,7 +39,7 @@ _mod3_5_ takes an integer and returns an integer. Our goal here is to return _n_
 | 4. Next, push a 0 and we are ready for our test: | ( ? n 0 ) |
 | 5. Finally, _?_ pops them all, evaluates them, and pushes the return: | ( n ) |
 
-_euler1_ takes an integer and returns an integer. This is pure side-effect-free Functional programming using _map_, which applies a function to all elements of a sequence:
+_euler1_ takes an integer and returns an integer. This is pure side-effect-free [Functional](http://en.wikipedia.org/wiki/Functional_programming) programming using _map_, which applies a function to all elements of a sequence:
 
 | Operation | Stack |
 | --- | --- |

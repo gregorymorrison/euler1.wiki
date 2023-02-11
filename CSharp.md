@@ -35,7 +35,7 @@ class Euler1 {
 }
 ```
 
-Really, C#? Is there still that little difference between you and your older brother, Java? No, as it turns out. C# has done a lot of modernizing. For instance, they've added a full complement of functional operations - behold, versions of Map, Filter, Fold, and Lambda!
+Really, C#? Is there still that little difference between you and your older brother, Java? No, as it turns out. C# has done a lot of modernizing. For instance, they've added a full complement of [functional](http://en.wikipedia.org/wiki/Functional_programming) operations - behold, versions of Map, Filter, Fold, and Lambda!
 
 ```c#
 // Euler1 in C #

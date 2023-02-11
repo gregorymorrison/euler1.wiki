@@ -18,7 +18,7 @@ PROC euler1 = (INT n) INT: (
 print (euler1(1000))
 ```
 
-Next is a functional version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) – it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation – there are instead only functions which return values. The other main point is that this recursion uses tail call optimization – it’s written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
+Next is a [functional](http://en.wikipedia.org/wiki/Functional_programming) version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) – it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation – there are instead only functions which return values. The other main point is that this recursion uses tail call optimization – it’s written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
 
 ```pascal
 # Euler1 in Algol 68 #
@@ -87,7 +87,7 @@ print (("euler1 = ", TOSTRING euler1(999), newline))
 
 It didn't take me that long to translate this algorithm - maybe a few hours. The runtime errors were not too bad for debugging. The program is disappointingly long, though. You can really see how control structure syntax has improved over the decades. Amusingly, Algol 68 has the only non-English function name I've ever encountered in a programming language. _ENTIER_ (French for _whole_, highlighted above in blue), is usually called _FLOOR_ in other languages.
 
-Since Algol 68 has pointers, we can relatively easily implement the [Functional](http://en.wikipedia.org/wiki/Functional_programming) [_map_](http://en.wikipedia.org/wiki/Map_(higher-order_function)), [_filter_](http://en.wikipedia.org/wiki/Filter_(higher-order_function)), and [_reduce_](http://en.wikipedia.org/wiki/Fold_(higher-order_function)). Let's define these generic functions, using the keyword _PROC_ to define a function parameter. Then, let's define some functions for _map_, _filter_, and _reduce_ to apply. Finally, let's define some functions to apply everything.
+Since Algol 68 has pointers, we can relatively easily implement the Functional [_map_](http://en.wikipedia.org/wiki/Map_(higher-order_function)), [_filter_](http://en.wikipedia.org/wiki/Filter_(higher-order_function)), and [_reduce_](http://en.wikipedia.org/wiki/Fold_(higher-order_function)). Let's define these generic functions, using the keyword _PROC_ to define a function parameter. Then, let's define some functions for _map_, _filter_, and _reduce_ to apply. Finally, let's define some functions to apply everything.
 
 ```pascal
 # Euler1 in Algol 68 #
