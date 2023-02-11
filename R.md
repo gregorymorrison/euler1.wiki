@@ -15,7 +15,7 @@ euler1 <- function(size) {
 euler1(999)
 ```
 
-Here's a [functional](http://en.wikipedia.org/wiki/Functional_programming) version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable assignment - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be _O(n)_ instead of _O(n!)_. R's default recursion limit is set pretty low, so I had to increase it here.
+Here's a [functional](http://en.wikipedia.org/wiki/Functional_programming) version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _euler_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable assignment - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be _O(n)_ instead of _O(n!)_. R's default [recursion](https://en.wikipedia.org/wiki/Recursion) limit is set pretty low, so I had to increase it here.
 
 ```r
 # Euler1 in R
@@ -98,7 +98,7 @@ euler1 <- function (size) {
 euler1(999)
 ```
 
-I didn't find R the friendliest language to work with; its error messages didn't seem that helpful. It comes with a REPL and a debugger which you'll probably find useful when orienting yourself to how R does things. To get R for Fedora, _[yum](http://webcache.googleusercontent.com/search?q=cache:http://joysofprogramming.com/install-xslt-fedora-rhel/&hl=en&strip=1)-install R_. The language is meant to be run as an interactive console session, though it can be invoked to simply execute a script and quit. To do that, use the following arguments shown here:
+I didn't find R the friendliest language to work with; its error messages didn't seem that helpful. It comes with a [REPL](http://en.wikipedia.org/wiki/REPL) and a debugger which you'll probably find useful when orienting yourself to how R does things. To get R for Fedora, _[yum](http://webcache.googleusercontent.com/search?q=cache:http://joysofprogramming.com/install-xslt-fedora-rhel/&hl=en&strip=1)-install R_. The language is meant to be run as an interactive console session, though it can be invoked to simply execute a script and quit. To do that, use the following arguments shown here:
 
 ```bash
 $ R --no-save --slave < euler1.r

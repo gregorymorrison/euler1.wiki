@@ -91,7 +91,7 @@ Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicks
 (print (Euler1 (range 1 999)))
 ```
 
-Here's a version in which I define my own _map/filter/reduce_ functions using lambdas, and then simply apply them. Map's only purpose here is for illustration, since it returns itself. Note that there is no recursion or looping involved (except for the initial range generation):
+Here's a version in which I define my own _map/filter/reduce_ functions using lambdas, and then simply apply them. Map's only purpose here is for illustration, since it returns itself. Note that there is no [recursion](https://en.wikipedia.org/wiki/Recursion) or looping involved (except for the initial range generation):
 
 ```lisp
 #!/usr/bin/clisp
@@ -215,7 +215,7 @@ The following code is what is generated in my environment, returned by the macro
 
 Lisp also has other claims to fame, such as introducing the world to the fantastic concepts of the [REPL](http://en.wikipedia.org/wiki/Lisp_%28programming_language%29#Evaluation_and_the_read.E2.80.93eval.E2.80.93print_loop) and [garbage collection](http://www.drdobbs.com/jvm/g1-javas-garbage-first-garbage-collector/219401061). My belated thanks to [John McCarthy](http://en.wikipedia.org/wiki/John_McCarthy_%28computer_scientist%29) for giving us such a well-designed and elegant language.
 
-There are a lot of lisp variants; I chose to use [GNU CLisp](http://www.clisp.org/). Simply add the shebang to the top of your file and execute it:
+There are a lot of lisp variants; I chose to use [GNU CLisp](http://www.clisp.org/). Simply add the [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) to the top of your file and execute it:
 
 ```bash
 $ ./euler1.lsp

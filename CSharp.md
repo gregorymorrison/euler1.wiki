@@ -55,7 +55,7 @@ class Euler1 {
 }
 ```
 
-_Select()_ here serves no purpose - it's just added here for illustration. C# even supports closures, yay! LINQ's syntax is really flexible - here's a SQL-flavored version:
+_Select()_ here serves no purpose - it's just added here for illustration. C# even supports closures, yay! LINQ's syntax is really flexible - here's a [SQL](http://en.wikipedia.org/wiki/SQL)-flavored version:
 
 ```c#
 // Euler1 in C #

@@ -50,7 +50,7 @@ euler1.result = euler1.solver(euler1.range);
 System.out.println(euler1.result);
 ```
 
-JavaScript also lets you write in a [Functional](http://en.wikipedia.org/wiki/Functional_programming) style. Functions _are_ first-class members, and you _can_ write your code in Map/Filter/Reduce/Lambda, etc, but it's a bit like putting [lipstick on a pig](http://www.google.com/search?q=Lipstick+on+a+pig&hl=en&prmd=imvns&tbm=isch&tbo=u&source=univ&sa=X). Let's try anyway. In the following example, I define Map/Filter/Reduce and then apply them to an array of ints. There is now no mutable state - only declarations and function calls. State is managed through the careful use of recursion with accumulators and [tail-call optimization](http://paulbarry.com/articles/2009/08/30/tail-call-optimization):
+JavaScript also lets you write in a [Functional](http://en.wikipedia.org/wiki/Functional_programming) style. Functions _are_ first-class members, and you _can_ write your code in Map/Filter/Reduce/Lambda, etc, but it's a bit like putting [lipstick on a pig](http://www.google.com/search?q=Lipstick+on+a+pig&hl=en&prmd=imvns&tbm=isch&tbo=u&source=univ&sa=X). Let's try anyway. In the following example, I define Map/Filter/Reduce and then apply them to an array of ints. There is now no mutable state - only declarations and function calls. State is managed through the careful use of [recursion](https://en.wikipedia.org/wiki/Recursion) with accumulators and [tail-call optimization](http://paulbarry.com/articles/2009/08/30/tail-call-optimization):
 
 ```javascript
 // Euler1 in JavaScript

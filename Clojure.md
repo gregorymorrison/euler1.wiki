@@ -77,7 +77,7 @@ Let’s write a [Quicksort](http://en.wikipedia.org/wiki/Quicksort) variant – 
 (println (euler1 (range 1000)))
 ```
 
-Here’s a version in which I define my own _map/filter/reduce_ functions, and then simply apply them. _Map_’s only purpose here is for illustration, since it returns itself. _Map_ and _filter_ demonstrates use of a [lambda](http://en.wikipedia.org/wiki/Anonymous_function) – an anonymous function. Note that there is no recursion or looping involved:
+Here’s a version in which I define my own _map/filter/reduce_ functions, and then simply apply them. _Map_’s only purpose here is for illustration, since it returns itself. _Map_ and _filter_ demonstrates use of a [lambda](http://en.wikipedia.org/wiki/Anonymous_function) – an anonymous function. Note that there is no [recursion](https://en.wikipedia.org/wiki/Recursion) or looping involved:
 
 ```clojure
 ; Euler1 in Clojure
@@ -194,4 +194,4 @@ $ java -jar `cygpath -m /usr/share/java/clojure.jar` euler1.clj
 233168
 ```
 
-Clojure sports a spiffy REPL which I was able to get to work with Windows but not with cygwin.
+Clojure sports a spiffy [REPL](http://en.wikipedia.org/wiki/REPL) which I was able to get to work with Windows but not with cygwin.

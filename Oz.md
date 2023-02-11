@@ -1,5 +1,7 @@
 Oz
 
+[Euler1](http://projecteuler.net/problem=1)
+
 ```haskell
 % Euler1 in Oz
 

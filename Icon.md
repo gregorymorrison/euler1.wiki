@@ -1,5 +1,7 @@
 Introduced in 1977
 
+[Euler1](http://projecteuler.net/problem=1)
+
 ```icon
 # Euler1 in Icon
 

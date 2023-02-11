@@ -1,6 +1,6 @@
-[bc](http://en.wikipedia.org/wiki/Bc_programming_language), introduced in 1975, is a calculator language for Unix. It's a simple [Procedural](http://en.wikipedia.org/wiki/Procedural_programming) language with syntax derived from [C](https://github.com/gdm9000/euler1/wiki/C) that allows you to script complex calculations. It's designed as a desktop calculator, not as a general-purpose language, so it's missing a lot of functionality such as objects, first-class functions, pointers - originally it didn't even have any IO routines. bc does run screamingly fast. It does arbitrary-length math, which means you can have it do operations on numbers of unlimited length. And it does have math-based functions, such as being able to define the floating point precision you'd like. It's mainly a glorified calculator, surprise. It is a [Turing-Complete](http://en.wikipedia.org/wiki/Turing_completeness) language though - just one that you won't want to write anything too complex in. bc has been modernized over the years, with GNU adding a print statement for scripting, rudimentary exception handling, etc.
+[bc](http://en.wikipedia.org/wiki/Bc_programming_language), introduced in 1975, is a calculator language for [Unix](http://en.wikipedia.org/wiki/Unix). It's a simple [Procedural](http://en.wikipedia.org/wiki/Procedural_programming) language with syntax derived from [C](https://github.com/gdm9000/euler1/wiki/C) that allows you to script complex calculations. It's designed as a desktop calculator, not as a general-purpose language, so it's missing a lot of functionality such as objects, first-class functions, pointers - originally it didn't even have any IO routines. bc does run screamingly fast. It does arbitrary-length math, which means you can have it do operations on numbers of unlimited length. And it does have math-based functions, such as being able to define the floating point precision you'd like. It's mainly a glorified calculator, surprise. It is a [Turing-Complete](http://en.wikipedia.org/wiki/Turing_completeness) language though - just one that you won't want to write anything too complex in. bc has been modernized over the years, with GNU adding a print statement for scripting, rudimentary exception handling, etc.
 
-Here's a version of Euler1 in bc - surprise, it looks much like C. Note here the declaration of local variables using the _auto_ keyword:
+Here's a version of [Euler1](http://projecteuler.net/problem=1) in bc - surprise, it looks much like C. Note here the declaration of local variables using the _auto_ keyword:
 
 ```bash
 #!/usr/bin/bc --quiet
@@ -121,7 +121,7 @@ print "euler1 = ", euler1(999), "\n";
 quit
 ```
 
-Your Linux distro probably already has bc installed. Simply add a shebang to the top of your script and execute it:
+Your Linux distro probably already has bc installed. Simply add a [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) to the top of your script and execute it:
 
 ```bash
 $ ./euler1.bc

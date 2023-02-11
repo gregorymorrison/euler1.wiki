@@ -132,7 +132,7 @@ end
 println("euler1 = $(euler1(999))")
 ```
 
-Julia has an online REPL that lets you can kick its tires without installing anything - http://julia.forio.com/repl.htm. It seems like a great idea, though I didn't have a lot of luck with it - it kept locking up on me. Instead, I opted to install it from source using these [directions](https://github.com/JuliaLang/julia). The process was simple, though it took hours to compile on my netbook. I also tried simply downloading a compiled binary, which also worked fine, using the following simple instructions:
+Julia has an online [REPL](http://en.wikipedia.org/wiki/REPL) that lets you can kick its tires without installing anything - http://julia.forio.com/repl.htm. It seems like a great idea, though I didn't have a lot of luck with it - it kept locking up on me. Instead, I opted to install it from source using these [directions](https://github.com/JuliaLang/julia). The process was simple, though it took hours to compile on my netbook. I also tried simply downloading a compiled binary, which also worked fine, using the following simple instructions:
 
 ```bash
 mkdir julia && cd julia

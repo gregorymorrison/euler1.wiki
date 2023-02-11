@@ -1,4 +1,6 @@
-sdfg
+Neko
+
+[Euler1](http://projecteuler.net/problem=1)
 
 ```javascript
 // Euler1 in Neko

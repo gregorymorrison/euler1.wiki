@@ -2,7 +2,7 @@
 
 The language has a rich library, including OpenGL bindings, a sockets library, a web framework, etc. And the libraries are distributed as source, so it's easy to see how things work and to find good examples of idiomatic Factor.
 
-Here is a version of Euler1 in Factor:
+Here is a version of [Euler1](http://projecteuler.net/problem=1) in Factor:
 
 ```forth
 ! Euler1 in Factor
@@ -57,7 +57,7 @@ At first I was trying to draw out at each step what the stack contained, trying 
 
 Now, to actually run this code requires a bit of handholding. I would strongly recommend you start off by following the official [tutorial](http://docs.factorcode.org/content/article-first-program.html), which teaches you how to compile and execute your code within Factor's REPL. This process involves turning your code into a reusable library which is well worth learning. Expect this whole process to be a bit of learning curve, since Factor has its own unique way of doing things, so I won't explain it here. My first example above will execute in the REPL.
 
-You can run Factor as a command-line script, but it involves adding a bit of boilerplate. It took me approximately four hours(!) of frustrating trial and error to figure this out - I couldn't find it documented anywhere. Just wrap your entry point with the following command-line declaration. Also, you're supposed to be able run this code with a shebang at the top, but I could not get that to work:
+You can run Factor as a command-line script, but it involves adding a bit of boilerplate. It took me approximately four hours(!) of frustrating trial and error to figure this out - I couldn't find it documented anywhere. Just wrap your entry point with the following command-line declaration. Also, you're supposed to be able run this code with a [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) at the top, but I could not get that to work:
 
 ```forth
 ! Euler1 in Factor

@@ -133,7 +133,7 @@ foo=a+b+c
 ==>
 ```
 
-So be careful - if you try to pass the wrong type to a function, its pattern matching will see that no function signature exists with that type, the runtime will simply create a new symbol (symbolic) instance of that signature. The new symbol has no value, but the runtime doesn't care! Expect to pull out some of your hair wondering why your program doesn't produce expected results. Actually, like most new languages, Q has a great REPL for debugging that you're going to want to make friends with.
+So be careful - if you try to pass the wrong type to a function, its pattern matching will see that no function signature exists with that type, the runtime will simply create a new symbol (symbolic) instance of that signature. The new symbol has no value, but the runtime doesn't care! Expect to pull out some of your hair wondering why your program doesn't produce expected results. Actually, like most new languages, Q has a great [REPL](http://en.wikipedia.org/wiki/REPL) for debugging that you're going to want to make friends with.
 
 Overall, I had a lot of fun with Q and would recommend it for those looking to expand their horizons. To kick the tires on the language and run your program from the command-line, simply _yum-install q_, then pass your file as an argument to the runtime as well as a function to call:
 

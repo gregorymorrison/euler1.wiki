@@ -1,4 +1,6 @@
-asdf
+Kaya
+
+[Euler1](http://projecteuler.net/problem=1)
 
 ```java
 // Euler1 in Kaya

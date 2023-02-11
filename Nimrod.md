@@ -1,5 +1,7 @@
 Nimrod
 
+[Euler1](http://projecteuler.net/problem=1)
+
 ```ocaml
 # Euler1 in Nimrod
 

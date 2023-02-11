@@ -77,4 +77,4 @@ Disappointingly, I tried to install Brat from source but failed. Luckily, Brat's
 233168
 ```
 
-I was going to write more different kinds of examples of Euler1 in Brat, but I think I broke the online interpreter. I was playing with first-class functions, and I think I accidentally issued an unbounded recursion routine. The site crashed, and it's now been down over a day. Well, that's it for Brat!
+I was going to write more different kinds of examples of Euler1 in Brat, but I think I broke the online interpreter. I was playing with first-class functions, and I think I accidentally issued an unbounded [recursion](https://en.wikipedia.org/wiki/Recursion) routine. The site crashed, and it's now been down over a day. Well, that's it for Brat!

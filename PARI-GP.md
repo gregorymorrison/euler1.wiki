@@ -1,5 +1,7 @@
 [PARI/GP](http://pari.math.u-bordeaux.fr/)
 
+[Euler1](http://projecteuler.net/problem=1)
+
 ```ocaml
 # Euler1 in PARI/GP
 

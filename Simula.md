@@ -1,5 +1,7 @@
 [Simula](http://en.wikipedia.org/wiki/Simula)
 
+[Euler1](http://projecteuler.net/problem=1)
+
 ```pascal
 comment Euler1 in Simula;
 begin

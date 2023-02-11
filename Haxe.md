@@ -1,3 +1,7 @@
+Haxe
+
+[Euler1](http://projecteuler.net/problem=1)
+
 ```haxe
 // Euler1 in Haxe
 

@@ -160,7 +160,7 @@ euler1() {
 echo "euler1 = $(euler1 999)"
 ```
 
-Bash does ship with a couple of debuggers, which look very capable, but for some reason I didn't have a lot of luck with them. To run this code: there's a shebang, simply call your script.
+Bash does ship with a couple of debuggers, which look very capable, but for some reason I didn't have a lot of luck with them. To run this code: there's a [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)), simply call your script.
 
 ```bash
 $ ./euler1.sh

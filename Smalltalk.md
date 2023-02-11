@@ -76,7 +76,7 @@ Euler1 := [ :n | Euler value: n value: 0 ].
 
 Here’s another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to _0_ if it’s not divisible. Here, _Euler()_ returns _Euler()_ calculated on the half of the list before the pivot element, _Euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. This code demonstrates Smalltalk's range generation and array slicing. Arrays in Smalltalk are 1-based. Be careful with this code - Smalltalk's stack frames seem to not be isolated the way I expected. Calling Euler recursively for _pre_ and _post_ here actually affects the value of local variables _pivotVal_ and _i_ following it. To address this, I simply moved their definitions _pre_ and _post_ instead of before. This seems like a bug in Smalltalk, but I'll assume it's ignorance on my part.
 
-This example actually fails - it appears that Smalltalk cannot handle this much recursion, and simply hangs for size=1000. Even for size=100, Smalltalk returns the correct result, although it still produces a cryptic error message. :
+This example actually fails - it appears that Smalltalk cannot handle this much [recursion](https://en.wikipedia.org/wiki/Recursion), and simply hangs for size=1000. Even for size=100, Smalltalk returns the correct result, although it still produces a cryptic error message. :
 
 ```smalltalk
 "Euler1 in Smalltalk"
