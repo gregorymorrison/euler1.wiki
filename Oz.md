@@ -27,7 +27,7 @@ end
 
 http://www.compileonline.com/compile_mozart-oz_online.php
 
-apt-get install mozart
+apt install mozart
 
 ```bash
 $ ozc -c euler1.oz -o euler1.oza 2>&1

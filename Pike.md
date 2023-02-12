@@ -177,7 +177,7 @@ int main () {
 }
 ```
 
-My experience with this language was okay. It's documentation is not excellent but adequate, though I found its C-style syntax and learning curve to be quite easy. I didn't find a useful debugger, though its error messages are very good. Pike can be installed on Debian by apt-get installing _pike_. Add a [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) to your code and you can execute your Pike program directly from the command line:
+My experience with this language was okay. It's documentation is not excellent but adequate, though I found its C-style syntax and learning curve to be quite easy. I didn't find a useful debugger, though its error messages are very good. Pike can be installed on Debian with `apt install pike`. Add a [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) to your code and you can execute your Pike program directly from the command line:
 
 ```bash
 $ euler1.pike

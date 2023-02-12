@@ -59,7 +59,7 @@ end
 print (string.format("Euler1 = %d", euler1(999)))
 ```
 
-I look forward to investigating this language further. To install on Ubuntu, _apt-get install lua5.3_. Then to execute:
+I look forward to investigating this language further. To install on Ubuntu, `apt install lua5.3`. Then to execute:
 
 ```bash
 $ chmod +x euler1.lea

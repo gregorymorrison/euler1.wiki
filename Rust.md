@@ -65,7 +65,7 @@ fn euler1(n: i32, acc: i32) -> i32 {
 }
 
 fn main() {
-    println!("Euler1 = {}", euler1(1000));
+    println!("Euler1 = {}", euler1(999, 0));
 }
 ```
 
@@ -111,22 +111,72 @@ fn main() {
 }
 ```
 
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. 
+
+You can see here that I use the built-in range functionality to generate a collection of ints, and then pass it as a vector to _euler()_. The strong typing took a little getting used to - Rust seems to have a rich collection of types that I had to sort through. The compiler seems a little slow and quite nitpicky about all sort of things, but its error messages are actually quite good. [Immutability](http://en.wikipedia.org/wiki/Immutability) is by default; you have to declare any variables that are going to be mutated (changed) using the keyword _mut_.
+
+```rust
+// Euler1 in Rust
+
+// calculate a value for the pivot element
+fn my_val(n: i32) -> i32 {
+    if n % 3 == 0 || n % 5 == 0 {
+        return n;
+    }
+    return 0;
+}
+
+fn euler(ints: Vec<i32>) -> i32 {
+    // if the list is empty, return 0
+    if ints.len() == 0 {
+        return 0;
+
+    } else {
+        let pivot = ints.len() / 2;
+
+        // recursively process the half of the list below the middle element
+        let mut pre = 0;
+        if 0 < pivot {
+            pre = euler ( (ints[0..(pivot)]).to_vec() );
+        }
+
+        // recursively process the half of the list above the middle element
+        let mut post = 0;
+        if pivot+1 <= ints.len()-1 {
+            post = euler ( (ints[(pivot+1)..(ints.len())]).to_vec() );
+        }
+
+        // return thisVal + the results from the first and last halves
+        return pre + my_val( ints[pivot] ) + post;
+    }
+}
+
+fn euler1(size: i32) -> i32 {
+    let ints: Vec<i32> = (1..size).collect();
+    return euler (ints);
+}
+
+fn main() {
+    println!("Euler1 = {}", euler1(1000));
+}
+```
+
 Rust here is strict - it requires _step_ to be an unsigned int, while it requires n to be a signed int; I don't know why, either...
 
-There are a couple of sandboxes that you can try Rust online with no installation. Here is the output from http://www.compileonline.com/compile_rust_online.php:
+You can install Rust on Ubuntu using `apt install rustc`. I chose to install Rust using [these directions](https://www.rust-lang.org/tools/install):
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+export PATH=~/.cargo/bin:$PATH
+```
+
+There are a couple of sandboxes that you can also try Rust online with no installation. Here is the output from http://www.compileonline.com/compile_rust_online.php:
 
 ```bash
 $ rustc euler1.rs
 $ ./euler1
 Euler1 = 233168
 $
-```
-
-I chose to install Rust using [these directions](https://www.rust-lang.org/tools/install):
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-export PATH=~/.cargo/bin:$PATH
 ```
 
 And here is the output from https://play.rust-lang.org/:

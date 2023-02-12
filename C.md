@@ -247,7 +247,7 @@ int main() {
 
 My belated thanks to [Dennis Ritchie](http://en.wikipedia.org/wiki/Dennis_Ritchie) for giving us such a well-designed language.
 
-To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt-get install build-essential`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
+To run this, I used the venerable [GCC](http://gcc.gnu.org/) compiler. Simply `apt install build-essential`. Then compile to object code, enable execute permissions on the resultant object file, then execute:
 
 ```bash
 $ g++ euler1.c -o euler1
@@ -257,7 +257,7 @@ euler1 = 233168
 $
 ```
 
-This is no surprise, but I am finding _gcc's_ compiler error output to be excellent - among the best I've used. This is due no doubt to the decades of maturity it enjoys. C's command-line debugging is also quite mature - again, no surprise. It's a pleasure to use, and lets you set breakpoints, jump between stack frames, examine variables, etc. To use it, `apt-get install gdb`.
+This is no surprise, but I am finding _gcc's_ compiler error output to be excellent - among the best I've used. This is due no doubt to the decades of maturity it enjoys. C's command-line debugging is also quite mature - again, no surprise. It's a pleasure to use, and lets you set breakpoints, jump between stack frames, examine variables, etc. To use it, `apt install gdb`.
 Then compile your program with debug parameters:
 
 ```bash

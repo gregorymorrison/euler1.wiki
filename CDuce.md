@@ -39,7 +39,7 @@ let fizbuzz (size : Int) : _ = fizz (1, size);;
 let _ = fizbuzz(100);;
 ```
 
-If you are masochistic enough to want to tackle it yourself, simply `apt-get install cduce`, then execute your code by passing it in to the runtime as an argument:
+If you are masochistic enough to want to tackle it yourself, simply `apt install cduce`, then execute your code by passing it in to the runtime as an argument:
 
 ```bash
 $ cduce euler1.cd
