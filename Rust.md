@@ -111,9 +111,9 @@ fn main() {
 }
 ```
 
-Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. 
+Rust here is strict - it requires _step_ to be an unsigned int, while it requires n to be a signed int; I don't know why, either...
 
-You can see here that I use the built-in range functionality to generate a collection of ints, and then pass it as a vector to _euler()_. The strong typing took a little getting used to - Rust seems to have a rich collection of types that I had to sort through. The compiler seems a little slow and quite nitpicky about all sort of things, but its error messages are actually quite good. [Immutability](http://en.wikipedia.org/wiki/Immutability) is by default; you have to declare any variables that are going to be mutated (changed) using the keyword _mut_.
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. 
 
 ```rust
 // Euler1 in Rust
@@ -161,7 +161,7 @@ fn main() {
 }
 ```
 
-Rust here is strict - it requires _step_ to be an unsigned int, while it requires n to be a signed int; I don't know why, either...
+You can see here that I use the built-in range functionality to generate a collection of ints, and then pass it as a vector to _euler()_. The strong typing took a little getting used to - Rust seems to have a rich collection of types that I had to sort through. The compiler seems a little slow and quite nitpicky about all sort of things, but its error messages are actually quite good. [Immutability](http://en.wikipedia.org/wiki/Immutability) is by default; you have to declare any variables that are going to be mutated (changed) using the keyword _mut_.
 
 You can install Rust on Ubuntu using `apt install rustc`. I chose to install Rust using [these directions](https://www.rust-lang.org/tools/install):
 
