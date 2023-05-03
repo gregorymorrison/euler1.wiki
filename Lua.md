@@ -42,6 +42,31 @@ end
 print (string.format("Euler1 = %d", euler1(999)))
 ```
 
+Here's a version where we generate three ranges - multiples of 3, 5, and 15, and we subtract the multiples of 15 since they're going to be the duplicate values found in the other two sequences:
+
+ ```lua
+#!/usr/bin/lua5.4
+-- Euler1 in Lua
+
+function euler1(n)
+    result = 0
+
+    for i = 0, math.floor(n/3) do
+        result = result + (i * 3)
+    end
+    for i = 0, math.floor(n/5) do
+        result = result + (i * 5)
+    end
+    for i = 0, math.floor(n/15) do
+        result = result - (i * 15)
+    end
+
+    return result
+end
+
+print (string.format("Euler1 = %d", euler1(999)))
+```
+
 Here's a different version - I simply sum up three collections of ints up to 999, one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps. Cool!
 
 ```lua
