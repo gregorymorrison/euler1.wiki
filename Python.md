@@ -96,7 +96,7 @@ def euler1(size):
 print ("Euler1 =", euler1(1000))
 ```
 
-Here's a different version - I simply sum up three collections of ints up to 999, one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps. Cool!
+Here's a different version - I simply sum up three collections of ints up to 1000, one step 3, one step 15 starting at 5, and one step 15 starting at 10. This covers all the ints divisible by 3 or 5 with no overlaps. Cool!
 
 ```python
 #!/usr/bin/python3
