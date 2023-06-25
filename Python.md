@@ -214,5 +214,5 @@ Now, to execute our Python script, simply call it:
 
 ```bash
 $ ./euler1.py
-233168
+Euler1 = 233168
 ```
