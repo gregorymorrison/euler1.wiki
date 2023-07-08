@@ -110,6 +110,37 @@ fn main() {
 
 Rust here is strict - it requires _step_ to be an unsigned int, while it requires n to be a signed int; I don't know why, either...
 
+Rust isn't [object-oriented](http://en.wikipedia.org/wiki/Object-oriented_programming), but it does have C-style data structures. They're immutable by default. They can even have behaviors. It's not quite OOP, though - it's missing inheritance and polymorphism. Let's try this out. Here is a somewhat contrived example where we create a structure that holds `size` and `result`, and has a `solve` behavior.
+
+```rust
+// Euler1 in Rust
+
+struct Euler1 {
+    size: i32,
+    result: i32,
+}
+
+impl Euler1 {
+    fn solve(&mut self) {
+        for i in 1..=self.size {
+            if i % 3 == 0 || i % 5 == 0 {
+                self.result += i;
+            }
+        }
+    }
+}
+
+fn euler1(n: i32) -> i32 {
+    let mut euler = Euler1 {size : n, result : 0};
+    euler.solve();
+    euler.result
+}
+
+fn main() {
+    println!("Euler1 = {}", euler1(999));
+}
+```
+
 Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together. 
 
 ```rust
@@ -159,6 +190,8 @@ fn main() {
 ```
 
 You can see here that I use the built-in range functionality to generate a collection of ints, and then pass it as a vector to _euler()_. The strong typing took a little getting used to - Rust seems to have a rich collection of types that I had to sort through. The compiler seems a little slow and quite nitpicky about all sort of things, but its error messages are actually quite good. [Immutability](http://en.wikipedia.org/wiki/Immutability) is by default; you have to declare any variables that are going to be mutated (changed) using the keyword _mut_.
+
+Interestingly, the compiler even has built-in documentation. When attempting to compile, the compiler would sometimes put out helpful messages like `For more information about this error, try 'rustc --explain E0594'.`, which when entered in would return manpage-like help documentation. Cool!
 
 You can install Rust on Ubuntu using `apt install rustc`. I chose to install Rust using [these directions](https://www.rust-lang.org/tools/install):
 
