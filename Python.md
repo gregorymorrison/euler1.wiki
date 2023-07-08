@@ -24,14 +24,17 @@ This can be made a little more elegant using Python's built-in support for itera
 #!/usr/bin/python3
 # Euler1 in Python
 
-def euler1(n):
+def euler(n):
     i = 0
     while i < n:
         if i%3==0 or i%5==0:
             yield i
         i += 1
 
-print ("Euler1 =", sum(euler1(1000)))
+def euler1(n):
+    return sum(euler(n))
+
+print ("Euler1 =", euler1(1000))
 ```
 
 Python gives you [OOP](http://en.wikipedia.org/wiki/Object-oriented_programming). Here's a somewhat contrived version in which I create a class with a constructor, a member variable, and a method. It's contrived because OOP is way overkill for so simple a problem:
