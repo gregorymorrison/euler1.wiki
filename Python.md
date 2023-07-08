@@ -9,13 +9,13 @@ Python does straight [Procedural](http://en.wikipedia.org/wiki/Procedural_progra
 def euler1(x):
     result = 0
 
-    for i in xrange(x):
+    for i in range(x):
         if i%3==0 or i%5==0:
             result += i
 
     return result
 
-print euler1(1000)
+print ("Euler1 =", euler1(1000))
 ```
 
 This can be made a little more elegant using Python's built-in support for iterators - [generators](http://wiki.python.org/moin/Generators):
