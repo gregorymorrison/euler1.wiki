@@ -210,6 +210,24 @@ fn main() {
 
 You can see here that I use the built-in range functionality to generate a collection of ints, and then pass it as a vector to _euler()_. The strong typing took a little getting used to - Rust seems to have a rich collection of types that I had to sort through. The compiler seems a little slow and quite nitpicky about all sort of things, but its error messages are actually quite good. [Immutability](http://en.wikipedia.org/wiki/Immutability) is by default; you have to declare any variables that are going to be mutated (changed) using the keyword _mut_.
 
+One more example - I just found this elegant algorithm based on an [observation](http://rosettacode.org/wiki/Sorting_algorithms/Quicksort) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
+
+```rust
+// Euler1 in Rust
+
+fn my_sum(n: i32, size: i32) -> i32 {
+    (((size/n) * (size/n)) + (size/n)) * n / 2
+}
+
+fn euler1(size: i32) -> i32 {
+    my_sum(3, size) + my_sum(5, size) - my_sum(15, size)
+}
+
+fn main() {
+    println!("Euler1 = {}", euler1(999));
+}
+```
+
 Interestingly, the compiler even has built-in documentation. When attempting to compile, the compiler would sometimes put out helpful messages like `For more information about this error, try 'rustc --explain E0594'.`, which when entered in would return manpage-like help documentation. Cool!
 
 You can install Rust on Ubuntu using `apt install rustc`. I chose to install Rust using [these directions](https://www.rust-lang.org/tools/install):
