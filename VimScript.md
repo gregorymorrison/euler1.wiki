@@ -56,6 +56,29 @@ let euler = Euler1.New(999)
 :echo "euler1 =" + g:euler.result
 ```
 
+Here's a [functional](http://en.wikipedia.org/wiki/Functional_programming) version that uses [tail recursion](http://stackoverflow.com/questions/33923/what-is-tail-recursion) with an accumulator. One of the main points here is that the function _Euler1()_ is [deterministic](http://en.wikipedia.org/wiki/Deterministic_algorithm) - it will always return the same output for a given input. This is accomplished in part by the absence of any variable manipulation - there are instead only functions which return values. The other main point is that this recursion uses tail call optimization - it's written in such a way that an intelligent compiler can optimize its stack usage to be [_O(n) instead of O(n!)_](http://en.wikipedia.org/wiki/Big_O_notation). In English, this means that your program will probably not crash even for hugely recursive calls.
+
+```vim
+#!/usr/local/bin/vimsh
+" Euler1 in VimL
+
+set maxfuncdepth=1010
+
+function! g:Euler1(n, acc)
+    if a:n == 0
+        return a:acc
+    elseif a:n % 3 == 0 || a:n % 5 == 0
+        return Euler1(a:n-1, a:acc+a:n)
+    else
+        return Euler1(a:n-1, a:acc)
+    endif
+endfunc
+
+:echo "euler1 =" g:Euler1(999, 0)
+```
+
+Here, you'll notice that I needed to set Vim's recursion depth property in order for this to succeed. All of Vim's settings are available here.
+
 To run a Vim script, you first load your script as a file into Vim and execute it using the command '_:so %_'. Output gets displayed in Vim's command line. But what if you want to simply run it as a command-line script? I found a shell script, [vimsh](http://www.vim.org/scripts/script.php?script_id=1069), that does just that - it feeds your file into Vim and outputs the results to the command line. There's even a Windows batch file version. It's a kind of hacky process involving temp files, but it works. It choked on the scoping operators from my first example, but when I removed them, all was copacetic. Simply add the [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) at the top of your file and execute it.
 
 ```vim
