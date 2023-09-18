@@ -77,6 +77,23 @@ endfunc
 :echo "euler1 =" g:Euler1(999, 0)
 ```
 
+One more example - I just found this elegant algorithm based on an [observation](http://rosettacode.org/wiki/Sorting_algorithms/Quicksort) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
+
+```vim
+#!/usr/local/bin/vimsh
+" Euler1 in VimL
+
+function! g:MySum(n, size)
+    return (((a:size/a:n) * (a:size/a:n)) + (a:size/a:n)) * a:n / 2
+endfunc
+
+function! Euler1(size)
+    return MySum(3, a:size) + MySum(5,a:size) - MySum(15,a:size)
+endfunc
+
+:echo "euler1 =" g:Euler1(999)
+```
+
 Here, you'll notice that I needed to set Vim's recursion depth property in order for this to succeed. All of Vim's settings are available here.
 
 To run a Vim script, you first load your script as a file into Vim and execute it using the command '_:so %_'. Output gets displayed in Vim's command line. But what if you want to simply run it as a command-line script? I found a shell script, [vimsh](http://www.vim.org/scripts/script.php?script_id=1069), that does just that - it feeds your file into Vim and outputs the results to the command line. There's even a Windows batch file version. It's a kind of hacky process involving temp files, but it works. It choked on the scoping operators from my first example, but when I removed them, all was copacetic. Simply add the [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) at the top of your file and execute it.
