@@ -1,4 +1,8 @@
-[Vim](http://www.vim.org/), everybody's favorite text editor, has a scripting component that lets you bend it to your will. Oddly, this language seems not to have a formal name - Vim's official documentation refers to it as merely as "[vim script](http://vimdoc.sourceforge.net/htmldoc/usr_41.html#script)", while others have dubbed it [VimL](http://stackoverflow.com/questions/4398312/vimscript-or-viml). Vim script is not a large, complex language, since it's merely meant to extend Vim. And much of it is simple, Basic-like Procedural declarations. Here is a simple version of [Euler1](http://projecteuler.net/problem=1):
+[Vim](http://www.vim.org/), everybody's favorite text editor, has a scripting component that lets you bend it to your will. Oddly, this language seems not to have a formal name - Vim's official documentation refers to it as merely as "[vim script](http://vimdoc.sourceforge.net/htmldoc/usr_41.html#script)", while others have dubbed it [VimL](http://stackoverflow.com/questions/4398312/vimscript-or-viml). Interestingly, it doesn't really look like any other language I've used. Apparently, it's derived from the original [vi editor's](https://en.wikipedia.org/wiki/Vi) [Ex scripting language](https://en.wikipedia.org/wiki/Ex_(text_editor)), which itself is derived from the [ed editor's](https://en.wikipedia.org/wiki/Ed_(text_editor)) scripting language, which derived from the [QED editor's](https://en.wikipedia.org/wiki/QED_(text_editor)) scripting language, which derived from the [TECO command language](https://en.wikipedia.org/wiki/TECO_(text_editor)) used to control paper tape on DEC PDP minicomputers in the 60's. Whew, interesting pedigree!
+
+Vim script is not a large, complex language, since it's merely meant to extend Vim. And much of it is simple, Basic-like Procedural declarations. 
+
+Here is a simple version of [Euler1](http://projecteuler.net/problem=1):
 
 ```vim
 #!/usr/local/bin/vimsh
