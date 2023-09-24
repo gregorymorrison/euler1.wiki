@@ -21,7 +21,7 @@ endfunc
 :echo "Euler1 =" + g:Euler1(999)
 ```
 
-This should be pretty easy to read even for the uninitiated - it's simple Procedural code. One interesting twist visible here is its optional, built-in scoping operators - _g:_ denotes global, _s:_ denotes local to this script, and _a:_ denotes arguments, among others.
+This should be pretty easy to read even for the uninitiated - it's simple Procedural code. One interesting twist visible here is its optional, built-in scoping operators - _g:_ denotes global, _s:_ denotes local to this script, and _a:_ denotes arguments, among others. Cool - it has a range() function. VimScript actually has a lot of built-in functions, complete with built-in documentation - just type e.g. ':help range()' in Vim.
 
 Here's another annoyingly contrived version of Euler1 using an object prototype:
 
@@ -79,7 +79,7 @@ endfunc
 :echo "Euler1 =" g:Euler1(999, 0)
 ```
 
-I was pleasantly surprised to find that Vimscript actually has some functional operations built-in. It has map() and filter(), though it does not have reduce(), so I had to roll my own.
+I was pleasantly surprised to find that VimScript actually has some functional operations built-in. It has map() and filter(), though it does not have reduce(), so I had to roll my own.
 
 ```vim
 #!/usr/local/bin/vimsh
