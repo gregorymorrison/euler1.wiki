@@ -116,6 +116,45 @@ endfunc
 
 This syntax feels a little arbitrary. map() takes an array and a function, but here, I want map to just return the original values for illustration, so  instead of a function I pass the value itself. The function passed to filter() uses string representation, while Reduce uses an actual function. It's cool that it supports function passing, but this seems a little, well, arbitrary. You can also see that VimScript reserves lowercase function names for itself; yours have to be uppercase. VimScript also has list destructuring, something I'm used to in functional languages but didn't expect here. Look at the Reduce() function - here, 'acc' gets assigned the first element of a collection, while 'tail' gets assigned the rest.
 
+Here's another version using a [Quicksort](http://en.wikipedia.org/wiki/Quicksort)-based algorithm. Here we recursively break the list up in half and then reassemble it. Instead of sorting each half, though, we’ll filter the pivot value, converting it to 0 if it’s not divisible. Here, _euler()_ returns _euler()_ calculated on the half of the list before the pivot element, _euler()_ calculated on the half of the list after the pivot element, and the pivot element or 0, all added together.
+
+```vim
+#!/usr/local/bin/vimsh
+" Euler1 in VimL
+
+:set maxfuncdepth=1010
+
+function! Euler(ints)
+  " if the list is empty, return 0
+  if len(a:ints) == 0
+    return 0
+  endif
+
+  let s:pivot = len(a:ints) / 2
+
+  " recursively process the half of the list below the middle element
+  let s:pre = 0
+  if 0 < s:pivot
+    let s:pre = g:Euler( s:sliced = a:ints[0 : s:pivot-1] )
+  endif
+
+  " recursively process the half of the list above the middle element
+  let s:post = 0
+  if s:pivot+1 <= len(a:ints)-1
+    let s:post = g:Euler( a:ints[s:pivot+1 : len(a:ints)] )
+  endif
+
+  " return thisVal + the results from the first and last halves
+  return s:pre + a:ints[s:pivot] + s:post
+endfunc
+
+function! Euler1(size)
+  return g:Euler( range(1, a:size) )
+endfunc
+
+:echo "Euler1 =" g:Euler1(999)
+```
+
 One more example - I just found this elegant algorithm based on an [observation](http://rosettacode.org/wiki/Sorting_algorithms/Quicksort) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
 
 ```vim
