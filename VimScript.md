@@ -114,7 +114,7 @@ endfunc
 :echo "Euler1 =" g:Euler1(999)
 ```
 
-This syntax feels a little arbitrary. map() takes an array and a function, but here, I want map to just return the original values for illustration, so  instead of a function I pass the value itself. The function passed to filter() uses string representation, while Reduce uses an actual function. It's cool that it supports function passing, but this seems a little, well, arbitrary. You can also see that VimScript reserves lowercase function names for itself; yours have to be uppercase.
+This syntax feels a little arbitrary. map() takes an array and a function, but here, I want map to just return the original values for illustration, so  instead of a function I pass the value itself. The function passed to filter() uses string representation, while Reduce uses an actual function. It's cool that it supports function passing, but this seems a little, well, arbitrary. You can also see that VimScript reserves lowercase function names for itself; yours have to be uppercase. VimScript also has list destructuring, something I'm used to in functional languages but didn't expect here. Look at the Reduce() function - here, 'acc' gets assigned the first element of a collection, while 'tail' gets assigned the rest.
 
 One more example - I just found this elegant algorithm based on an [observation](http://rosettacode.org/wiki/Sorting_algorithms/Quicksort) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
 
