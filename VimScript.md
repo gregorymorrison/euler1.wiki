@@ -155,7 +155,7 @@ endfunc
 :echo "Euler1 =" g:Euler1(999)
 ```
 
-Okay, this was HANDS-DOWN, the worst performance I've seen by a language for this algorithm. I ran for minutes at 100% CPU. Clearly VimScript is not optimized for this kind of algorithm.
+Okay, this was HANDS-DOWN the worst performance I've seen by a language for this algorithm. It ran for minutes at 100% CPU. Clearly VimScript is not optimized for this kind of algorithm.
 
 One more example - I just found this elegant algorithm based on an [observation](http://rosettacode.org/wiki/Sorting_algorithms/Quicksort) by little Carl Friedrich Gauss. It operates in [O(1) constant time](http://en.wikipedia.org/wiki/Time_complexity). Don't sweat it if this seems inscrutable; click the blog link above for an explanation. Here is my version:
 
